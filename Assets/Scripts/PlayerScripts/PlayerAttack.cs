@@ -6,34 +6,50 @@ using UnityEngine;
 
 public class PlayerAttack : MonoBehaviour
 {
-    private bool m_IsAttacking;
+    private const string ATTACKING = "Attack1";
+
+    private Animator m_Animator;
+
     [SerializeField] private Collider2D m_AttackCollider;
-    private float m_Elasped;
+    private bool m_CanAttack =true;
+    private bool m_IsAttacking;
     private float m_AttackDuration = 0.5f;
+    private float m_AttackCooldown = 0.5f;
+    private float m_Elasped;
     private Coroutine m_Coroutine;
+
+    private void Awake()
+    {
+        m_Animator = GetComponent<Animator>();
+    }
     private void FixedUpdate()
     {
-        if (m_IsAttacking)
-        {
-            m_Elasped += Time.deltaTime;
-            if (m_Elasped >= m_AttackDuration)
-            {
-                m_IsAttacking = false;
-                m_AttackCollider.enabled = false;
-                m_Elasped = 0f;
-            }
-        }
+       
+       
     }
     public void OnAttack(float damage)
     {
-        if (!m_IsAttacking)
+        if (m_CanAttack)
         {
-            m_IsAttacking = true;
-            m_AttackCollider.enabled = true;
+            m_Coroutine = StartCoroutine(Attack());
+            
+            m_Coroutine = null;
 
         }
     }
-
+    private IEnumerator Attack()
+    {
+        m_CanAttack = false;
+        m_IsAttacking = true;
+        m_Animator.SetBool(ATTACKING, m_IsAttacking);
+        m_AttackCollider.enabled = true;
+        yield return new WaitForSeconds(m_AttackDuration);
+        m_IsAttacking = false;
+        m_Animator.SetBool(ATTACKING, m_IsAttacking);
+        m_AttackCollider.enabled = false;
+        yield return new WaitForSeconds(m_AttackCooldown);
+        m_CanAttack = true;
+    }
     public bool GetIsAttacking()
     {
         return m_IsAttacking;

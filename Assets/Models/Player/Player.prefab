@@ -93,6 +93,7 @@ GameObject:
   - component: {fileID: 3083308012087384642}
   - component: {fileID: 1364712737772450329}
   - component: {fileID: 2286872174636563542}
+  - component: {fileID: 4626038785571651957}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -365,3 +366,26 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e27720e6e83b81643aea1d38fd0d7f85, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_AttackCollider: {fileID: 0}
+--- !u!95 &4626038785571651957
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7647335715994144173}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 3c2a5b7097b0fe44394328c0bdb9252e, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0

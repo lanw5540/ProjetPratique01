@@ -77771,7 +77771,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f0bab53e1fbe8c46b16271e472e011b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_IsFireBallUnlock: 0
+  m_IsFireBallUnlock: 1
   m_FireBallScript: {fileID: 3987324722148504320, guid: a6dd2f447415320409e8c42721994868, type: 3}
 --- !u!4 &1259712083
 Transform:

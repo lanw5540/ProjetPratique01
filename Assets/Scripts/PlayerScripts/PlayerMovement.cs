@@ -6,6 +6,8 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
 
+    private const string MOVING ="AnimState";
+
     private Rigidbody2D m_RigidBody;
     private SpriteRenderer m_SpriteRenderer;
     private bool m_IsFacingRight;
@@ -22,16 +24,33 @@ public class PlayerMovement : MonoBehaviour
     private float m_FacingDirectionalX;
     private float m_FacingDirectionalY;
 
+    private Animator m_Animator;
+
     private Coroutine m_Coroutine;
     void Awake()
     {
         m_RigidBody = GetComponent<Rigidbody2D>();
         m_SpriteRenderer = GetComponent<SpriteRenderer>();
+        m_Animator = GetComponent<Animator>();
+        
+    }
+    private void Update()
+    {
+        if (m_IsMoving)
+        {
+            m_Animator.SetFloat(MOVING, 1f);
+        }
+        else
+        {
+            m_Animator.SetFloat(MOVING, 0f);
+        }
     }
     public void OnMove(InputAction.CallbackContext context)
     {
         m_MovementInput = context.ReadValue<Vector2>();
+
         m_IsMoving = m_MovementInput != Vector2.zero;
+        
         //Debug.Log(m_MovementInput);
         //Debug.Log(m_IsMoving);
     }
@@ -45,10 +64,7 @@ public class PlayerMovement : MonoBehaviour
 
         }
     }
-    public void OnAttack(InputAction.CallbackContext context)
-    {
-
-    }
+    
     void FixedUpdate()
     {
         if (m_IsDashing)
