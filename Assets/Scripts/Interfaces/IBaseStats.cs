@@ -2,6 +2,7 @@ using UnityEngine;
 
 public interface IBaseStats 
 {
+    [SerializeField]
     float m_Health { get; set; }
     float m_CurrentHealth { get; set; }
     float m_MovementSpeed { get; set; }
