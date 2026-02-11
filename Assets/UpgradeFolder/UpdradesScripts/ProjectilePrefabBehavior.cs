@@ -1,9 +1,9 @@
 using UnityEngine;
 
-public class FireBallPrefabBehavior : MonoBehaviour
+public class ProjectilePrefabBehavior : MonoBehaviour
 {
-    [SerializeField] private float m_FireBallPower = 1f;
-    [SerializeField] private float m_ProjectileLifeDuration = 0.3f;
+    [SerializeField] private float m_ProjectilePower = 1f;
+    [SerializeField] private float m_ProjectileLifeDuration = 0.5f;
     private float m_Elasped;
     void Update()
     {
@@ -18,7 +18,7 @@ public class FireBallPrefabBehavior : MonoBehaviour
         if (collision.GetComponent<EnemyBehavior>())
         {
             Debug.Log(collision);
-            collision.GetComponent<EnemyBehavior>().ReduceLife(m_FireBallPower);
+            collision.GetComponent<EnemyBehavior>().ReduceLife(m_ProjectilePower);
             Destroy(gameObject);
 
         }

@@ -44,6 +44,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8bdc2b974aba4e24880b5e8e64211129, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_numberOfPrjectile: 1
   m_Prefab: {fileID: 2618918337548421436, guid: 9187fce381e620d41809c3bdaec7d973, type: 3}
+  m_ProjectileSpeed: 5
   m_YoffSet: 0.7
   m_XoffSet: 0.65
