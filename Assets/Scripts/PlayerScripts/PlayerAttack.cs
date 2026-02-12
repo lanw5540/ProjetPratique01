@@ -7,7 +7,7 @@ using UnityEngine;
 public class PlayerAttack : MonoBehaviour
 {
     private const string ATTACKING = "Attack1";
-
+    
     private Animator m_Animator;
 
     [SerializeField] private Collider2D m_AttackCollider;
@@ -18,14 +18,20 @@ public class PlayerAttack : MonoBehaviour
     private float m_Elasped;
     private Coroutine m_Coroutine;
 
+
+    private bool m_FacingWichWay;
     private void Awake()
     {
         m_Animator = GetComponent<Animator>();
+        m_AttackCollider.enabled = false;
+
+
     }
+   
     private void FixedUpdate()
     {
-       
-       
+
+        
     }
     public void OnAttack(float damage)
     {

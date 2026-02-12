@@ -60,7 +60,7 @@ public class Projectile : MonoBehaviour
     }
     protected void InstantiateProjectile()
     {
-        float startingAngle = 0;
+        float startingAngle = -IncrementationAngle * (m_numberOfPrjectile - 1) / 2f; ;
 
         for (int i = 0; i < m_numberOfPrjectile; i++)
         {

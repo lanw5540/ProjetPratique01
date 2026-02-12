@@ -14,8 +14,8 @@ public class BaseAttackEffect : MonoBehaviour
         {
             if (collision.GetComponentInParent<EnemyBehavior>())
             {
-                Debug.Log("ta toucher un ennemy");
-                Debug.Log(collision);
+                //Debug.Log("ta toucher un ennemy");
+                //Debug.Log(collision);
                 collision.GetComponentInParent<EnemyBehavior>().ReduceLife(m_Player.m_AttackPower);
             }
 

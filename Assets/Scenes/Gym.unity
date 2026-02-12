@@ -179,6 +179,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Goblin
       objectReference: {fileID: 0}
+    - target: {fileID: 5980606029853777745, guid: 85ce32f2cadec5f4dbf7cc9f687aa4ba, type: 3}
+      propertyPath: m_XP
+      value: 2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -11252,6 +11256,10 @@ MonoBehaviour:
   m_EnemyPrefabList:
   - {fileID: 6886143638037921841, guid: da693f5b67b662e438bcf3c60aa968c3, type: 3}
   - {fileID: 4694525136479315631, guid: 85ce32f2cadec5f4dbf7cc9f687aa4ba, type: 3}
+  m_NumberOfEnemyToSpawn: 2
+  m_SpawnRadius: 10
+  m_DistanceToPlayer: 7
+  m_SpawningCooldown: 10
 --- !u!4 &611926196
 Transform:
   m_ObjectHideFlags: 0
@@ -81273,7 +81281,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3f0bab53e1fbe8c46b16271e472e011b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_IsFireBallUnlock: 1
+  m_IsFireBallUnlock: 0
   m_FireBallScript: {fileID: 3987324722148504320, guid: a6dd2f447415320409e8c42721994868, type: 3}
 --- !u!4 &1259712083
 Transform:
@@ -81295,28 +81303,11 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 7647335715994144173, guid: 315d4421bcfacb74c9ad1bc608d99502, type: 3}
   m_PrefabInstance: {fileID: 2261844958158545742}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1786451259 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 6160858480420159013, guid: 315d4421bcfacb74c9ad1bc608d99502, type: 3}
-  m_PrefabInstance: {fileID: 2261844958158545742}
-  m_PrefabAsset: {fileID: 0}
---- !u!61 &1786451260 stripped
+--- !u!61 &1574416776 stripped
 BoxCollider2D:
-  m_CorrespondingSourceObject: {fileID: 1752524967859967811, guid: 315d4421bcfacb74c9ad1bc608d99502, type: 3}
+  m_CorrespondingSourceObject: {fileID: 7684486915480147261, guid: 315d4421bcfacb74c9ad1bc608d99502, type: 3}
   m_PrefabInstance: {fileID: 2261844958158545742}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &1786451262
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1786451259}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 1bfeef21300313c4da4ef34c0f4d0e95, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1790469571
 GameObject:
   m_ObjectHideFlags: 0
@@ -81648,7 +81639,11 @@ PrefabInstance:
     - target: {fileID: 2286872174636563542, guid: 315d4421bcfacb74c9ad1bc608d99502, type: 3}
       propertyPath: m_AttackCollider
       value: 
-      objectReference: {fileID: 1786451260}
+      objectReference: {fileID: 1574416776}
+    - target: {fileID: 3881064018433839424, guid: 315d4421bcfacb74c9ad1bc608d99502, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5902340027661205048, guid: 315d4421bcfacb74c9ad1bc608d99502, type: 3}
       propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.size
       value: 1
@@ -81677,9 +81672,17 @@ PrefabInstance:
       propertyPath: m_ActionEvents.Array.data[5].m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
+    - target: {fileID: 7057680948930553823, guid: 315d4421bcfacb74c9ad1bc608d99502, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7647335715994144173, guid: 315d4421bcfacb74c9ad1bc608d99502, type: 3}
       propertyPath: m_Name
       value: Player
+      objectReference: {fileID: 0}
+    - target: {fileID: 7684486915480147261, guid: 315d4421bcfacb74c9ad1bc608d99502, type: 3}
+      propertyPath: m_IsTrigger
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9195305539727082245, guid: 315d4421bcfacb74c9ad1bc608d99502, type: 3}
       propertyPath: m_LocalPosition.x
@@ -81728,9 +81731,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 7647335715994144173, guid: 315d4421bcfacb74c9ad1bc608d99502, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1899955053}
-    - targetCorrespondingSourceObject: {fileID: 6160858480420159013, guid: 315d4421bcfacb74c9ad1bc608d99502, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1786451262}
   m_SourcePrefab: {fileID: 100100000, guid: 315d4421bcfacb74c9ad1bc608d99502, type: 3}
 --- !u!1001 &3675433430696600834
 PrefabInstance:

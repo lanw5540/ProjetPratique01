@@ -58,7 +58,7 @@ public class PlayerMovement : MonoBehaviour
     {
         if (m_CanDash)
         {
-            Debug.Log("Espace appuyer");
+            //Debug.Log("Espace appuyer");
             m_Coroutine = StartCoroutine(Dash());
             m_Coroutine = null;
 
