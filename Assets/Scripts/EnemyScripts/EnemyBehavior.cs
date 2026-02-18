@@ -16,6 +16,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
 
     [SerializeField]private bool m_IsMoving = true;
     [SerializeField] private int m_XP;  
+
     private EnemyAttack m_EnemyAttack;
     private float m_DelayBeforeNextAttack = 2f; 
     private bool m_IsAttacking = false;
