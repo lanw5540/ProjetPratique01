@@ -6,7 +6,7 @@ using UnityEngine.Rendering;
 
 public class EnemyBehavior : MonoBehaviour, IBaseStats
 {
-
+    private const string ATTACKING = "GoblinAttack";
     public float m_Health { get; set; }
     public float m_CurrentHealth { get; set; }
     public float m_MovementSpeed { get; set; }
@@ -17,7 +17,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     [SerializeField]private bool m_IsMoving = true;
     [SerializeField] private int m_XP;  
     private EnemyAttack m_EnemyAttack;
-    
+    private float m_DelayBeforeNextAttack = 2f; 
     private bool m_IsAttacking = false;
     private bool m_CanAttack = true;
     private bool m_IsInAttackingRange = false;
@@ -25,6 +25,9 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     private Coroutine m_Coroutine;
     private float m_elapsed;
     private PlayerBehavior m_Player;
+
+    private Animator m_Animator;
+
     protected void Awake()
     {
         m_CurrentHealth = m_Health;
@@ -97,14 +100,14 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
             m_IsAttacking = true;
             DoDamage(m_AttackPower);
             Debug.Log("DoDamage est appeler");
-            // m_Animator.SetBool(ATTACKING, m_IsAttacking);
+           // m_Animator.SetBool(ATTACKING, m_IsAttacking);
             // m_AttackCollider.enabled = true;
             yield return new WaitForSeconds(m_AttackSpeed);
             m_IsAttacking = false;
             m_IsMoving = true;
             // m_Animator.SetBool(ATTACKING, m_IsAttacking);
             // m_AttackCollider.enabled = false;
-            yield return new WaitForSeconds(m_AttackSpeed);
+            yield return new WaitForSeconds(m_DelayBeforeNextAttack);
             m_CanAttack = true;
 
 
