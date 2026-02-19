@@ -13,6 +13,8 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     public int m_PlayerXP {get ;private set; } = 0;
 
     public int m_XpForNextLevel { get; private set; } = 4;
+
+    public bool m_GainLevelWasCalled = false;
     private void Awake()
     {
         m_Health = 15f;
@@ -29,7 +31,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
 
     public void ReduceLife(float reduceAmount)
     {
-       
+        m_CurrentHealth -= reduceAmount;
     }
     private void GainLevel()
     {
@@ -41,6 +43,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
             Debug.Log("Le hero monte de level");
             Debug.Log("prochain niveau:");
             Debug.Log(m_XpForNextLevel);
+            m_GainLevelWasCalled = true;
         }
     }
     public void ReceiveXP(int xpAmount)
