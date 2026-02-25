@@ -1,3 +1,4 @@
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -5,7 +6,7 @@ using UnityEngine.UI;
 
 public class UI_Manager : MonoBehaviour
 {
-    private PlayerBehavior m_Player;
+    [SerializeField] private PlayerBehavior m_Player;
     private GameManager m_Game;
 
     private bool m_IsActive = false;
@@ -20,7 +21,7 @@ public class UI_Manager : MonoBehaviour
     [SerializeField] private Button m_UpgradeButton;
 
     [Header("Upgrade")]
-    public bool m_UpgradeChoiceIsVisible;
+    public bool m_UpgradeChoiceIsVisible = false;
     private void Awake()
     {
         m_Player = FindFirstObjectByType<PlayerBehavior>();
@@ -55,16 +56,34 @@ public class UI_Manager : MonoBehaviour
         m_GameTimerMinute.SetText(m_Game.m_Minute.ToString());
         m_GameTimerSecond.SetText(m_Game.m_Second.ToString());
         //Upgrade
-        if (m_Player.m_GainLevelWasCalled)
+
+        if (m_Player.GainLevel())
         {
-            MakeUpgradeVisible(m_IsActive);
+            m_UpgradeChoiceIsVisible = true;
+            
         }
+        else { m_UpgradeChoiceIsVisible = false; }
+
+        MakeUpgradeVisible(m_UpgradeChoiceIsVisible);
+        
     }
 
     private void MakeUpgradeVisible(bool isVisible)
     {
-        m_UpgradeButton.enabled = isVisible;
-        m_UpgradeButton.GetComponent<Image>().enabled = isVisible;
-       
+        if (isVisible)
+        {
+            m_UpgradeButton.enabled = isVisible;
+            m_UpgradeButton.GetComponent<Image>().enabled = isVisible;
+
+        }
     }
+
+    public void ButtonUpgradeClose()
+    {
+        m_UpgradeChoiceIsVisible = false;
+        m_UpgradeButton.enabled = false;
+        m_UpgradeButton.GetComponent<Image>().enabled = false;
+    }
+
+   
 }

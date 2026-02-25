@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 public class PlayerBehavior : MonoBehaviour, IBaseStats
@@ -22,6 +23,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     }
     private void Update()
     {
+        //m_GainLevelWasCalled = 
         GainLevel();
     }
     public void DoDamage(float damageAmount)
@@ -33,21 +35,25 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     {
         m_CurrentHealth -= reduceAmount;
     }
-    private void GainLevel()
+    public bool GainLevel()
     {
         if(m_PlayerXP>= m_XpForNextLevel)
         {
+            //m_GainLevelWasCalled = true;
             m_PlayerLevel++;
             m_XpForNextLevel += m_XpForNextLevel;
             m_PlayerXP = 0;
             Debug.Log("Le hero monte de level");
             Debug.Log("prochain niveau:");
             Debug.Log(m_XpForNextLevel);
-            m_GainLevelWasCalled = true;
+            return true;
         }
+        return false;
     }
     public void ReceiveXP(int xpAmount)
     {
         m_PlayerXP += xpAmount;
     }
+
+    
 }
