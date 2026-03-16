@@ -3,11 +3,9 @@ using UnityEngine;
 
 public class EnemyAttack : MonoBehaviour
 {
-     public bool m_InRange { get; private set; }
+    public bool m_InRange { get; private set; }
 
-    private float m_DelayBeforeNextAttack = 2f;
-   
-    private bool m_CanAttack = true;
+    
    
 
     private PlayerBehavior m_Player;
@@ -41,15 +39,15 @@ public class EnemyAttack : MonoBehaviour
         }
     }
 
-    private IEnumerator BaseEnemyAttack()
+    protected virtual IEnumerator BaseEnemyAttack()
     {
         while (m_InRange)
         {
-            m_Enemy.m_IsAttacking = true;
+            m_Enemy.SetIsAttacking(true);
             m_Player.ReduceLife(m_Enemy.m_AttackPower);
             Debug.Log("le player a perdu de la vie");
             yield return new WaitForSeconds(m_Enemy.m_AttackSpeed);
-            m_Enemy.m_IsAttacking = false;
+            m_Enemy.SetIsAttacking(false);
             
         }
 

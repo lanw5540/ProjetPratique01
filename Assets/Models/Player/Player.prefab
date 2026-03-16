@@ -99,7 +99,7 @@ GameObject:
   - component: {fileID: 7684486915480147261}
   - component: {fileID: 3425596785497371222}
   - component: {fileID: 3466462161085348395}
-  m_Layer: 0
+  m_Layer: 6
   m_Name: AttackCollider
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -468,6 +468,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ba66175e022b467468a7d781f34009a4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_GainLevelWasCalled: 0
 --- !u!114 &2286872174636563542
 MonoBehaviour:
   m_ObjectHideFlags: 0

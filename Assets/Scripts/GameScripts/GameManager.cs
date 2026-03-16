@@ -2,11 +2,18 @@ using UnityEngine;
 
 public class GameManager : MonoBehaviour
 {
+
     public float m_CurrentGameDuration { get; private set; }
     private int m_GameDuration { get; set; } = 5;
     public int m_Second { get; private set; }
     public int m_Minute { get; private set; }
+
     private float m_Elasped;
+
+    private void Awake()
+    {
+
+    }
     void Start()
     {
         
@@ -25,6 +32,8 @@ public class GameManager : MonoBehaviour
             //Partie fini
            
         }
+        
+       
     }
     private void TimerConversion(float second)
     {

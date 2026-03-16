@@ -1,14 +1,16 @@
+using NUnit.Framework;
 using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using System.Collections.Generic;
 
 
 public class UI_Manager : MonoBehaviour
 {
     [SerializeField] private PlayerBehavior m_Player;
     private GameManager m_Game;
-
+    private PassiveUpgrade m_PassiveUpgrade;
     private bool m_IsActive = false;
     [Header("UI Component")]
     [SerializeField] private Slider m_XpBar;
@@ -21,9 +23,14 @@ public class UI_Manager : MonoBehaviour
     [SerializeField] private Button m_UpgradeButton;
 
     [Header("Upgrade")]
+    private Button m_PrefabButton;
+   // private List<Button> m_ButtonList;
     public bool m_UpgradeChoiceIsVisible = false;
+
+    
     private void Awake()
     {
+        m_PassiveUpgrade = FindFirstObjectByType<PassiveUpgrade>();
         m_Player = FindFirstObjectByType<PlayerBehavior>();
         m_Game = FindFirstObjectByType<GameManager>();
         //xp bar
@@ -40,6 +47,7 @@ public class UI_Manager : MonoBehaviour
         //Upgrade
         m_UpgradeButton.enabled = false;
         m_UpgradeButton.GetComponent<Image>().enabled = false;
+        m_UpgradeButton.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
 
     }
     private void Update()
@@ -74,8 +82,12 @@ public class UI_Manager : MonoBehaviour
         {
             m_UpgradeButton.enabled = isVisible;
             m_UpgradeButton.GetComponent<Image>().enabled = isVisible;
+            m_UpgradeButton.GetComponentInChildren<TextMeshProUGUI>().enabled = isVisible;
+            GenerateButtonChoice();
+
 
         }
+        
     }
 
     public void ButtonUpgradeClose()
@@ -83,7 +95,14 @@ public class UI_Manager : MonoBehaviour
         m_UpgradeChoiceIsVisible = false;
         m_UpgradeButton.enabled = false;
         m_UpgradeButton.GetComponent<Image>().enabled = false;
+        m_UpgradeButton.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
+        Time.timeScale = 1;
     }
-
+    
+    private void GenerateButtonChoice()
+    {
+        m_UpgradeButton.GetComponentInChildren<TextMeshProUGUI>().SetText(m_PassiveUpgrade.m_UpgradeName);
+        m_UpgradeButton.onClick.AddListener(m_PassiveUpgrade.IncrementProjectile);
+    }
    
 }

@@ -2,8 +2,8 @@ using UnityEngine;
 
 public class ProjectilePrefabBehavior : MonoBehaviour
 {
-    [SerializeField] private float m_ProjectilePower = 1f;
-    [SerializeField] private float m_ProjectileLifeDuration = 0.5f;
+    [SerializeField] protected float m_ProjectilePower = 1f;
+    [SerializeField] protected float m_ProjectileLifeDuration = 0.5f;
     private float m_Elasped;
     void Update()
     {

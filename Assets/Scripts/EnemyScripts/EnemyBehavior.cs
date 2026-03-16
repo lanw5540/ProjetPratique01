@@ -1,7 +1,9 @@
 using System.Collections;
+using System.Runtime.InteropServices.WindowsRuntime;
 using Unity.VisualScripting;
 using UnityEditor.ShaderGraph.Drawing;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.Rendering;
 
 public class EnemyBehavior : MonoBehaviour, IBaseStats
@@ -18,7 +20,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     [SerializeField] private int m_XP;
 
     
-    public bool m_IsAttacking = false;
+    private bool m_IsAttacking = false;
     //private float m_DelayBeforeNextAttack = 2f; 
     //private bool m_CanAttack = true;
     //private bool m_IsInAttackingRange = false;
@@ -41,21 +43,22 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     }
     protected void Update()
     {
+        if (m_CurrentHealth <= 0f)
+        {
+            Death();
+        }
 
 
 
         if (m_IsAttacking)
         {
-            m_Animator.SetBool("IsAttacking", true);
+           m_Animator.SetBool("IsAttacking", true);
+          // Movement(false);
         }
         else
         {
             m_Animator.SetBool("IsAttacking", false);
-        }
-        Movement(m_IsMoving);
-        if (m_CurrentHealth <= 0f)
-        {
-            Death();
+            //Movement(m_IsMoving);
         }
     }
 
@@ -77,17 +80,27 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
 
     public virtual void Movement(bool isMoving)
     {
+        Vector2 moveDirection = (m_Player.transform.position - gameObject.transform.position).normalized;
         if (isMoving)
         {
-            Vector2 moveDirection = (m_Player.transform.position - gameObject.transform.position).normalized;
 
             gameObject.GetComponent<Rigidbody2D>().linearVelocity = moveDirection * m_MovementSpeed;
 
         }
+        else
+        {
+            gameObject.GetComponent<Rigidbody2D>().linearVelocity = moveDirection * 0f;
+        }
 
     }
 
-
-
+    public void SetIsAttacking(bool state)
+    {
+        m_IsAttacking = state;
+    }
+    public bool GetIsAttacking()
+    {
+        return m_IsAttacking;
+    }
 }
 

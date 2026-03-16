@@ -46,6 +46,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
             Debug.Log("Le hero monte de level");
             Debug.Log("prochain niveau:");
             Debug.Log(m_XpForNextLevel);
+            Time.timeScale = 0;
             return true;
         }
         return false;
