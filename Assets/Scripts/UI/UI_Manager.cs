@@ -21,13 +21,14 @@ public class UI_Manager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI m_GameTimerSecond;
 
     [SerializeField] private Button m_UpgradeButton;
+    [SerializeField] private List<Button> m_m_UpgradeButtonLists = new();
 
     [Header("Upgrade")]
     private Button m_PrefabButton;
-   // private List<Button> m_ButtonList;
+    // private List<Button> m_ButtonList;
     public bool m_UpgradeChoiceIsVisible = false;
 
-    
+
     private void Awake()
     {
         m_PassiveUpgrade = FindFirstObjectByType<PassiveUpgrade>();
@@ -45,9 +46,12 @@ public class UI_Manager : MonoBehaviour
         m_GameTimerMinute.SetText(m_Game.m_Minute.ToString());
         m_GameTimerSecond.SetText(m_Game.m_Second.ToString());
         //Upgrade
-        m_UpgradeButton.enabled = false;
-        m_UpgradeButton.GetComponent<Image>().enabled = false;
-        m_UpgradeButton.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
+        foreach (Button button in m_m_UpgradeButtonLists)
+        {
+            button.enabled = false;
+            button.GetComponent<Image>().enabled = false;
+            button.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
+        }
 
     }
     private void Update()
@@ -68,41 +72,43 @@ public class UI_Manager : MonoBehaviour
         if (m_Player.GainLevel())
         {
             m_UpgradeChoiceIsVisible = true;
-            
+
         }
         else { m_UpgradeChoiceIsVisible = false; }
 
         MakeUpgradeVisible(m_UpgradeChoiceIsVisible);
-        
+
     }
 
     private void MakeUpgradeVisible(bool isVisible)
     {
         if (isVisible)
         {
-            m_UpgradeButton.enabled = isVisible;
-            m_UpgradeButton.GetComponent<Image>().enabled = isVisible;
-            m_UpgradeButton.GetComponentInChildren<TextMeshProUGUI>().enabled = isVisible;
-            GenerateButtonChoice();
+            foreach (Button button in m_m_UpgradeButtonLists)
+            {
+                button.enabled = isVisible;
+                button.GetComponent<Image>().enabled = isVisible;
+                button.GetComponentInChildren<TextMeshProUGUI>().enabled = isVisible;
+                m_PassiveUpgrade.GenerateButtonChoice(button);
+            }
 
 
         }
-        
+
     }
 
     public void ButtonUpgradeClose()
     {
         m_UpgradeChoiceIsVisible = false;
         m_UpgradeButton.enabled = false;
-        m_UpgradeButton.GetComponent<Image>().enabled = false;
-        m_UpgradeButton.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
+        foreach (Button button in m_m_UpgradeButtonLists)
+        {
+            button.GetComponent<Image>().enabled = false;
+            button.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
+        }
+        
         Time.timeScale = 1;
     }
-    
-    private void GenerateButtonChoice()
-    {
-        m_UpgradeButton.GetComponentInChildren<TextMeshProUGUI>().SetText(m_PassiveUpgrade.m_UpgradeName);
-        m_UpgradeButton.onClick.AddListener(m_PassiveUpgrade.IncrementProjectile);
-    }
-   
+
+
 }

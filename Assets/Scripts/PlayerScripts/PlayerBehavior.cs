@@ -35,6 +35,14 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     {
         m_CurrentHealth -= reduceAmount;
     }
+    public void GainHealth()
+    {
+        m_Health++;
+    }
+    public void GainPower()
+    {
+        m_AttackPower++;
+    }
     public bool GainLevel()
     {
         if(m_PlayerXP>= m_XpForNextLevel)
