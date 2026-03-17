@@ -20,7 +20,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     public bool m_GainLevelWasCalled = false;
 
     //temporaire pour debugguer
-    public bool m_CanDie = true;
+    public bool m_CanDie { get; set; } = true;
     private void Awake()
     {
         m_Health = 15f;
@@ -31,6 +31,11 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
         //m_GainLevelWasCalled = 
         GainLevel();
         Death();
+
+        if(m_CurrentHealth > m_Health)
+        {
+            m_CurrentHealth = m_Health;
+        }
     }
     public void DoDamage(float damageAmount)
     {

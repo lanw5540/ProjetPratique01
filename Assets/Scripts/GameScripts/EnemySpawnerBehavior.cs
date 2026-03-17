@@ -40,7 +40,7 @@ public class EnemySpawnerBehavior : MonoBehaviour
                 SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
                 m_Elasped = 0;
             }
-            if(m_Game.m_Minute >= 1)
+            if (m_Game.m_Minute >= 1)
             {
                 SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
                 SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
@@ -62,4 +62,14 @@ public class EnemySpawnerBehavior : MonoBehaviour
         }
 
     }
+
+    public void SpawnGoblin()
+    {
+        GameObject newEnemy = Instantiate(m_EnemyPrefabList[0], m_Player.transform.position, Quaternion.identity);
+    }
+    public void SpawnBat()
+    {
+        GameObject newEnemy = Instantiate(m_EnemyPrefabList[1], m_Player.transform.position, Quaternion.identity);
+    }
+
 }

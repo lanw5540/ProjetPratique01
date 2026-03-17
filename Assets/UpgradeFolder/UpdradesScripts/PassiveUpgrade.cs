@@ -39,6 +39,10 @@ public class PassiveUpgrade : MonoBehaviour
     {
         m_player.GainPower();
     }
+    public void HealPlayer()
+    {
+        m_player.m_CurrentHealth += 10;
+    }
     public void GenerateButtonChoice(Button button)
     {
         m_RandomIndex = Random.RandomRange(0, m_ListNameUpgrade.Count);
@@ -65,6 +69,10 @@ public class PassiveUpgrade : MonoBehaviour
         {
             button.onClick.AddListener(m_upgrade.UnlockFireBall);
             m_FireBallIsUnlock = true;
+        }
+        if (m_UpgradeName == "Heal_10hp")
+        {
+            button.onClick.AddListener(HealPlayer);
         }
     }
 }
