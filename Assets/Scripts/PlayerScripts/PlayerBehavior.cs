@@ -1,5 +1,7 @@
 using System.Collections;
+using UnityEditor.SearchService;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 public class PlayerBehavior : MonoBehaviour, IBaseStats
 {
@@ -16,6 +18,9 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     public int m_XpForNextLevel { get; private set; } = 4;
 
     public bool m_GainLevelWasCalled = false;
+
+    //temporaire pour debugguer
+    public bool m_CanDie = true;
     private void Awake()
     {
         m_Health = 15f;
@@ -25,6 +30,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     {
         //m_GainLevelWasCalled = 
         GainLevel();
+        Death();
     }
     public void DoDamage(float damageAmount)
     {
@@ -64,5 +70,12 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
         m_PlayerXP += xpAmount;
     }
 
+    private void Death()
+    {
+        if (m_CurrentHealth <= 0 && m_CanDie)
+        {
+            SceneManager.LoadScene("Gym");
+        }
+    }
     
 }

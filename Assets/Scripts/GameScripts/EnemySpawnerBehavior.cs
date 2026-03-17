@@ -12,8 +12,12 @@ public class EnemySpawnerBehavior : MonoBehaviour
     [SerializeField] private float m_DistanceToPlayer = 7f;
     private float m_Elasped;
     [SerializeField] private float m_SpawningCooldown = 10f;
+
+    private GameManager m_Game;
+
     public void Awake()
     {
+        m_Game = GetComponentInParent<GameManager>();
         m_Player = FindFirstObjectByType<PlayerBehavior>();
         m_PlayerPosition = m_Player.transform.position;
         m_RandomSpawningPoint = m_PlayerPosition + (Random.insideUnitCircle * m_SpawnRadius);
@@ -31,14 +35,24 @@ public class EnemySpawnerBehavior : MonoBehaviour
         }
         if (m_Elasped >= m_SpawningCooldown)
         {
-            SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
-            m_Elasped = 0;
+            if (m_Game.m_Minute < 1)
+            {
+                SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
+                m_Elasped = 0;
+            }
+            if(m_Game.m_Minute >= 1)
+            {
+                SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
+                SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
+                m_Elasped = 0;
+
+            }
         }
     }
 
 
 
-    private void SpawnEnemy(GameObject enemy, Vector2 position, int numberToSpawn)
+    public void SpawnEnemy(GameObject enemy, Vector2 position, int numberToSpawn)
     {
         Vector2 offset = new Vector2(1, 1);
         for (int i = 0; i < numberToSpawn; i++)

@@ -43,6 +43,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     }
     protected void Update()
     {
+        Movement(true);
         if (m_CurrentHealth <= 0f)
         {
             Death();
@@ -53,12 +54,12 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
         if (m_IsAttacking)
         {
            m_Animator.SetBool("IsAttacking", true);
-          // Movement(false);
+          Movement(false);
         }
         else
         {
             m_Animator.SetBool("IsAttacking", false);
-            //Movement(m_IsMoving);
+            Movement(m_IsMoving);
         }
     }
 
