@@ -4,6 +4,7 @@ using UnityEngine.UIElements;
 
 public class Projectile : MonoBehaviour
 {
+    //ajouter des setteur pour eviter de mettre des variable public.
     public int m_numberOfProjectile = 1;
     [SerializeField] GameObject m_Prefab;
     protected PlayerAttack m_PlayerAttack;

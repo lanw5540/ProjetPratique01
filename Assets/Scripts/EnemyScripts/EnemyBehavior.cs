@@ -1,10 +1,6 @@
-using System.Collections;
-using System.Runtime.InteropServices.WindowsRuntime;
-using Unity.VisualScripting;
-using UnityEditor.ShaderGraph.Drawing;
+
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.Rendering;
+
 
 public class EnemyBehavior : MonoBehaviour, IBaseStats
 {
@@ -43,7 +39,9 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     }
     protected void Update()
     {
-        Movement(true);
+       
+        Movement(m_IsMoving);
+        
         if (m_CurrentHealth <= 0f)
         {
             Death();
@@ -53,12 +51,18 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
 
         if (m_IsAttacking)
         {
-           m_Animator.SetBool("IsAttacking", true);
-          Movement(false);
+            if (m_Animator != null)
+            {
+                 m_Animator.SetBool("IsAttacking", true);
+            }
+            Movement(false);
         }
         else
         {
-            m_Animator.SetBool("IsAttacking", false);
+            if(m_Animator != null)
+            {
+                m_Animator.SetBool("IsAttacking", false);
+            }
             Movement(m_IsMoving);
         }
     }
@@ -70,6 +74,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
 
     public virtual void Death()
     {
+        m_IsAlive = false;
         Destroy(gameObject);
         m_Player.ReceiveXP(m_XP);
     }

@@ -43,6 +43,10 @@ public class PassiveUpgrade : MonoBehaviour
     {
         m_player.m_CurrentHealth += 10;
     }
+
+
+    //Comparer des string nest pas la meilleur solution, mais ca fontionne pour le moment. changer pour 
+    //des SO serait surment plus wise.
     public void GenerateButtonChoice(Button button)
     {
         m_RandomIndex = Random.RandomRange(0, m_ListNameUpgrade.Count);
