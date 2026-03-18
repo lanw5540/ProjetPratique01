@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Windows;
 
 public class GameManager : MonoBehaviour
 {
@@ -32,8 +33,12 @@ public class GameManager : MonoBehaviour
             //Partie fini
            
         }
-        
-       
+        if (UnityEngine.Input.GetKeyDown(KeyCode.Escape))
+        {
+            Application.Quit();
+
+        }
+
     }
     private void TimerConversion(float second)
     {
