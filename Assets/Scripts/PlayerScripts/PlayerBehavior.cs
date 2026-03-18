@@ -18,12 +18,15 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
 
     public bool m_GainLevelWasCalled = false;
 
+
     //temporaire pour debugguer
     public bool m_CanDie { get; set; } = true;
+    public Scene m_ActualScene;
     private void Awake()
     {
         m_Health = 15f;
         m_CurrentHealth = m_Health;
+        m_ActualScene = SceneManager.GetActiveScene();
     }
     private void Update()
     {
@@ -78,7 +81,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     {
         if (m_CurrentHealth <= 0 && m_CanDie)
         {
-            SceneManager.LoadScene("Gym");
+            SceneManager.LoadScene(m_ActualScene.name);
         }
     }
     

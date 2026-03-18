@@ -27,6 +27,7 @@ public class PassiveUpgrade : MonoBehaviour
     }
     public void IncrementProjectile()
     {
+        
         m_projectile = FindFirstObjectByType<FireBall>();
         m_projectile.SetNumberOfProjectiles(1);
         

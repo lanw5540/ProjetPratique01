@@ -35,20 +35,20 @@ public class EnemySpawnerBehavior : MonoBehaviour
         }
         if (m_Elasped >= m_SpawningCooldown)
         {
-            if (m_Game.m_Minute >= 3)
+            if (m_Game.m_Minute >= 2)
             {
                 SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn *2);
                 SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn *2);
                 m_Elasped = 0;
             }
-            if (m_Game.m_Minute >= 2)
+            if (m_Game.m_Minute >= 1)
             {
                 SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn+2);
                 SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn+2);
                 m_Elasped = 0;
 
             }
-            if (m_Game.m_Minute < 1)
+            if (m_Game.m_Minute <= 0)
             {
                 SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
                 m_Elasped = 0;
