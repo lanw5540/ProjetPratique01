@@ -1,4 +1,5 @@
 
+using System.Collections;
 using UnityEngine;
 
 
@@ -15,6 +16,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     [SerializeField] private bool m_IsMoving = true;
     [SerializeField] private int m_XP;
 
+    
     
     private bool m_IsAttacking = false;
     //private float m_DelayBeforeNextAttack = 2f; 
@@ -80,6 +82,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     }
     public virtual void ReduceLife(float reduceAmount)
     {
+        StartCoroutine(HitAnimation());
         m_CurrentHealth -= reduceAmount;
         Debug.Log(m_CurrentHealth);
     }
@@ -107,6 +110,19 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     public bool GetIsAttacking()
     {
         return m_IsAttacking;
+    }
+
+    public IEnumerator HitAnimation()
+    {
+        for (int i = 0; i < 3; i++) 
+        {
+            m_Sprite.enabled = false;
+            yield return new WaitForSeconds(0.1f);
+
+            m_Sprite.enabled = true;
+            yield return new WaitForSeconds(0.1f);
+        }
+
     }
 }
 
