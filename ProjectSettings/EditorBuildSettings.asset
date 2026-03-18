@@ -6,11 +6,11 @@ EditorBuildSettings:
   serializedVersion: 2
   m_Scenes:
   - enabled: 1
-    path: Assets/Scenes/GameProto.unity
-    guid: 4e74426c4efaab64bbdd03ff85389d22
-  - enabled: 1
     path: Assets/Scenes/Gym.unity
     guid: 0856d609cd92dc54b938afc73e09c6c5
+  - enabled: 0
+    path: Assets/Scenes/GameProto.unity
+    guid: 4e74426c4efaab64bbdd03ff85389d22
   - enabled: 0
     path: Assets/Scenes/Game.unity
     guid: 8c9cfa26abfee488c85f1582747f6a02

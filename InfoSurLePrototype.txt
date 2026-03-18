@@ -1,0 +1,5 @@
+Echappe : quitte le jeu
+w/a/s/d : Deplacement du joueur
+espace : Dash (si le joueur est en deplacement)
+
+*Les ennemys spawn au 10 secondes et le nombre augment au minute
