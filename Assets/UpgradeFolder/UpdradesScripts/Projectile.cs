@@ -5,7 +5,7 @@ using UnityEngine.UIElements;
 public class Projectile : MonoBehaviour
 {
     //ajouter des setteur pour eviter de mettre des variable public.
-    public int m_numberOfProjectile = 1;
+
     [SerializeField] GameObject m_Prefab;
     protected PlayerAttack m_PlayerAttack;
     protected PlayerBehavior m_Player;
@@ -62,9 +62,9 @@ public class Projectile : MonoBehaviour
     }
     protected void InstantiateProjectile()
     {
-        float startingAngle = -IncrementationAngle * (m_numberOfProjectile - 1) / 2f; 
+        float startingAngle = -IncrementationAngle * (m_Player.m_NumberOfProjectile - 1) / 2f; 
 
-        for (int i = 0; i < m_numberOfProjectile; i++)
+        for (int i = 0; i < m_Player.m_NumberOfProjectile; i++)
         {
             float angle = startingAngle + IncrementationAngle * i;
 
@@ -81,8 +81,5 @@ public class Projectile : MonoBehaviour
         yield return null;
     }
 
-    public void SetNumberOfProjectiles(int amount)
-    {
-        m_numberOfProjectile += amount;
-    }
+    
 }

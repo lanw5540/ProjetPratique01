@@ -18,12 +18,12 @@ public class EnemyRangeAttack : MonoBehaviour
         if (m_InRange)
         {
             m_Enemy.Movement(false);
-            Debug.Log("PlayerInRange");
+           // Debug.Log("PlayerInRange");
             m_ElapsedAttack += Time.deltaTime;
             if (m_ElapsedAttack >= m_Enemy.m_AttackSpeed)
             {
                 m_Enemy.SetIsAttacking(true);
-                Debug.Log("EnemyAttack");
+                //Debug.Log("EnemyAttack");
                 m_ElapsedAttack = 0f;
             }
             else { m_Enemy.SetIsAttacking(false); }

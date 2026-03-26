@@ -8,6 +8,7 @@ using System.Collections.Generic;
 
 public class UI_Manager : MonoBehaviour
 {
+
     [SerializeField] private PlayerBehavior m_Player;
     private GameManager m_Game;
     private PassiveUpgrade m_PassiveUpgrade;
@@ -23,12 +24,18 @@ public class UI_Manager : MonoBehaviour
     [SerializeField] private Button m_UpgradeButton;
     [SerializeField] private List<Button> m_m_UpgradeButtonLists = new();
 
+    [Header("UI Component")]
+    [SerializeField] private TextMeshProUGUI m_PowerValue;
+    [SerializeField] private TextMeshProUGUI m_MaxHealthValue;
+    [SerializeField] private TextMeshProUGUI m_ProjectileValue;
+    [SerializeField] private TextMeshProUGUI m_OrbitalValue;
+
     [Header("Upgrade")]
     private Button m_PrefabButton;
     // private List<Button> m_ButtonList;
     public bool m_UpgradeChoiceIsVisible = false;
 
-
+    private OrbitaleSphere m_Orbital;
     private void Awake()
     {
         m_PassiveUpgrade = FindFirstObjectByType<PassiveUpgrade>();
@@ -78,6 +85,15 @@ public class UI_Manager : MonoBehaviour
 
         MakeUpgradeVisible(m_UpgradeChoiceIsVisible);
 
+        //Stats menu
+        m_PowerValue.SetText(m_Player.m_AttackPower.ToString());
+        m_MaxHealthValue.SetText(m_Player.m_Health.ToString());
+        m_ProjectileValue.SetText(m_Player.m_NumberOfProjectile.ToString());
+        if(m_Orbital != null)
+        {
+            m_OrbitalValue.SetText(m_Orbital.m_orbitalData.m_numberOfObject.ToString());
+        }
+
     }
 
     private void MakeUpgradeVisible(bool isVisible)
@@ -105,10 +121,15 @@ public class UI_Manager : MonoBehaviour
         {
             button.GetComponent<Image>().enabled = false;
             button.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
+            button.onClick.RemoveAllListeners();
+            Debug.Log("les functions on etait enlever des boutons");
         }
         
         Time.timeScale = 1;
     }
 
-
+    public void SetOrbital(OrbitaleSphere component)
+    {
+        m_Orbital = component;
+    }
 }

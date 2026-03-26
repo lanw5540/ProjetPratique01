@@ -24,7 +24,7 @@ public class EnemyAttack : MonoBehaviour
     {
         if (collision.GetComponent<PlayerBehavior>())
         {
-            Debug.Log("Player toucher");
+           // Debug.Log("Player toucher");
             m_InRange = true;
             StartCoroutine(BaseEnemyAttack());
         }
@@ -33,7 +33,7 @@ public class EnemyAttack : MonoBehaviour
     {
         if (collision.GetComponent<PlayerBehavior>())
         {
-            Debug.Log("Player sortie du range");
+            //Debug.Log("Player sortie du range");
             m_InRange = false;
 
         }
@@ -45,7 +45,7 @@ public class EnemyAttack : MonoBehaviour
         {
             m_Enemy.SetIsAttacking(true);
             m_Player.ReduceLife(m_Enemy.m_AttackPower);
-            Debug.Log("le player a perdu de la vie");
+            //Debug.Log("le player a perdu de la vie");
             yield return new WaitForSeconds(m_Enemy.m_AttackSpeed);
             m_Enemy.SetIsAttacking(false);
             

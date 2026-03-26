@@ -84,7 +84,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     {
         StartCoroutine(HitAnimation());
         m_CurrentHealth -= reduceAmount;
-        Debug.Log(m_CurrentHealth);
+        //Debug.Log(m_CurrentHealth);
     }
 
     public virtual void Movement(bool isMoving)

@@ -347,10 +347,10 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 611926196}
-  - {fileID: 1259712083}
+  - {fileID: 387552423}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1 &431516163
+--- !u!1 &387552422
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -358,49 +358,45 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 431516165}
-  - component: {fileID: 431516164}
+  - component: {fileID: 387552423}
+  - component: {fileID: 387552424}
   m_Layer: 0
-  m_Name: PassiveUpgrade
+  m_Name: UpgradeManager
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &431516164
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 431516163}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 84a28870e3b74e944a3249c02919a10c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_UpgradeName: 
-  m_ListNameUpgrade:
-  - Projectil ++
-  - Health ++
-  - Attack Power ++
-  - FireBall
-  - Heal_10hp
---- !u!4 &431516165
+--- !u!4 &387552423
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 431516163}
+  m_GameObject: {fileID: 387552422}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -3.5113392, y: 0.5358076, z: -0.004467353}
+  m_LocalPosition: {x: 4.1330557, y: -2.3104734, z: -0.05190445}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 1259712083}
+  m_Children:
+  - {fileID: 1756264323}
+  m_Father: {fileID: 342492818}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &387552424
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 387552422}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3f0bab53e1fbe8c46b16271e472e011b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_FireBallScript: {fileID: 3987324722148504320, guid: a6dd2f447415320409e8c42721994868, type: 3}
+  m_OrbitalScript: {fileID: 1630317200246970967, guid: d2ec17882b7f5d24e96a7180bcc3613c, type: 3}
 --- !u!1 &439005031
 GameObject:
   m_ObjectHideFlags: 0
@@ -583,7 +579,7 @@ PrefabInstance:
     - target: {fileID: 6616287521072427763, guid: e584046b4b6d4fe4091f7aeadd68ac23, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 1259712082}
+      objectReference: {fileID: 0}
     - target: {fileID: 6616287521072427763, guid: e584046b4b6d4fe4091f7aeadd68ac23, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: ButtonUpgradeClose
@@ -100213,53 +100209,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1161184610}
   m_CullTransparentMesh: 1
---- !u!1 &1259712081
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1259712083}
-  - component: {fileID: 1259712082}
-  m_Layer: 0
-  m_Name: UpgradeManager
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1259712082
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1259712081}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 3f0bab53e1fbe8c46b16271e472e011b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  m_IsFireBallUnlock: 1
-  m_FireBallScript: {fileID: 3987324722148504320, guid: a6dd2f447415320409e8c42721994868, type: 3}
---- !u!4 &1259712083
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1259712081}
-  serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 4.1330557, y: -2.3104734, z: -0.05190445}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 431516165}
-  m_Father: {fileID: 342492818}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1339733380
 GameObject:
   m_ObjectHideFlags: 0
@@ -100707,6 +100656,56 @@ MonoBehaviour:
   - {fileID: 2069340842}
   - {fileID: 450187224}
   m_UpgradeChoiceIsVisible: 0
+--- !u!1 &1756264322
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1756264323}
+  - component: {fileID: 1756264324}
+  m_Layer: 0
+  m_Name: PassiveUpgrade
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1756264323
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1756264322}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: -3.5113392, y: 0.5358076, z: -0.004467353}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 387552423}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1756264324
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1756264322}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 84a28870e3b74e944a3249c02919a10c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ListNameUpgrade:
+  - Health ++
+  - Attack Power ++
+  - Heal_10hp
+  - FireBall
+  - OrbitalSphere
 --- !u!1 &1790469571
 GameObject:
   m_ObjectHideFlags: 0
@@ -101144,7 +101143,7 @@ PrefabInstance:
     - target: {fileID: 6616287521072427763, guid: e584046b4b6d4fe4091f7aeadd68ac23, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 1259712082}
+      objectReference: {fileID: 0}
     - target: {fileID: 6616287521072427763, guid: e584046b4b6d4fe4091f7aeadd68ac23, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: ButtonUpgradeClose
@@ -101416,7 +101415,7 @@ PrefabInstance:
     - target: {fileID: 6616287521072427763, guid: e584046b4b6d4fe4091f7aeadd68ac23, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
       value: 
-      objectReference: {fileID: 1259712082}
+      objectReference: {fileID: 0}
     - target: {fileID: 6616287521072427763, guid: e584046b4b6d4fe4091f7aeadd68ac23, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
       value: ButtonUpgradeClose

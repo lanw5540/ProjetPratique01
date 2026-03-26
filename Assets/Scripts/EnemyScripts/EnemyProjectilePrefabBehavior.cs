@@ -7,7 +7,7 @@ public class EnemyProjectilePrefabBehavior : ProjectilePrefabBehavior
     {
         if (collision.GetComponent<PlayerBehavior>())
         {
-            Debug.Log(collision);
+           // Debug.Log(collision);
             collision.GetComponent<PlayerBehavior>().ReduceLife(m_ProjectilePower);
             Destroy(gameObject);
 

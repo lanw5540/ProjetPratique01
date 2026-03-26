@@ -16,8 +16,10 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
 
     public int m_XpForNextLevel { get; private set; } = 4;
 
-    public bool m_GainLevelWasCalled = false;
-
+    public int m_NumberOfProjectile { get; private set; } = 1;
+   // public int m_NumberOfOrbitals { get; private set; } = 1;
+    public void SetNumberOfProjectile() { m_NumberOfProjectile ++; }
+    //public void SetNumberOfOrbitals() { m_NumberOfOrbitals++; }
 
     //temporaire pour debugguer
     public bool m_CanDie { get; set; } = true;
@@ -30,7 +32,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     }
     private void Update()
     {
-        //m_GainLevelWasCalled = 
+        
         GainLevel();
         Death();
 
@@ -60,13 +62,11 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     {
         if(m_PlayerXP>= m_XpForNextLevel)
         {
-            //m_GainLevelWasCalled = true;
+            
             m_PlayerLevel++;
             m_XpForNextLevel += m_XpForNextLevel;
             m_PlayerXP = 0;
-            Debug.Log("Le hero monte de level");
-            Debug.Log("prochain niveau:");
-            Debug.Log(m_XpForNextLevel);
+        
             Time.timeScale = 0;
             return true;
         }

@@ -6,12 +6,16 @@ using UnityEngine.UI;
 public class PassiveUpgrade : MonoBehaviour
 {
     private Projectile m_projectile;
-    public string m_UpgradeName;
+    private string m_UpgradeName;
     public List<string> m_ListNameUpgrade;
     private int m_RandomIndex;
     private PlayerBehavior m_player;
     private UpgradeManager m_upgrade;
-    private bool m_FireBallIsUnlock =false;
+    private OrbitaleSphere m_Orbitale;
+
+
+    private bool m_FireBallIsUnlock = false;
+    private bool m_OrbitallIsUnlock = false;
 
 
 
@@ -20,6 +24,7 @@ public class PassiveUpgrade : MonoBehaviour
         
         m_player = FindFirstObjectByType<PlayerBehavior>();
         m_upgrade = GetComponentInParent<UpgradeManager>();
+         
     }
     private void Update()
     {
@@ -29,22 +34,33 @@ public class PassiveUpgrade : MonoBehaviour
     {
         
         m_projectile = FindFirstObjectByType<FireBall>();
-        m_projectile.SetNumberOfProjectiles(1);
-        
+        m_player.SetNumberOfProjectile();
+        Debug.Log("projectile incrementer");
+
     }
     public void IncrementPlayerHealth()
     {
         m_player.GainHealth();
+        Debug.Log("Vie incrementer");
     }
     public void IncrementPlayerPower()
     {
         m_player.GainPower();
+        Debug.Log("Force incrementer");
     }
     public void HealPlayer()
     {
         m_player.m_CurrentHealth += 10;
+        Debug.Log("player se soigne");
     }
-
+    public void IncrementOrbital()
+    {
+        if(m_Orbitale != null)
+        {
+            m_Orbitale.IncrementOrbitalNumbers();
+            Debug.Log("plus d'orbital");
+        }
+    }
 
     //Comparer des string nest pas la meilleur solution, mais ca fontionne pour le moment. changer pour 
     //des SO serait surment plus wise.
@@ -53,31 +69,72 @@ public class PassiveUpgrade : MonoBehaviour
         m_RandomIndex = Random.RandomRange(0, m_ListNameUpgrade.Count);
         m_UpgradeName = m_ListNameUpgrade[m_RandomIndex];
 
+       
+
+
         button.GetComponentInChildren<TextMeshProUGUI>().SetText(m_UpgradeName);
 
-        if (m_UpgradeName == "Projectil ++")
+        if (m_UpgradeName == "++Projectil")
         {
             button.onClick.AddListener(IncrementProjectile);
-            Debug.Log("projectile incrementer");
+            
         }
         if (m_UpgradeName == "Health ++")
         {
             button.onClick.AddListener(IncrementPlayerHealth);
-            Debug.Log("Vie incrementer");
+            
         }
         if (m_UpgradeName == "Attack Power ++")
         {
             button.onClick.AddListener(IncrementPlayerPower);
-            Debug.Log("Force incrementer");
-        }
-        if (m_UpgradeName == "FireBall" && !m_FireBallIsUnlock)
-        {
-            button.onClick.AddListener(m_upgrade.UnlockFireBall);
-            m_FireBallIsUnlock = true;
+            
         }
         if (m_UpgradeName == "Heal_10hp")
         {
             button.onClick.AddListener(HealPlayer);
         }
+        if (!m_FireBallIsUnlock)
+        {
+            if (m_UpgradeName == "FireBall")
+            {
+                button.onClick.AddListener(m_upgrade.UnlockFireBall);
+                
+            }
+        }
+        if (!m_OrbitallIsUnlock)
+        {
+            if (m_UpgradeName == "OrbitalSphere")
+            {
+                button.onClick.AddListener(m_upgrade.UnlockOrbital);
+               
+            }
+        }
+        if (m_OrbitallIsUnlock)
+        {
+            if(m_UpgradeName == "++Orbital")
+            {
+                button.onClick.AddListener(IncrementOrbital);
+            }
+        }
+    }
+
+    private void CheckIfAlreadyUnlock(bool condition, string powerName)
+    {
+        if(condition && m_UpgradeName == powerName)
+        {
+            m_UpgradeName = m_ListNameUpgrade[m_RandomIndex];
+        }
+    }
+
+    public void SetFireballUnlock(bool state) { m_FireBallIsUnlock = state;}
+    public void SetOrbitalUnlock(bool state) { m_OrbitallIsUnlock = state;}
+
+    public void AddUpgradeNameToList(string upgradeName)
+    {
+        m_ListNameUpgrade.Add(upgradeName);
+    }
+    public void SetOrbital(OrbitaleSphere component)
+    {
+        m_Orbitale = component;
     }
 }

@@ -17,7 +17,7 @@ public class ProjectilePrefabBehavior : MonoBehaviour
     {
         if (collision.GetComponent<EnemyBehavior>())
         {
-            Debug.Log(collision);
+            //Debug.Log(collision);
             collision.GetComponent<EnemyBehavior>().ReduceLife(m_ProjectilePower);
             Destroy(gameObject);
 

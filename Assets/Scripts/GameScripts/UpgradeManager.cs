@@ -2,30 +2,47 @@ using UnityEngine;
 
 public class UpgradeManager : MonoBehaviour
 {
-    [SerializeField] private bool m_IsFireBallUnlock = false;
-    [SerializeField] private GameObject m_FireBallScript;
 
-    private UI_Manager m_UiManager;
+    [SerializeField] private GameObject m_FireBallScript;
+    [SerializeField] private OrbitaleSphere m_OrbitalScript;
+    private PassiveUpgrade m_PassiveUpgrade;
+    
 
     //test
     private GameObject m_fireball;
-
+    private GameObject m_Orbital;
     private PlayerBehavior m_Player;
     private void Awake()
     {
-        m_UiManager = FindFirstObjectByType<UI_Manager>();
+        
         m_Player = FindFirstObjectByType<PlayerBehavior>();
+        m_PassiveUpgrade = GetComponentInChildren<PassiveUpgrade>();
     }
 
     public void UnlockFireBall()
     {
-        m_IsFireBallUnlock = true;
+  
 
         if (m_fireball == null)
         {
             m_fireball = Instantiate(m_FireBallScript);
-            m_Player.m_GainLevelWasCalled = false;
+            m_PassiveUpgrade.SetFireballUnlock(true);
+            m_PassiveUpgrade.AddUpgradeNameToList("++Projectil");
+            m_PassiveUpgrade.m_ListNameUpgrade.Remove("FireBall");
         }
         
+    }
+    public void UnlockOrbital()
+    {
+        if(m_Orbital == null)
+        {
+            m_Orbital = Instantiate(new GameObject());
+            m_Orbital.AddComponent<OrbitaleSphere>();
+            m_Orbital.GetComponent<OrbitaleSphere>().SetToOneOrbitalBeginGame();
+            m_PassiveUpgrade.SetOrbitalUnlock(true);
+            m_PassiveUpgrade.AddUpgradeNameToList("++Orbital");
+            m_PassiveUpgrade.m_ListNameUpgrade.Remove("OrbitalSphere");
+
+        }
     }
 }
