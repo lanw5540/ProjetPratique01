@@ -17,18 +17,18 @@ public class OrbitalPrefabBehavior : MonoBehaviour
     void Update()
     {
         m_newRotZ += m_rotationsSpeed;
-        m_completeTurn += m_rotationsSpeed;
+        //m_completeTurn += m_rotationsSpeed;
         float angle = m_newRotZ * Mathf.Deg2Rad;
 
         Vector3 offset = new Vector3(Mathf.Cos(angle)*m_radius,Mathf.Sin(angle)*m_radius,0f);
 
         transform.position = m_player.transform.position + offset;
 
-        if (m_completeTurn >= 360f)
-        {
-            Destroy(gameObject);
-            m_completeTurn = 0f;
-        }
+        //if (m_completeTurn >= 360f)
+        //{
+        //    Destroy(gameObject);
+        //    m_completeTurn = 0f;
+        //}
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

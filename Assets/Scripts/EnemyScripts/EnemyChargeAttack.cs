@@ -13,13 +13,15 @@ public class EnemyChargeAttack: MonoBehaviour
     private PlayerBehavior m_Player;
     private EnemyBehavior m_Enemy;
     float m_Elasped = 0;
-   
+
+    //test
+    private Coroutine m_Coroutine;
     private void Awake()
     {
         m_Player = FindFirstObjectByType<PlayerBehavior>();
         m_Enemy = GetComponentInParent<EnemyBehavior>();
         m_Rigid2d = GetComponentInParent<Rigidbody2D>();
-
+        
 
     }
     private void Update()
@@ -31,9 +33,12 @@ public class EnemyChargeAttack: MonoBehaviour
         if (collision.GetComponent<PlayerBehavior>())
         {
             m_InRange = true;
-            //Debug.Log("player dans le range de la charge attack");
-
-            StartCoroutine(ChargeAttack());
+            
+            if(m_Coroutine == null)
+            {
+                m_Coroutine = StartCoroutine(ChargeAttack());
+            }
+            
         }
     }
     private void OnTriggerExit2D(Collider2D collision)
@@ -43,16 +48,18 @@ public class EnemyChargeAttack: MonoBehaviour
    
     private IEnumerator ChargeAttack()
     {
-
+        
+        Vector2 moveDirection = (m_Player.transform.position - gameObject.transform.position).normalized;
+        float angle = Mathf.Atan2(moveDirection.y, moveDirection.x) * Mathf.Rad2Deg;
         GetComponentInParent<MushroomBehavior>().SetIsCharging(true);
         m_Rigid2d.linearVelocity = Vector2.zero;
+        GameObject zone = Instantiate(m_DangerZone,transform.position,Quaternion.Euler(0,0,angle));
 
-        yield return new WaitForSeconds(3);
-
-        Vector2 moveDirection = (m_Player.transform.position - gameObject.transform.position).normalized;
+        yield return new WaitForSeconds(2);
+        Destroy(zone);
         m_Rigid2d.linearVelocity = new Vector2(transform.localScale.x + moveDirection.x * m_ChargeForce , transform.localScale.y + moveDirection.y * m_ChargeForce);
         yield return new WaitForSeconds(1);
         GetComponentInParent<MushroomBehavior>().SetIsCharging(false);
-
+        m_Coroutine = null;
     } 
 }
