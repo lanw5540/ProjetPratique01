@@ -24,7 +24,8 @@ public class UI_Manager : MonoBehaviour
     [SerializeField] private Button m_UpgradeButton;
     [SerializeField] private List<Button> m_m_UpgradeButtonLists = new();
 
-    [Header("UI Component")]
+    [Header("Stats Value")]
+    [SerializeField] private Image m_StatsMenu;
     [SerializeField] private TextMeshProUGUI m_PowerValue;
     [SerializeField] private TextMeshProUGUI m_MaxHealthValue;
     [SerializeField] private TextMeshProUGUI m_ProjectileValue;
@@ -85,6 +86,18 @@ public class UI_Manager : MonoBehaviour
 
         MakeUpgradeVisible(m_UpgradeChoiceIsVisible);
 
+
+        if (Input.GetKeyDown(KeyCode.Tab))
+        {
+            if(m_StatsMenu.enabled == false)
+            {
+                m_StatsMenu.enabled = true;
+            }
+            else if(m_StatsMenu.enabled == true)
+            {
+                m_StatsMenu.enabled = false;
+            }
+        }
         //Stats menu
         m_PowerValue.SetText(m_Player.m_AttackPower.ToString());
         m_MaxHealthValue.SetText(m_Player.m_Health.ToString());
@@ -122,7 +135,7 @@ public class UI_Manager : MonoBehaviour
             button.GetComponent<Image>().enabled = false;
             button.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
             button.onClick.RemoveAllListeners();
-            Debug.Log("les functions on etait enlever des boutons");
+            
         }
         
         Time.timeScale = 1;

@@ -16,7 +16,7 @@ public class EnemyAttack : MonoBehaviour
     private void Awake()
     {
         m_Player = FindFirstObjectByType<PlayerBehavior>();
-        m_Enemy = GetComponentInParent<GoblinBehavior>();
+        m_Enemy = GetComponentInParent<EnemyBehavior>();
       
     }
   

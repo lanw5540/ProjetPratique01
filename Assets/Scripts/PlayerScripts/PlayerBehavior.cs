@@ -17,9 +17,9 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     public int m_XpForNextLevel { get; private set; } = 4;
 
     public int m_NumberOfProjectile { get; private set; } = 1;
-   // public int m_NumberOfOrbitals { get; private set; } = 1;
+
     public void SetNumberOfProjectile() { m_NumberOfProjectile ++; }
-    //public void SetNumberOfOrbitals() { m_NumberOfOrbitals++; }
+
 
     //temporaire pour debugguer
     public bool m_CanDie { get; set; } = true;
