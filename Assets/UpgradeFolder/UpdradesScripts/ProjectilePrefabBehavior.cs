@@ -3,12 +3,14 @@ using UnityEngine;
 public class ProjectilePrefabBehavior : MonoBehaviour
 {
     public int m_ProjectilePower { get; private set; } = 1;
+    private PlayerBehavior m_player;
     [SerializeField] protected float m_ProjectileLifeDuration = 0.5f;
     private float m_Elasped;
 
     private void Awake()
     {
-       // m_ProjectilePower = GetComponentInParent<Projectile>().m_ProjectilePower;
+        m_player = FindFirstObjectByType<PlayerBehavior>();
+        m_ProjectilePower = m_player.m_ProjectileDamage + m_player.m_FireDamage;
     }
     void Update()
     {

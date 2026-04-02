@@ -8,6 +8,8 @@ public class PassiveUpgrade : MonoBehaviour
     private Projectile m_projectile;
     private string m_UpgradeName;
     public List<string> m_ListNameUpgrade;
+    //private Dictionary<string, string> m_DescriptionDict;
+
     private int m_RandomIndex;
     private PlayerBehavior m_player;
     private UpgradeManager m_upgrade;
@@ -24,6 +26,7 @@ public class PassiveUpgrade : MonoBehaviour
         
         m_player = FindFirstObjectByType<PlayerBehavior>();
         m_upgrade = GetComponentInParent<UpgradeManager>();
+        
          
     }
     private void Update()
@@ -68,13 +71,13 @@ public class PassiveUpgrade : MonoBehaviour
     }
     public void IncrementFireDamage()
     {
-        m_projectile.IncrementProjectileDamage();
+        m_player.IncrementFireDamage();
     }
     //Comparer des string nest pas la meilleur solution, mais ca fontionne pour le moment. changer pour 
     //des SO serait surment plus wise.
-    public void GenerateButtonChoice(Button button)
+    public void GenerateButtonChoice(Button button,Image descripstion)
     {
-        m_RandomIndex = Random.RandomRange(0, m_ListNameUpgrade.Count);
+        m_RandomIndex = Random.Range(0, m_ListNameUpgrade.Count);
         m_UpgradeName = m_ListNameUpgrade[m_RandomIndex];
 
        
@@ -85,28 +88,29 @@ public class PassiveUpgrade : MonoBehaviour
         if (m_UpgradeName == "++Projectil")
         {
             button.onClick.AddListener(IncrementProjectile);
-            
+           // description.GetComponentInChildren<TextMeshProUGUI>().SetText("Augmente le nombre de projectile que le hero peux lancer");
         }
         if (m_UpgradeName == "Health ++")
         {
             button.onClick.AddListener(IncrementPlayerHealth);
-            
+            //description.GetComponentInChildren<TextMeshProUGUI>().SetText("Augment la vie maximum du hero");
         }
         if (m_UpgradeName == "Attack Power ++")
         {
             button.onClick.AddListener(IncrementPlayerPower);
-            
+            //description.GetComponentInChildren<TextMeshProUGUI>().SetText("Augmente la force du hero");
         }
         if (m_UpgradeName == "Heal_10hp")
         {
             button.onClick.AddListener(HealPlayer);
+            //description.GetComponentInChildren<TextMeshProUGUI>().SetText("Soigne le hero de 10hp");
         }
         if (!m_FireBallIsUnlock)
         {
             if (m_UpgradeName == "FireBall")
             {
                 button.onClick.AddListener(m_upgrade.UnlockFireBall);
-                
+                //description.GetComponentInChildren<TextMeshProUGUI>().SetText("Permet au hero de lancer des boules de feu lorsqu'il attaque");
             }
 
         }
@@ -115,7 +119,7 @@ public class PassiveUpgrade : MonoBehaviour
             if (m_UpgradeName == "OrbitalSphere")
             {
                 button.onClick.AddListener(m_upgrade.UnlockOrbital);
-               
+                //description.GetComponentInChildren<TextMeshProUGUI>().SetText("Un sphere apparait autour du hero pour blesser les enemies au contact");
             }
         }
         if (m_OrbitallIsUnlock)
@@ -123,10 +127,12 @@ public class PassiveUpgrade : MonoBehaviour
             if(m_UpgradeName == "++Orbital")
             {
                 button.onClick.AddListener(IncrementOrbital);
+                //description.GetComponentInChildren<TextMeshProUGUI>().SetText("Augmente le nombre d'orbital");
             }
             if(m_UpgradeName == "OrbitalDamage++")
             {
                 button.onClick.AddListener(IncrementOrbitalDamage);
+                //description.GetComponentInChildren<TextMeshProUGUI>().SetText("Augmente le dommage des orbitales");
             }
         }
         if (m_FireBallIsUnlock)
@@ -134,6 +140,7 @@ public class PassiveUpgrade : MonoBehaviour
             if(m_UpgradeName == "FireDamage++")
             {
                 button.onClick.AddListener(IncrementFireDamage);
+                //description.GetComponentInChildren<TextMeshProUGUI>().SetText("Augmente les dommages de feu");
             }
         }
     }

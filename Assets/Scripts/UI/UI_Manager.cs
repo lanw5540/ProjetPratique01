@@ -4,6 +4,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 
 
 public class UI_Manager : MonoBehaviour
@@ -12,7 +13,7 @@ public class UI_Manager : MonoBehaviour
     [SerializeField] private PlayerBehavior m_Player;
     private GameManager m_Game;
     private PassiveUpgrade m_PassiveUpgrade;
-    private bool m_IsActive = false;
+   // private bool m_IsActive = false;
     [Header("UI Component")]
     [SerializeField] private Slider m_XpBar;
     [SerializeField] private Slider m_HealthBar;
@@ -21,8 +22,6 @@ public class UI_Manager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI m_GameTimerMinute;
     [SerializeField] private TextMeshProUGUI m_GameTimerSecond;
 
-    [SerializeField] private Button m_UpgradeButton;
-    [SerializeField] private List<Button> m_m_UpgradeButtonLists = new();
 
     [Header("Stats Value")]
     [SerializeField] private Image m_StatsMenu;
@@ -32,6 +31,10 @@ public class UI_Manager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI m_OrbitalValue;
 
     [Header("Upgrade")]
+    [SerializeField] private Button m_UpgradeButton;
+    [SerializeField] private Image m_UpgradeBackground;
+    [SerializeField] private List<Button> m_UpgradeButtonLists = new();
+    [SerializeField] private List<Image> m_UpgradeDescriptionLists = new();
     private Button m_PrefabButton;
     // private List<Button> m_ButtonList;
     public bool m_UpgradeChoiceIsVisible = false;
@@ -54,13 +57,7 @@ public class UI_Manager : MonoBehaviour
         m_GameTimerMinute.SetText(m_Game.m_Minute.ToString());
         m_GameTimerSecond.SetText(m_Game.m_Second.ToString());
         //Upgrade
-        foreach (Button button in m_m_UpgradeButtonLists)
-        {
-            button.enabled = false;
-            button.GetComponent<Image>().enabled = false;
-            button.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
-        }
-
+        ButtonUpgradeClose();
     }
     private void Update()
     {
@@ -113,14 +110,20 @@ public class UI_Manager : MonoBehaviour
     {
         if (isVisible)
         {
-            foreach (Button button in m_m_UpgradeButtonLists)
+            m_UpgradeBackground.enabled = true;
+            foreach (Button button in m_UpgradeButtonLists)
             {
                 button.enabled = isVisible;
                 button.GetComponent<Image>().enabled = isVisible;
                 button.GetComponentInChildren<TextMeshProUGUI>().enabled = isVisible;
-                m_PassiveUpgrade.GenerateButtonChoice(button);
+                //foreach (Image image in m_UpgradeDescriptionLists)
+                //{
+                //    image.enabled = true;
+                //    image.GetComponentInChildren<TextMeshProUGUI>().enabled = true;
+                //    m_PassiveUpgrade.GenerateButtonChoice(button, image);
+                //}
+                m_PassiveUpgrade.GenerateButtonChoice(button,null);
             }
-
 
         }
 
@@ -128,16 +131,23 @@ public class UI_Manager : MonoBehaviour
 
     public void ButtonUpgradeClose()
     {
+        m_UpgradeBackground.enabled = false;
         m_UpgradeChoiceIsVisible = false;
         m_UpgradeButton.enabled = false;
-        foreach (Button button in m_m_UpgradeButtonLists)
+        foreach (Button button in m_UpgradeButtonLists)
         {
+            
             button.GetComponent<Image>().enabled = false;
             button.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
             button.onClick.RemoveAllListeners();
             
         }
-        
+        foreach(Image image in m_UpgradeDescriptionLists)
+        {
+            image.enabled = false;
+            image.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
+            
+        }
         Time.timeScale = 1;
     }
 
