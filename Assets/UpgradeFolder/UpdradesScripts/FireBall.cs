@@ -7,6 +7,7 @@ public class FireBall : Projectile
     {
         
         m_ProjectileSpeed = 5f;
+       
         base.Awake();
     }
 

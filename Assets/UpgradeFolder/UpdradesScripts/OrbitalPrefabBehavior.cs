@@ -7,7 +7,7 @@ public class OrbitalPrefabBehavior : MonoBehaviour
     private PlayerBehavior m_player;
     private int m_damaged;
     float m_radius = 1f;
-    float m_completeTurn =0f;
+    //float m_completeTurn =0f;
     private void Awake()
     {
         m_player = FindFirstObjectByType<PlayerBehavior>();

@@ -28,6 +28,7 @@ public class UpgradeManager : MonoBehaviour
             m_fireball = Instantiate(m_FireBallScript);
             m_PassiveUpgrade.SetFireballUnlock(true);
             m_PassiveUpgrade.AddUpgradeNameToList("++Projectil");
+            m_PassiveUpgrade.AddUpgradeNameToList("FireDamage++");
             m_PassiveUpgrade.m_ListNameUpgrade.Remove("FireBall");
         }
         
@@ -41,6 +42,7 @@ public class UpgradeManager : MonoBehaviour
             m_Orbital.GetComponent<OrbitaleSphere>().SetToOneOrbitalBeginGame();
             m_PassiveUpgrade.SetOrbitalUnlock(true);
             m_PassiveUpgrade.AddUpgradeNameToList("++Orbital");
+            m_PassiveUpgrade.AddUpgradeNameToList("OrbitalDamage++");
             m_PassiveUpgrade.m_ListNameUpgrade.Remove("OrbitalSphere");
 
         }

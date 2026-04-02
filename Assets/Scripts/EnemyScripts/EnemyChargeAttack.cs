@@ -12,7 +12,6 @@ public class EnemyChargeAttack: MonoBehaviour
     private Rigidbody2D m_Rigid2d;
     private PlayerBehavior m_Player;
     private EnemyBehavior m_Enemy;
-    float m_Elasped = 0;
 
     //test
     private Coroutine m_Coroutine;

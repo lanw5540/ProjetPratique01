@@ -197,5 +197,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c8d98f31d87183547ba4d0c7965a2ab2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_ProjectilePower: 1
   m_ProjectileLifeDuration: 0.5

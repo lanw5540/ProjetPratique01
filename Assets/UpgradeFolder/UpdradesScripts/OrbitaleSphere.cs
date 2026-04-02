@@ -68,9 +68,13 @@ public class OrbitaleSphere : MonoBehaviour
         m_orbitalData.m_numberOfObject++;
         m_MaxSizeList++;
     }
-
+    public void IncrementOrbitalDamage()
+    {
+        m_orbitalData.m_damage++;
+    }
     public void SetToOneOrbitalBeginGame()
     {
         m_orbitalData.m_numberOfObject = 1;
+        m_orbitalData.m_damage = 1;
     }
 }

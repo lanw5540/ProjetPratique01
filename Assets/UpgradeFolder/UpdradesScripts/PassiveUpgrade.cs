@@ -61,7 +61,15 @@ public class PassiveUpgrade : MonoBehaviour
             Debug.Log("plus d'orbital");
         }
     }
-
+    public void IncrementOrbitalDamage()
+    {
+        m_Orbitale.IncrementOrbitalDamage();
+        Debug.Log("Le Dommage des orbitaux augmente");
+    }
+    public void IncrementFireDamage()
+    {
+        m_projectile.IncrementProjectileDamage();
+    }
     //Comparer des string nest pas la meilleur solution, mais ca fontionne pour le moment. changer pour 
     //des SO serait surment plus wise.
     public void GenerateButtonChoice(Button button)
@@ -100,6 +108,7 @@ public class PassiveUpgrade : MonoBehaviour
                 button.onClick.AddListener(m_upgrade.UnlockFireBall);
                 
             }
+
         }
         if (!m_OrbitallIsUnlock)
         {
@@ -114,6 +123,17 @@ public class PassiveUpgrade : MonoBehaviour
             if(m_UpgradeName == "++Orbital")
             {
                 button.onClick.AddListener(IncrementOrbital);
+            }
+            if(m_UpgradeName == "OrbitalDamage++")
+            {
+                button.onClick.AddListener(IncrementOrbitalDamage);
+            }
+        }
+        if (m_FireBallIsUnlock)
+        {
+            if(m_UpgradeName == "FireDamage++")
+            {
+                button.onClick.AddListener(IncrementFireDamage);
             }
         }
     }

@@ -19,7 +19,8 @@ public class Projectile : MonoBehaviour
 
     protected Coroutine m_coroutine;
 
-
+    public int m_ProjectilePower { get; private set; } = 1;
+    
     protected void Awake()
     {
         m_PlayerAttack = FindFirstObjectByType<PlayerAttack>();
@@ -81,5 +82,9 @@ public class Projectile : MonoBehaviour
         yield return null;
     }
 
+    public void IncrementProjectileDamage()
+    {
+        m_ProjectilePower++;
+    }
     
 }
