@@ -1,7 +1,9 @@
 
 using NUnit.Framework;
 using System;
+using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -26,6 +28,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     public int m_FireDamage { get; private set; } = 0;
     public void SetNumberOfProjectile() { m_NumberOfProjectile ++; }
 
+    private SpriteRenderer m_Sprite;
     //private Interactable m_IntertableObject;
 
     //Check pour les 4 clef
@@ -40,6 +43,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
         m_Health = 15f;
         m_CurrentHealth = m_Health;
         m_ActualScene = SceneManager.GetActiveScene();
+        m_Sprite = GetComponent<SpriteRenderer>();
     }
     private void Update()
     {
@@ -59,6 +63,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
 
     public void ReduceLife(float reduceAmount)
     {
+        StartCoroutine(HitAnimation());
         m_CurrentHealth -= reduceAmount;
     }
     public void GainHealth()
@@ -117,5 +122,16 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
         }
 
     }
-   
+    public IEnumerator HitAnimation()
+    {
+        for (int i = 0; i < 3; i++)
+        {
+            m_Sprite.enabled = false;
+            yield return new WaitForSeconds(0.1f);
+
+            m_Sprite.enabled = true;
+            yield return new WaitForSeconds(0.1f);
+        }
+
+    }
 }
