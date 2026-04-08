@@ -13,7 +13,7 @@ public class UI_Manager : MonoBehaviour
     [SerializeField] private PlayerBehavior m_Player;
     private GameManager m_Game;
     private PassiveUpgrade m_PassiveUpgrade;
-   // private bool m_IsActive = false;
+    // private bool m_IsActive = false;
     [Header("UI Component")]
     [SerializeField] private Slider m_XpBar;
     [SerializeField] private Slider m_HealthBar;
@@ -36,7 +36,7 @@ public class UI_Manager : MonoBehaviour
     [SerializeField] private List<Button> m_UpgradeButtonLists = new();
     [SerializeField] private List<Image> m_UpgradeDescriptionLists = new();
     private Button m_PrefabButton;
-    // private List<Button> m_ButtonList;
+    
     public bool m_UpgradeChoiceIsVisible = false;
 
     private OrbitaleSphere m_Orbital;
@@ -86,11 +86,11 @@ public class UI_Manager : MonoBehaviour
 
         if (Input.GetKeyDown(KeyCode.Tab))
         {
-            if(m_StatsMenu.enabled == false)
+            if (m_StatsMenu.enabled == false)
             {
                 m_StatsMenu.enabled = true;
             }
-            else if(m_StatsMenu.enabled == true)
+            else if (m_StatsMenu.enabled == true)
             {
                 m_StatsMenu.enabled = false;
             }
@@ -99,7 +99,7 @@ public class UI_Manager : MonoBehaviour
         m_PowerValue.SetText(m_Player.m_AttackPower.ToString());
         m_MaxHealthValue.SetText(m_Player.m_Health.ToString());
         m_ProjectileValue.SetText(m_Player.m_NumberOfProjectile.ToString());
-        if(m_Orbital != null)
+        if (m_Orbital != null)
         {
             m_OrbitalValue.SetText(m_Orbital.m_orbitalData.m_numberOfObject.ToString());
         }
@@ -116,13 +116,15 @@ public class UI_Manager : MonoBehaviour
                 button.enabled = isVisible;
                 button.GetComponent<Image>().enabled = isVisible;
                 button.GetComponentInChildren<TextMeshProUGUI>().enabled = isVisible;
-                //foreach (Image image in m_UpgradeDescriptionLists)
-                //{
-                //    image.enabled = true;
-                //    image.GetComponentInChildren<TextMeshProUGUI>().enabled = true;
-                //    m_PassiveUpgrade.GenerateButtonChoice(button, image);
-                //}
-                m_PassiveUpgrade.GenerateButtonChoice(button,null);
+                
+                m_PassiveUpgrade.GenerateButtonChoice(button);
+                
+            }
+            foreach (Image image in m_UpgradeDescriptionLists)
+            {
+                image.enabled = true;
+                image.GetComponentInChildren<TextMeshProUGUI>().enabled = true;
+
             }
 
         }
@@ -136,17 +138,17 @@ public class UI_Manager : MonoBehaviour
         m_UpgradeButton.enabled = false;
         foreach (Button button in m_UpgradeButtonLists)
         {
-            
+
             button.GetComponent<Image>().enabled = false;
             button.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
             button.onClick.RemoveAllListeners();
-            
+
         }
-        foreach(Image image in m_UpgradeDescriptionLists)
+        foreach (Image image in m_UpgradeDescriptionLists)
         {
             image.enabled = false;
             image.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
-            
+
         }
         Time.timeScale = 1;
     }

@@ -1,4 +1,8 @@
 
+using NUnit.Framework;
+using System;
+using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -22,6 +26,11 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     public int m_FireDamage { get; private set; } = 0;
     public void SetNumberOfProjectile() { m_NumberOfProjectile ++; }
 
+    //private Interactable m_IntertableObject;
+
+    //Check pour les 4 clef
+    private List<bool> m_KeyCheck = new();
+    public bool m_HasAllKey { get; private set; } = false;
 
     //temporaire pour debugguer
     public bool m_CanDie { get; set; } = true;
@@ -95,4 +104,18 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     {
         m_ProjectileDamage++;
     }
+    public void AddKey()
+    {
+        if(m_KeyCheck.Count == 3)
+        {
+            m_HasAllKey = true;
+        }
+        else
+        {
+
+           m_KeyCheck.Add(true);
+        }
+
+    }
+   
 }

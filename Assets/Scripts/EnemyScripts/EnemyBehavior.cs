@@ -29,7 +29,9 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
 
     private SpriteRenderer m_Sprite;
 
-    private Rigidbody2D m_Rigid2D; 
+    private Rigidbody2D m_Rigid2D;
+
+    private Coroutine m_coroutine;
     protected void Awake()
     {
         m_CurrentHealth = m_Health;
@@ -64,6 +66,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
             {
                 m_Animator.SetBool("IsAttacking", true);
             }
+
             Movement(false);
         }
         else
@@ -138,5 +141,6 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
 
     }
    
+    
 }
 

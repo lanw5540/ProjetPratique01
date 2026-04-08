@@ -15,6 +15,8 @@ public class EnemySpawnerBehavior : MonoBehaviour
 
     private GameManager m_Game;
 
+    //Pour Debugger
+    public bool m_SpawnerIsActive { get; set; } = true;
     public void Awake()
     {
         m_Game = GetComponentInParent<GameManager>();
@@ -26,41 +28,50 @@ public class EnemySpawnerBehavior : MonoBehaviour
 
     private void Update()
     {
-        m_Elasped += Time.deltaTime;
-        m_PlayerPosition = m_Player.transform.position;
-        m_RandomSpawningPoint = m_PlayerPosition + (Random.insideUnitCircle * m_SpawnRadius);
-        if ((m_PlayerPosition - m_RandomSpawningPoint).magnitude <= m_DistanceToPlayer)
+        if (m_SpawnerIsActive)
         {
-            m_RandomSpawningPoint = m_PlayerPosition + (Random.insideUnitCircle * m_SpawnRadius);
-        }
-        if (m_Elasped >= m_SpawningCooldown)
-        {
-            if (m_Game.m_Minute >= 3)
-            {
-                SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn * 2);
-                SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn * 2);
-                SpawnEnemy(m_EnemyPrefabList[2], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
-            }
-            if (m_Game.m_Minute >= 2)
-            {
-                SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn *2);
-                SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
-                SpawnEnemy(m_EnemyPrefabList[2], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn -1);
-                m_Elasped = 0;
-            }
-            if (m_Game.m_Minute >= 1)
-            {
-                SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn+2);
-                SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
-                m_Elasped = 0;
 
-            }
-            if (m_Game.m_Minute <= 0)
+            m_Elasped += Time.deltaTime;
+            m_PlayerPosition = m_Player.transform.position;
+            m_RandomSpawningPoint = m_PlayerPosition + (Random.insideUnitCircle * m_SpawnRadius);
+            if ((m_PlayerPosition - m_RandomSpawningPoint).magnitude <= m_DistanceToPlayer)
             {
-                SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
-                m_Elasped = 0;
+                m_RandomSpawningPoint = m_PlayerPosition + (Random.insideUnitCircle * m_SpawnRadius);
             }
+            if (m_Elasped >= m_SpawningCooldown)
+            {
+                if (m_Game.m_Minute >= 3)
+                {
+                    SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn * 2);
+                    SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn * 2);
+                    SpawnEnemy(m_EnemyPrefabList[2], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
+                    m_Elasped = 0;
+                }
+                if (m_Game.m_Minute >= 2)
+                {
+                    SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn * 2);
+                    SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
+                    SpawnEnemy(m_EnemyPrefabList[2], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn - 1);
+                    m_Elasped = 0;
+                }
+                if (m_Game.m_Minute >= 1)
+                {
+                    SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn + 2);
+                    SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
+                    m_Elasped = 0;
+
+                }
+                if (m_Game.m_Minute <= 0)
+                {
+                    SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
+                    m_Elasped = 0;
+                }
+            }
+
+
         }
+
+
     }
 
 
