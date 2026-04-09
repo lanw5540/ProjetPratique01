@@ -5,11 +5,13 @@ public class GameManager : MonoBehaviour
 {
 
     public float m_CurrentGameDuration { get; private set; }
-    private int m_GameDuration { get; set; } = 5;
+    public int m_GameDuration { get; private set; } = 5;
     public int m_Second { get; private set; }
     public int m_Minute { get; private set; }
 
     private float m_Elasped;
+
+    public bool m_IsBossDefeated { get; private set; } = false;
 
     private void Awake()
     {

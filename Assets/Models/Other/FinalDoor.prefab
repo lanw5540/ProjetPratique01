@@ -34,6 +34,7 @@ Transform:
   m_Children:
   - {fileID: 4164498457921364868}
   - {fileID: 1423182366383537769}
+  - {fileID: 4923618803386715399}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &5923130493876386921
@@ -104,6 +105,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_InteractedSprite: {fileID: 21300000, guid: 45c97ab4c8e021843a4d908244329ecf, type: 3}
+  m_SpawnBossPosition: {fileID: 0}
+  m_Boss: {fileID: 0}
 --- !u!58 &5947641723342993629
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -140,6 +143,37 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: -1.24}
   m_Radius: 2
+--- !u!1 &1830893497327421091
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 4923618803386715399}
+  m_Layer: 0
+  m_Name: SpawnBossPosition
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &4923618803386715399
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1830893497327421091}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1644425060768933976}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2609281606456708533
 GameObject:
   m_ObjectHideFlags: 0

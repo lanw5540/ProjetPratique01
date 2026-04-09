@@ -11,5 +11,5 @@ public interface IBaseStats
     bool m_IsAlive { get; set; }
 
     void DoDamage(float damageAmount);
-    void ReduceLife(float reduceAmount);
+    void ReduceLife(int reduceAmount);
 }

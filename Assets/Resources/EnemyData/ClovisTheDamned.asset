@@ -13,9 +13,8 @@ MonoBehaviour:
   m_Name: ClovisTheDamned
   m_EditorClassIdentifier: 
   <_name>k__BackingField: Clovis The Damned
-  <_health>k__BackingField: 500
-  <m_MovementSpeed>k__BackingField: 3
+  <_health>k__BackingField: 100
+  <m_MovementSpeed>k__BackingField: 1
   <m_AttackPower>k__BackingField: 20
   <m_AttackSpeed>k__BackingField: 2
   <m_XP>k__BackingField: 0
-  <m_IsMoving>k__BackingField: 1

@@ -1,11 +1,14 @@
 using UnityEngine;
-
+using System;
 public class BaseAttackEffect : MonoBehaviour
 {
     private PlayerBehavior m_Player;
 
+    public Action<int> HitBoss;
+    
     private void Awake()
     {
+        
         m_Player = GetComponentInParent<PlayerBehavior>();
     }
     private void OnTriggerEnter2D(Collider2D collision)
@@ -14,11 +17,14 @@ public class BaseAttackEffect : MonoBehaviour
         {
             if (collision.GetComponentInParent<EnemyBehavior>())
             {
-                //Debug.Log("ta toucher un ennemy");
-                //Debug.Log(collision);
-                collision.GetComponentInParent<EnemyBehavior>().ReduceLife(m_Player.m_AttackPower);
+                collision.GetComponentInParent<EnemyBehavior>().ReduceLife((int)m_Player.m_AttackPower);
             }
+            if (collision.GetComponentInParent<BossBehavior>())
+            {
+                HitBoss.Invoke((int)m_Player.m_AttackPower);
+                //collision.GetComponentInParent<BossBehavior>().ReduceLife((int)m_Player.m_AttackPower);
 
+            }
         }
     }
 }

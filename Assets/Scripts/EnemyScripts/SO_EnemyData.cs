@@ -7,10 +7,12 @@ public class SO_EnemyData : ScriptableObject
 
     [field: SerializeField] public string _name { get; set; }
     [field: SerializeField] public int _health { get; set; }
-    public int _currHealth { get; private set; }
+    public int _currHealth { get; set; }
     [field: SerializeField] public float m_MovementSpeed { get; set; }
     [field: SerializeField] public float m_AttackPower { get; set; }
     [field: SerializeField] public float m_AttackSpeed { get; set; }
     [field: SerializeField] public int m_XP { get; set; }
-    [field: SerializeField] public bool m_IsMoving { get; set; }
+    
+
+    
 }

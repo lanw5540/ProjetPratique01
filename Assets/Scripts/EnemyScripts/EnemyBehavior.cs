@@ -40,7 +40,10 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
         m_Rigid2D = GetComponent<Rigidbody2D>();
         m_Animator = GetComponentInChildren<Animator>();
         m_Sprite = GetComponent<SpriteRenderer>();
+
+       
     }
+    
     protected void Update()
     {
 
@@ -90,7 +93,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
         Destroy(gameObject);
         m_Player.ReceiveXP(m_XP);
     }
-    public virtual void ReduceLife(float reduceAmount)
+    public virtual void ReduceLife(int reduceAmount)
     {
         StartCoroutine(HitAnimation());
         m_CurrentHealth -= reduceAmount;

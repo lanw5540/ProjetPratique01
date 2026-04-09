@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class PlayerMovement : MonoBehaviour
 {
 
-    private const string MOVING ="AnimState";
+    
 
     private Rigidbody2D m_RigidBody;
     private SpriteRenderer m_SpriteRenderer;
@@ -24,6 +24,7 @@ public class PlayerMovement : MonoBehaviour
     private float m_FacingDirectionalX;
     private float m_FacingDirectionalY;
 
+    private PlayerBehavior m_Player;
     private Animator m_Animator;
 
     private Coroutine m_Coroutine;
@@ -32,17 +33,17 @@ public class PlayerMovement : MonoBehaviour
         m_RigidBody = GetComponent<Rigidbody2D>();
         m_SpriteRenderer = GetComponent<SpriteRenderer>();
         m_Animator = GetComponent<Animator>();
-        
+        m_Player = GetComponent<PlayerBehavior>();
     }
     private void Update()
     {
         if (m_IsMoving)
         {
-            m_Animator.SetFloat(MOVING, 1f);
+            m_Animator.SetBool("IsMoving", true);
         }
         else
         {
-            m_Animator.SetFloat(MOVING, 0f);
+            m_Animator.SetBool("IsMoving", false);
         }
     }
     public void OnMove(InputAction.CallbackContext context)
@@ -60,7 +61,7 @@ public class PlayerMovement : MonoBehaviour
         {
             //Debug.Log("Espace appuyer");
             m_Coroutine = StartCoroutine(Dash());
-            m_Coroutine = null;
+            
 
         }
     }
@@ -100,11 +101,16 @@ public class PlayerMovement : MonoBehaviour
     {
         m_CanDash = false;
         m_IsDashing = true;
+        m_Player.ChangeCanBeDamage(false);
+        m_Animator.SetBool("IsDashing", true);
         m_RigidBody.linearVelocity = new Vector2(transform.localScale.x * m_FacingDirectionalX * m_DashingPower, transform.localScale.y * m_FacingDirectionalY * m_DashingPower);
         yield return new WaitForSeconds(m_DashingDuration);
+        m_Animator.SetBool("IsDashing", false);
         m_IsDashing = false;
+        m_Player.ChangeCanBeDamage(true);
         yield return new WaitForSeconds(m_DashingCooldown);
         m_CanDash = true;
+        m_Coroutine = null;
     } 
     public float GetFacingDirectionFloat()
     {

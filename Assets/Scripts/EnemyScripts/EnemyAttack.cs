@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 
@@ -12,7 +13,8 @@ public class EnemyAttack : MonoBehaviour
     private EnemyBehavior m_Enemy;
 
     private Coroutine m_coroutine;
- 
+
+   
 
     private void Awake()
     {
@@ -50,7 +52,7 @@ public class EnemyAttack : MonoBehaviour
         {
             m_Enemy.SetIsAttacking(true);
             yield return new WaitForSeconds(0.5f);
-            m_Player.ReduceLife(m_Enemy.m_AttackPower);
+            m_Player.ReduceLife((int)m_Enemy.m_AttackPower);
             //Debug.Log("le player a perdu de la vie");
             yield return new WaitForSeconds(m_Enemy.m_AttackSpeed);
             m_Enemy.SetIsAttacking(false);

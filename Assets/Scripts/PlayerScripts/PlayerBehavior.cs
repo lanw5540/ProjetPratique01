@@ -35,8 +35,10 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     private List<bool> m_KeyCheck = new();
     public bool m_HasAllKey { get; private set; } = false;
 
-    //temporaire pour debugguer
-    public bool m_CanDie { get; set; } = true;
+   
+    public bool m_CanDie { get; set; } = true; //temporaire pour debugguer
+    public bool m_CanBeDamaged { get; private set; } = true;
+
     public Scene m_ActualScene;
     private void Awake()
     {
@@ -61,10 +63,14 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
        
     }
 
-    public void ReduceLife(float reduceAmount)
+    public void ReduceLife(int reduceAmount)
     {
-        StartCoroutine(HitAnimation());
-        m_CurrentHealth -= reduceAmount;
+        if (m_CanBeDamaged)
+        {
+            StartCoroutine(HitAnimation());
+            m_CurrentHealth -= reduceAmount;
+
+        }
     }
     public void GainHealth()
     {
@@ -122,6 +128,8 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
         }
 
     }
+
+    public void ChangeCanBeDamage(bool status) { m_CanBeDamaged = status; }
     public IEnumerator HitAnimation()
     {
         for (int i = 0; i < 3; i++)

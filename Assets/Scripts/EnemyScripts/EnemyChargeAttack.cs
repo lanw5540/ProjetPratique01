@@ -29,7 +29,7 @@ public class EnemyChargeAttack: MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D collision)
     {
-        if (collision.GetComponent<PlayerBehavior>())
+        if (collision.TryGetComponent<PlayerBehavior>(out var player))
         {
             m_InRange = true;
             
