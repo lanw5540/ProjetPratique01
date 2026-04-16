@@ -5,10 +5,11 @@ using UnityEngine.UI;
 
 public class PassiveUpgrade : MonoBehaviour
 {
+    private GameManager m_Game;
     private Projectile m_projectile;
     private string m_UpgradeName;
     public List<string> m_ListNameUpgrade;
-    //private Dictionary<string, string> m_DescriptionDict;
+
 
     private int m_RandomIndex;
     private PlayerBehavior m_player;
@@ -23,8 +24,8 @@ public class PassiveUpgrade : MonoBehaviour
 
     private void Awake()
     {
-        
-        m_player = FindFirstObjectByType<PlayerBehavior>();
+        m_Game = GetComponentInParent<GameManager>();
+        m_player = m_Game.m_Player;
         m_upgrade = GetComponentInParent<UpgradeManager>();
         
          
@@ -104,6 +105,21 @@ public class PassiveUpgrade : MonoBehaviour
         {
             button.onClick.AddListener(HealPlayer);
             
+        }
+        if(m_UpgradeName == "++LightRange")
+        {
+            m_Game.m_Torch.IncrementLightRadius();
+        }
+        if(m_UpgradeName == "HolyLight")
+        {
+            m_Game.m_Torch.UnlockHolyLight();
+            m_ListNameUpgrade.Remove("HolyLight");
+            m_ListNameUpgrade.Add("++LightDamage");
+
+        }
+        if(m_UpgradeName == "++LightDamage")
+        {
+            m_Game.m_Torch.IncrementLightDamage();
         }
         if (!m_FireBallIsUnlock)
         {

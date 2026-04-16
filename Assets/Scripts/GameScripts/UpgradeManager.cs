@@ -6,7 +6,8 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] private GameObject m_FireBallScript;
     [SerializeField] private OrbitaleSphere m_OrbitalScript;
     private PassiveUpgrade m_PassiveUpgrade;
-    
+
+    private GameManager m_Game;
 
     //test
     private GameObject m_fireball;
@@ -14,8 +15,8 @@ public class UpgradeManager : MonoBehaviour
     private PlayerBehavior m_Player;
     private void Awake()
     {
-        
-        m_Player = FindFirstObjectByType<PlayerBehavior>();
+        m_Game = GetComponentInParent<GameManager>();
+        m_Player = m_Game.m_Player;
         m_PassiveUpgrade = GetComponentInChildren<PassiveUpgrade>();
     }
 

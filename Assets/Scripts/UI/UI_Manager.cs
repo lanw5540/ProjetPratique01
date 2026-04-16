@@ -58,6 +58,11 @@ public class UI_Manager : MonoBehaviour
         m_GameTimerSecond.SetText(m_Game.m_Second.ToString());
         //Upgrade
         ButtonUpgradeClose();
+        m_Player.GainLevelCall += MakeUpgradeVisible;
+    }
+    private void OnDestroy()
+    {
+        m_Player.GainLevelCall -= MakeUpgradeVisible;
     }
     private void Update()
     {
@@ -72,16 +77,6 @@ public class UI_Manager : MonoBehaviour
         //Timer
         m_GameTimerMinute.SetText(m_Game.m_Minute.ToString());
         m_GameTimerSecond.SetText(m_Game.m_Second.ToString());
-        //Upgrade
-
-        if (m_Player.GainLevel())
-        {
-            m_UpgradeChoiceIsVisible = true;
-
-        }
-        else { m_UpgradeChoiceIsVisible = false; }
-
-        MakeUpgradeVisible(m_UpgradeChoiceIsVisible);
 
 
         if (Input.GetKeyDown(KeyCode.Tab))
@@ -110,16 +105,16 @@ public class UI_Manager : MonoBehaviour
 
     }
 
-    private void MakeUpgradeVisible(bool isVisible)
+    private void MakeUpgradeVisible()
     {
-        if (isVisible)
-        {
+        
+            
             m_UpgradeBackground.enabled = true;
             foreach (Button button in m_UpgradeButtonLists)
             {
-                button.enabled = isVisible;
-                button.GetComponent<Image>().enabled = isVisible;
-                button.GetComponentInChildren<TextMeshProUGUI>().enabled = isVisible;
+                button.enabled = true;
+                button.GetComponent<Image>().enabled = true;
+                button.GetComponentInChildren<TextMeshProUGUI>().enabled = true;
                 
                 m_PassiveUpgrade.GenerateButtonChoice(button);
                 
@@ -131,10 +126,10 @@ public class UI_Manager : MonoBehaviour
 
             }
 
-        }
+        
 
     }
-
+    
     public void ButtonUpgradeClose()
     {
         m_UpgradeBackground.enabled = false;

@@ -40,6 +40,8 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     public bool m_CanBeDamaged { get; private set; } = true;
 
     public Scene m_ActualScene;
+
+    public Action GainLevelCall;
     private void Awake()
     {
         m_Health = 15f;
@@ -80,7 +82,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     {
         m_AttackPower++;
     }
-    public bool GainLevel()
+    public void GainLevel()
     {
         if(m_PlayerXP>= m_XpForNextLevel)
         {
@@ -90,9 +92,9 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
             m_PlayerXP = 0;
         
             Time.timeScale = 0;
-            return true;
+            GainLevelCall.Invoke();
         }
-        return false;
+        
     }
     public void ReceiveXP(int xpAmount)
     {

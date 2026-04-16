@@ -99950,6 +99950,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6609029610584803344, guid: 555567cb9b5a300458141fe6d8b08f42, type: 3}
+      propertyPath: m_LightRadius
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 9158759344936386488, guid: 555567cb9b5a300458141fe6d8b08f42, type: 3}
       propertyPath: m_Color.b
       value: 0.4292453
@@ -100793,6 +100797,8 @@ MonoBehaviour:
   - Heal_10hp
   - FireBall
   - OrbitalSphere
+  - ++LightRange
+  - HolyLight
 --- !u!1 &1790469571
 GameObject:
   m_ObjectHideFlags: 0
@@ -101334,7 +101340,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fa4fb9ef25270dc43bb1abdd846c806e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Player: {fileID: 0}
+  m_Player: {fileID: 1899955056}
   m_XpBar: {fileID: 1299616123}
   m_HealthBar: {fileID: 1717754761}
   m_LevelText: {fileID: 1840637929}
