@@ -11,6 +11,8 @@ public class SO_EnemyData : ScriptableObject
     [field: SerializeField] public float m_MovementSpeed { get; set; }
     [field: SerializeField] public float m_AttackPower { get; set; }
     [field: SerializeField] public float m_AttackSpeed { get; set; }
+
+    [field: SerializeField] public int m_NumberOfProjectile { get; set; }
     [field: SerializeField] public int m_XP { get; set; }
     
 

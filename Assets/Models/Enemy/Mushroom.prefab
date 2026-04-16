@@ -338,7 +338,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IsMoving: 1
-  m_XP: 100
+  m_XP: 200
 --- !u!50 &9029197405870611948
 Rigidbody2D:
   serializedVersion: 5

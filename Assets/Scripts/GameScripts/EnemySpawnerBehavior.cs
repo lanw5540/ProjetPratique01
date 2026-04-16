@@ -4,7 +4,7 @@ using UnityEngine;
 public class EnemySpawnerBehavior : MonoBehaviour
 {
     [SerializeField] private List<GameObject> m_EnemyPrefabList;
-    private PlayerBehavior m_Player;
+    [SerializeField]private PlayerBehavior m_Player;
     private Vector2 m_PlayerPosition;
     private Vector2 m_RandomSpawningPoint;
     [SerializeField] private int m_NumberOfEnemyToSpawn = 2;
@@ -20,7 +20,7 @@ public class EnemySpawnerBehavior : MonoBehaviour
     public void Awake()
     {
         m_Game = GetComponentInParent<GameManager>();
-        m_Player = FindFirstObjectByType<PlayerBehavior>();
+        m_Player = m_Game.m_Player;
         m_PlayerPosition = m_Player.transform.position;
         m_RandomSpawningPoint = m_PlayerPosition + (Random.insideUnitCircle * m_SpawnRadius);
     }
@@ -45,6 +45,7 @@ public class EnemySpawnerBehavior : MonoBehaviour
                     SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn * 2);
                     SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn * 2);
                     SpawnEnemy(m_EnemyPrefabList[2], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
+                    
                     m_Elasped = 0;
                 }
                 if (m_Game.m_Minute >= 2)
@@ -52,6 +53,7 @@ public class EnemySpawnerBehavior : MonoBehaviour
                     SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn * 2);
                     SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
                     SpawnEnemy(m_EnemyPrefabList[2], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn - 1);
+                    m_SpawningCooldown = 20f;
                     m_Elasped = 0;
                 }
                 if (m_Game.m_Minute >= 1)
@@ -82,6 +84,7 @@ public class EnemySpawnerBehavior : MonoBehaviour
         for (int i = 0; i < numberToSpawn; i++)
         {
             GameObject newEnemy = Instantiate(enemy, position + offset, Quaternion.identity);
+            newEnemy.GetComponent<EnemyBehavior>().SetPlayerRef(m_Player);
             offset += new Vector2(1, 0);
         }
 

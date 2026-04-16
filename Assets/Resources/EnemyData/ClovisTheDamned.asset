@@ -17,4 +17,5 @@ MonoBehaviour:
   <m_MovementSpeed>k__BackingField: 1
   <m_AttackPower>k__BackingField: 20
   <m_AttackSpeed>k__BackingField: 2
+  <m_NumberOfProjectile>k__BackingField: 3
   <m_XP>k__BackingField: 0

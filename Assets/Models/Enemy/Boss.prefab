@@ -204,8 +204,8 @@ Transform:
   m_LocalScale: {x: 1.6606748, y: 1.6606748, z: 1.6606748}
   m_ConstrainProportionsScale: 0
   m_Children:
-  - {fileID: 6546094979253231233}
   - {fileID: 6779713117900010377}
+  - {fileID: 6546094979253231233}
   - {fileID: 753952415544924239}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -372,6 +372,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_BossData: {fileID: 11400000, guid: 924f6b031fe3b04418f6c080f5704659, type: 2}
+  m_Animator: {fileID: 4006685256172711231}
   m_IsMoving: 1
 --- !u!1 &6820717521977362269
 GameObject:
@@ -383,6 +384,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6779713117900010377}
   - component: {fileID: 8924855275497047275}
+  - component: {fileID: 5084426647589921248}
   m_Layer: 7
   m_Name: RangeAttackZone
   m_TagString: Untagged
@@ -441,6 +443,20 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 5
+--- !u!114 &5084426647589921248
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6820717521977362269}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b57d35b33a5d5845820b9c1da9e0cfc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ProjectilePrefab: {fileID: 7305914102142169790, guid: df1f318fc3556b444a00893218bd7769, type: 3}
+  m_BossAttack: {fileID: 542930263981198397}
 --- !u!1 &7086029865772503163
 GameObject:
   m_ObjectHideFlags: 0

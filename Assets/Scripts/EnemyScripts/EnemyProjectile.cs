@@ -6,7 +6,6 @@ public class EnemyProjectile : MonoBehaviour
     [SerializeField] GameObject m_Prefab;
     protected EnemyRangeAttack m_EnemyAttack;
     protected EnemyBehavior m_Enemy;
-    protected PlayerBehavior m_Player;
     protected Vector2 m_SpawningPosition;
     public float m_ProjectileSpeed = 5f;
 
@@ -17,7 +16,6 @@ public class EnemyProjectile : MonoBehaviour
     {
         m_EnemyAttack = GetComponentInChildren<EnemyRangeAttack>();
         m_Enemy = GetComponentInParent<BatBehavior>();
-        m_Player = FindFirstObjectByType<PlayerBehavior>();
     }
     private void Update()
     {
@@ -32,7 +30,7 @@ public class EnemyProjectile : MonoBehaviour
     private GameObject newProjectile;
     protected void InstantiateProjectile()
     {
-        Vector2 moveDirection = (m_Player.transform.position - m_Enemy.transform.position).normalized;
+        Vector2 moveDirection = (m_Enemy.m_Player.transform.position - m_Enemy.transform.position).normalized;
         if (newProjectile == null)
         {
             for (int i = 0; i < m_numberOfPrjectile; i++)

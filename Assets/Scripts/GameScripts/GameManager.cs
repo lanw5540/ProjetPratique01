@@ -13,9 +13,10 @@ public class GameManager : MonoBehaviour
 
     public bool m_IsBossDefeated { get; private set; } = false;
 
+    public PlayerBehavior m_Player { get; private set; }
     private void Awake()
     {
-
+        m_Player = GetComponentInChildren<PlayerBehavior>();
     }
     void Start()
     {

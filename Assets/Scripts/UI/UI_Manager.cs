@@ -96,12 +96,16 @@ public class UI_Manager : MonoBehaviour
             }
         }
         //Stats menu
-        m_PowerValue.SetText(m_Player.m_AttackPower.ToString());
-        m_MaxHealthValue.SetText(m_Player.m_Health.ToString());
-        m_ProjectileValue.SetText(m_Player.m_NumberOfProjectile.ToString());
-        if (m_Orbital != null)
+        if(m_StatsMenu != null)
         {
-            m_OrbitalValue.SetText(m_Orbital.m_orbitalData.m_numberOfObject.ToString());
+            m_PowerValue.SetText(m_Player.m_AttackPower.ToString());
+            m_MaxHealthValue.SetText(m_Player.m_Health.ToString());
+            m_ProjectileValue.SetText(m_Player.m_NumberOfProjectile.ToString());
+            if (m_Orbital != null)
+            {
+                m_OrbitalValue.SetText(m_Orbital.m_orbitalData.m_numberOfObject.ToString());
+            }
+
         }
 
     }

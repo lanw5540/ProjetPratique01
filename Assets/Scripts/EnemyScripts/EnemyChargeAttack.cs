@@ -10,14 +10,13 @@ public class EnemyChargeAttack: MonoBehaviour
 
 
     private Rigidbody2D m_Rigid2d;
-    private PlayerBehavior m_Player;
     private EnemyBehavior m_Enemy;
 
     //test
     private Coroutine m_Coroutine;
     private void Awake()
     {
-        m_Player = FindFirstObjectByType<PlayerBehavior>();
+       
         m_Enemy = GetComponentInParent<EnemyBehavior>();
         m_Rigid2d = GetComponentInParent<Rigidbody2D>();
         
@@ -48,7 +47,7 @@ public class EnemyChargeAttack: MonoBehaviour
     private IEnumerator ChargeAttack()
     {
         
-        Vector2 moveDirection = (m_Player.transform.position - gameObject.transform.position).normalized;
+        Vector2 moveDirection = (m_Enemy.m_Player.transform.position - gameObject.transform.position).normalized;
         float angle = Mathf.Atan2(moveDirection.y, moveDirection.x) * Mathf.Rad2Deg;
         GetComponentInParent<MushroomBehavior>().SetIsCharging(true);
         m_Rigid2d.linearVelocity = Vector2.zero;

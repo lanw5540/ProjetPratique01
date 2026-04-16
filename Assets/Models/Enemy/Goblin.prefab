@@ -200,8 +200,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IsMoving: 1
-  m_XP: 5
-  m_IsAttacking: 0
+  m_XP: 20
 --- !u!1 &8031895203815243402
 GameObject:
   m_ObjectHideFlags: 0

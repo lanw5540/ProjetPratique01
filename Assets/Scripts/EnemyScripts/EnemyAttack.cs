@@ -8,8 +8,6 @@ public class EnemyAttack : MonoBehaviour
 
     
    
-
-    private PlayerBehavior m_Player;
     private EnemyBehavior m_Enemy;
 
     private Coroutine m_coroutine;
@@ -18,7 +16,6 @@ public class EnemyAttack : MonoBehaviour
 
     private void Awake()
     {
-        m_Player = FindFirstObjectByType<PlayerBehavior>();
         m_Enemy = GetComponentInParent<EnemyBehavior>();
       
     }
@@ -48,16 +45,18 @@ public class EnemyAttack : MonoBehaviour
 
     protected virtual IEnumerator BaseEnemyAttack()
     {
-        while (m_InRange)
+        m_Enemy.SetIsAttacking(true);
+        yield return new WaitForSeconds(0.5f);
+        if (m_InRange)
         {
-            m_Enemy.SetIsAttacking(true);
-            yield return new WaitForSeconds(0.5f);
-            m_Player.ReduceLife((int)m_Enemy.m_AttackPower);
-            //Debug.Log("le player a perdu de la vie");
-            yield return new WaitForSeconds(m_Enemy.m_AttackSpeed);
-            m_Enemy.SetIsAttacking(false);
-            m_coroutine = null;
+            m_Enemy.m_Player.ReduceLife((int)m_Enemy.m_AttackPower);
+
         }
+
+        yield return new WaitForSeconds(m_Enemy.m_AttackSpeed);
+        m_Enemy.SetIsAttacking(false);
+        m_coroutine = null;
+
 
     }
 }

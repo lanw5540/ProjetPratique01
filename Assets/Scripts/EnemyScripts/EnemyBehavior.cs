@@ -19,11 +19,9 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     
     
     private bool m_IsAttacking = false;
-    //private float m_DelayBeforeNextAttack = 2f; 
-    //private bool m_CanAttack = true;
-    //private bool m_IsInAttackingRange = false;
 
-    private PlayerBehavior m_Player;
+
+    public PlayerBehavior m_Player { get; private set; }
 
     private Animator m_Animator;
 
@@ -32,11 +30,12 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     private Rigidbody2D m_Rigid2D;
 
     private Coroutine m_coroutine;
+
+
     protected void Awake()
     {
         m_CurrentHealth = m_Health;
         m_MovementSpeed = 1.75f;
-        m_Player = FindFirstObjectByType<PlayerBehavior>();
         m_Rigid2D = GetComponent<Rigidbody2D>();
         m_Animator = GetComponentInChildren<Animator>();
         m_Sprite = GetComponent<SpriteRenderer>();
@@ -144,6 +143,10 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
 
     }
    
+    public void SetPlayerRef(PlayerBehavior player)
+    {
+        m_Player = player;
+    }
     
 }
 

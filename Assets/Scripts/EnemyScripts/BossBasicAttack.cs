@@ -8,7 +8,7 @@ public class BossBasicAttack : MonoBehaviour
     private Coroutine m_coroutine;
 
     private float m_elasped;
-    private bool m_PlayerInRange;
+    public bool m_PlayerInRange { private set; get; }
     private void Awake()
     {
         m_DangerZone.SetActive(false);
