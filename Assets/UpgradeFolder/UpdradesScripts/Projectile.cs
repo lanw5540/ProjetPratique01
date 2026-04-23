@@ -23,9 +23,9 @@ public class Projectile : MonoBehaviour
     
     protected void Awake()
     {
-        m_PlayerAttack = FindFirstObjectByType<PlayerAttack>();
-        m_Player = FindFirstObjectByType<PlayerBehavior>();
-        m_PlayerMovement = FindFirstObjectByType<PlayerMovement>();
+        m_Player = PlayerBehavior.Instance;
+        m_PlayerAttack = m_Player.m_playerAttack;
+        m_PlayerMovement = m_Player.m_playerMovement;
 
     }
     private void Update()
@@ -36,7 +36,7 @@ public class Projectile : MonoBehaviour
 
             if (m_coroutine == null)
             {
-                m_coroutine = StartCoroutine(ShootingFireBall());
+                m_coroutine = StartCoroutine(ShootingProjectile());
 
             }
         }
@@ -76,7 +76,7 @@ public class Projectile : MonoBehaviour
             newProjectile.GetComponent<Rigidbody2D>().AddForce(direction * m_ProjectileSpeed, ForceMode2D.Impulse);
         };
     }
-    protected IEnumerator ShootingFireBall()
+    protected IEnumerator ShootingProjectile()
     {
         InstantiateProjectile();
         yield return null;

@@ -42,10 +42,18 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     public Scene m_ActualScene;
 
     public Action GainLevelCall;
+
+    public PlayerAttack m_playerAttack { get; private set; }
+    public PlayerMovement m_playerMovement { get; private set; }
+
+    static public PlayerBehavior Instance;
     private void Awake()
     {
+        Instance = this;
         m_Health = 15f;
         m_CurrentHealth = m_Health;
+        m_playerAttack = GetComponentInChildren<PlayerAttack>();
+        m_playerMovement = GetComponentInChildren<PlayerMovement>();
         m_ActualScene = SceneManager.GetActiveScene();
         m_Sprite = GetComponent<SpriteRenderer>();
     }

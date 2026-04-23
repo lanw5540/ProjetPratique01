@@ -21,7 +21,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     private bool m_IsAttacking = false;
 
 
-    public PlayerBehavior m_Player { get; private set; }
+    //public PlayerBehavior m_Player { get; private set; }
 
     private Animator m_Animator;
 
@@ -90,7 +90,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     {
         m_IsAlive = false;
         Destroy(gameObject);
-        m_Player.ReceiveXP(m_XP);
+        PlayerBehavior.Instance.ReceiveXP(m_XP);
     }
     public virtual void ReduceLife(int reduceAmount)
     {
@@ -101,7 +101,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
 
     public virtual void Movement(bool isMoving)
     {
-        Vector2 moveDirection = (m_Player.transform.position - gameObject.transform.position).normalized;
+        Vector2 moveDirection = (PlayerBehavior.Instance.transform.position - gameObject.transform.position).normalized;
         if (isMoving)
         {
 
@@ -143,10 +143,10 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
 
     }
    
-    public void SetPlayerRef(PlayerBehavior player)
-    {
-        m_Player = player;
-    }
+    //public void SetPlayerRef(PlayerBehavior player)
+    //{
+    //    m_Player = player;
+    //}
     
 }
 

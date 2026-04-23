@@ -47,7 +47,10 @@ public class EnemyChargeAttack: MonoBehaviour
     private IEnumerator ChargeAttack()
     {
         
-        Vector2 moveDirection = (m_Enemy.m_Player.transform.position - gameObject.transform.position).normalized;
+        //Vector2 moveDirection = (m_Enemy.m_Player.transform.position - gameObject.transform.position).normalized;
+
+        Vector2 moveDirection = (PlayerBehavior.Instance.transform.position - gameObject.transform.position).normalized;
+
         float angle = Mathf.Atan2(moveDirection.y, moveDirection.x) * Mathf.Rad2Deg;
         GetComponentInParent<MushroomBehavior>().SetIsCharging(true);
         m_Rigid2d.linearVelocity = Vector2.zero;

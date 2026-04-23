@@ -99952,7 +99952,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6609029610584803344, guid: 555567cb9b5a300458141fe6d8b08f42, type: 3}
       propertyPath: m_LightRadius
-      value: 1
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 9158759344936386488, guid: 555567cb9b5a300458141fe6d8b08f42, type: 3}
       propertyPath: m_Color.b

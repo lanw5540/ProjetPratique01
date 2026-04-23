@@ -29,7 +29,7 @@ public class EnemyAttack : MonoBehaviour
             if(m_coroutine == null)
             {
                 m_coroutine = StartCoroutine(BaseEnemyAttack());
-
+                
             }
         }
     }
@@ -49,7 +49,8 @@ public class EnemyAttack : MonoBehaviour
         yield return new WaitForSeconds(0.5f);
         if (m_InRange)
         {
-            m_Enemy.m_Player.ReduceLife((int)m_Enemy.m_AttackPower);
+            //m_Enemy.m_Player.ReduceLife((int)m_Enemy.m_AttackPower);
+            PlayerBehavior.Instance.ReduceLife((int)m_Enemy.m_AttackPower);
 
         }
 

@@ -30,7 +30,8 @@ public class EnemyProjectile : MonoBehaviour
     private GameObject newProjectile;
     protected void InstantiateProjectile()
     {
-        Vector2 moveDirection = (m_Enemy.m_Player.transform.position - m_Enemy.transform.position).normalized;
+        //Vector2 moveDirection = (m_Enemy.m_Player.transform.position - m_Enemy.transform.position).normalized;
+        Vector2 moveDirection = (PlayerBehavior.Instance.transform.position - m_Enemy.transform.position).normalized;
         if (newProjectile == null)
         {
             for (int i = 0; i < m_numberOfPrjectile; i++)

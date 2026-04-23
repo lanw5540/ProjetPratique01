@@ -48,4 +48,11 @@ public class UpgradeManager : MonoBehaviour
 
         }
     }
+    public void UnlockHolyLight()
+    {
+        m_PassiveUpgrade.SetHolyLightUnlock(true);
+        m_Game.m_Torch.UnlockHolyLight();
+        m_PassiveUpgrade.m_ListNameUpgrade.Remove("HolyLight");
+        m_PassiveUpgrade.m_ListNameUpgrade.Add("++LightDamage");
+    }
 }

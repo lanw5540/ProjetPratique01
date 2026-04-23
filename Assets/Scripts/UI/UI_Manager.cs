@@ -34,7 +34,7 @@ public class UI_Manager : MonoBehaviour
     [SerializeField] private Button m_UpgradeButton;
     [SerializeField] private Image m_UpgradeBackground;
     [SerializeField] private List<Button> m_UpgradeButtonLists = new();
-    [SerializeField] private List<Image> m_UpgradeDescriptionLists = new();
+
     private Button m_PrefabButton;
     
     public bool m_UpgradeChoiceIsVisible = false;
@@ -105,9 +105,9 @@ public class UI_Manager : MonoBehaviour
 
     }
 
+       
     private void MakeUpgradeVisible()
     {
-        
             
             m_UpgradeBackground.enabled = true;
             foreach (Button button in m_UpgradeButtonLists)
@@ -115,21 +115,22 @@ public class UI_Manager : MonoBehaviour
                 button.enabled = true;
                 button.GetComponent<Image>().enabled = true;
                 button.GetComponentInChildren<TextMeshProUGUI>().enabled = true;
-                
-                m_PassiveUpgrade.GenerateButtonChoice(button);
-                
-            }
-            foreach (Image image in m_UpgradeDescriptionLists)
-            {
-                image.enabled = true;
-                image.GetComponentInChildren<TextMeshProUGUI>().enabled = true;
 
+                var description = button.transform.Find("Description");
+
+                Image descriptionImage = description.GetComponent<Image>();
+                descriptionImage.enabled = true;
+                description.GetComponentInChildren<TextMeshProUGUI>().enabled = true;
+
+                m_PassiveUpgrade.GenerateButtonChoice(button, descriptionImage);
+                
             }
+  
 
         
 
     }
-    
+  
     public void ButtonUpgradeClose()
     {
         m_UpgradeBackground.enabled = false;
@@ -141,14 +142,14 @@ public class UI_Manager : MonoBehaviour
             button.GetComponent<Image>().enabled = false;
             button.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
             button.onClick.RemoveAllListeners();
+            var description = button.transform.Find("Description");
+
+            Image descriptionImage = description.GetComponent<Image>();
+            descriptionImage.enabled = false;
+            description.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
 
         }
-        foreach (Image image in m_UpgradeDescriptionLists)
-        {
-            image.enabled = false;
-            image.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
 
-        }
         Time.timeScale = 1;
     }
 
