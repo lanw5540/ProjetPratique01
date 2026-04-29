@@ -18,6 +18,7 @@ public class PlayerAttack : MonoBehaviour
     private float m_Elasped;
     private Coroutine m_Coroutine;
 
+    public Action<GameObject> HasAttack;
 
     private bool m_FacingWichWay;
     private void Awake()
@@ -43,10 +44,13 @@ public class PlayerAttack : MonoBehaviour
 
         }
     }
+
+    [SerializeField] GameObject prefabTest;
     private IEnumerator Attack()
     {
         m_CanAttack = false;
         m_IsAttacking = true;
+        //HasAttack.Invoke(prefabTest);
         m_Animator.SetBool(ATTACKING, m_IsAttacking);
         m_AttackCollider.enabled = true;
         yield return new WaitForSeconds(m_AttackDuration);

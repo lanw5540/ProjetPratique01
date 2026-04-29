@@ -3,7 +3,7 @@ using System;
 using Unity.VisualScripting;
 public class Bomb : MonoBehaviour
 {
-    public Action<int> Explode;
+    public Action<int> Explode = (value) => { };
 
     private int m_BombDamage = 5;
     private float m_DetonationTime = 3f;

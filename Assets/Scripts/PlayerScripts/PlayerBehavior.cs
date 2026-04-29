@@ -7,6 +7,7 @@ using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UIElements;
 
 public class PlayerBehavior : MonoBehaviour, IBaseStats
 {
@@ -22,7 +23,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
 
     public int m_XpForNextLevel { get; private set; } = 4;
 
-    public int m_NumberOfProjectile { get; private set; } = 1;
+    public int m_NumberOfProjectile { get; private set; } = 2;
 
     public int m_ProjectileDamage { get; private set; } = 1;
     public int m_FireDamage { get; private set; } = 0;
@@ -56,6 +57,11 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
         m_playerMovement = GetComponentInChildren<PlayerMovement>();
         m_ActualScene = SceneManager.GetActiveScene();
         m_Sprite = GetComponent<SpriteRenderer>();
+       // m_playerAttack.HasAttack += Throw;
+    }
+    private void OnDestroy()
+    {
+       // m_playerAttack.HasAttack -= Throw;
     }
     private void Update()
     {
@@ -137,6 +143,27 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
            m_KeyCheck.Add(true);
         }
 
+    }
+
+    private void Throw(GameObject projectile)
+    {
+        float incrementationAngle = 20f;
+
+        Vector2 baseDirection = (this.transform.position - transform.position).normalized;
+
+        float startingAngle = -incrementationAngle * (m_NumberOfProjectile - 1) / 2f;
+        for (int i = 0; i < m_NumberOfProjectile; i++)
+        {
+            float angle = startingAngle + incrementationAngle * i;
+
+            Quaternion rotation = Quaternion.Euler(0f, 0f, angle);
+            Vector2 shotDirection = rotation * baseDirection;
+
+            GameObject newProjectile = Instantiate(projectile, this.transform.position, rotation);
+           
+            newProjectile.GetComponent<Rigidbody2D>().AddForce(shotDirection * 2f, ForceMode2D.Impulse);
+            //newProjectile.GetComponent<Rigidbody2D>().AddForce(new Vector2 (m_playerMovement.GetFacingDirectionFloat(),0) *2f, ForceMode2D.Impulse);
+        }
     }
 
     public void ChangeCanBeDamage(bool status) { m_CanBeDamaged = status; }

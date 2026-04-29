@@ -140,7 +140,7 @@ public class PassiveUpgrade : MonoBehaviour
             if (m_UpgradeName == "OrbitalSphere")
             {
                 button.onClick.AddListener(m_upgrade.UnlockOrbital);
-                description.GetComponentInChildren<TextMeshProUGUI>().SetText("Spawn an angel that damage the enemy on contact");
+                description.GetComponentInChildren<TextMeshProUGUI>().SetText("Spawn an holy hammer that damage the enemy on contact");
             }
         }
         if (m_OrbitallIsUnlock)

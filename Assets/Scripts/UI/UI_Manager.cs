@@ -36,7 +36,7 @@ public class UI_Manager : MonoBehaviour
     [SerializeField] private List<Button> m_UpgradeButtonLists = new();
 
     private Button m_PrefabButton;
-    
+
     public bool m_UpgradeChoiceIsVisible = false;
 
     private OrbitaleSphere m_Orbital;
@@ -91,7 +91,7 @@ public class UI_Manager : MonoBehaviour
             }
         }
         //Stats menu
-        if(m_StatsMenu != null)
+        if (m_StatsMenu != null)
         {
             m_PowerValue.SetText(m_Player.m_AttackPower.ToString());
             m_MaxHealthValue.SetText(m_Player.m_Health.ToString());
@@ -105,32 +105,28 @@ public class UI_Manager : MonoBehaviour
 
     }
 
-       
+
     private void MakeUpgradeVisible()
     {
-            
-            m_UpgradeBackground.enabled = true;
-            foreach (Button button in m_UpgradeButtonLists)
-            {
-                button.enabled = true;
-                button.GetComponent<Image>().enabled = true;
-                button.GetComponentInChildren<TextMeshProUGUI>().enabled = true;
+        m_UpgradeBackground.enabled = true;
+        foreach (Button button in m_UpgradeButtonLists)
+        {
+            button.enabled = true;
+            button.GetComponent<Image>().enabled = true;
+            button.GetComponentInChildren<TextMeshProUGUI>().enabled = true;
 
-                var description = button.transform.Find("Description");
+            var description = button.transform.Find("Description");
 
-                Image descriptionImage = description.GetComponent<Image>();
-                descriptionImage.enabled = true;
-                description.GetComponentInChildren<TextMeshProUGUI>().enabled = true;
+            Image descriptionImage = description.GetComponent<Image>();
+            descriptionImage.enabled = true;
+            description.GetComponentInChildren<TextMeshProUGUI>().enabled = true;
 
-                m_PassiveUpgrade.GenerateButtonChoice(button, descriptionImage);
-                
-            }
-  
+            m_PassiveUpgrade.GenerateButtonChoice(button, descriptionImage);
 
-        
-
+        }
     }
-  
+ 
+    
     public void ButtonUpgradeClose()
     {
         m_UpgradeBackground.enabled = false;
