@@ -7,28 +7,23 @@ public class OrbitalPrefabBehavior : MonoBehaviour
     private PlayerBehavior m_player;
     private int m_damaged;
     float m_radius = 1f;
-    //float m_completeTurn =0f;
+    float m_Yoffset = 0.8f;
     private void Awake()
     {
-        m_player = FindFirstObjectByType<PlayerBehavior>();
+        m_player = PlayerBehavior.Instance;
         m_newRotZ = transform.eulerAngles.z;
        
     }
     void Update()
     {
         m_newRotZ += m_rotationsSpeed;
-        //m_completeTurn += m_rotationsSpeed;
+
         float angle = m_newRotZ * Mathf.Deg2Rad;
 
         Vector3 offset = new Vector3(Mathf.Cos(angle)*m_radius,Mathf.Sin(angle)*m_radius,0f);
 
-        transform.position = m_player.transform.position + offset;
+        transform.position =new Vector3(0, m_Yoffset, 0) + m_player.transform.position + offset;
 
-        //if (m_completeTurn >= 360f)
-        //{
-        //    Destroy(gameObject);
-        //    m_completeTurn = 0f;
-        //}
     }
 
     private void OnTriggerEnter2D(Collider2D collision)

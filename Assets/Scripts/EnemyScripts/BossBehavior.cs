@@ -14,6 +14,8 @@ public class BossBehavior : MonoBehaviour
     private SpriteRenderer m_Sprite;
 
     [SerializeField] private bool m_IsMoving = true;
+
+    public Action<bool> m_onBossDead = (value) => { };
     private void Awake()
     {
         m_BossData._currHealth = m_BossData._health;
@@ -36,15 +38,21 @@ public class BossBehavior : MonoBehaviour
     private void Update()
     {
         Movement(m_IsMoving);
-        
+
     }
-    public void ReduceLife(int amount) {
+    public void ReduceLife(int amount)
+    {
+        if (m_BossData._currHealth <= 0)
+        {
+            Death();
+        }
         StartCoroutine(HitAnimation());
         m_BossData._currHealth -= amount;
-        Death();
+
     }
 
-    private void Movement(bool status){
+    private void Movement(bool status)
+    {
 
         Vector2 moveDirection = (m_Player.transform.position - gameObject.transform.position).normalized;
         if (status)
@@ -59,10 +67,10 @@ public class BossBehavior : MonoBehaviour
 
     private void Death()
     {
-        if(m_BossData._currHealth <= 0)
-        {
-            Destroy(gameObject);
-        }
+
+        m_onBossDead.Invoke(true);
+        Destroy(gameObject);
+
     }
     public IEnumerator HitAnimation()
     {

@@ -84,6 +84,7 @@ public class EnemySpawnerBehavior : MonoBehaviour
         for (int i = 0; i < numberToSpawn; i++)
         {
             GameObject newEnemy = Instantiate(enemy, position + offset, Quaternion.identity);
+           // newEnemy.GetComponent<EnemyBehavior>().Init(PlayerAttack)
             //newEnemy.GetComponent<EnemyBehavior>().SetPlayerRef(m_Player);
             offset += new Vector2(1, 0);
         }

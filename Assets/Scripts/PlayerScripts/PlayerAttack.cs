@@ -52,6 +52,7 @@ public class PlayerAttack : MonoBehaviour
         m_IsAttacking = true;
         //HasAttack.Invoke(prefabTest);
         m_Animator.SetBool(ATTACKING, m_IsAttacking);
+        SoundManager.Instance.PlayPlayerAudio("SwordSlash");
         m_AttackCollider.enabled = true;
         yield return new WaitForSeconds(m_AttackDuration);
         m_IsAttacking = false;

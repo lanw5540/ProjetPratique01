@@ -1,4 +1,6 @@
+using System;
 using UnityEngine;
+using UnityEngine.Rendering;
 using UnityEngine.Windows;
 
 public class GameManager : MonoBehaviour
@@ -17,17 +19,28 @@ public class GameManager : MonoBehaviour
 
     public Torch m_Torch { get; private set; }
 
+    public DoorBehavior m_Door { get; private set; }
+
+    [SerializeField] private GameObject m_Boss;
+
+    public Action<bool> m_onEnding = (value) => { };
     private void Awake()
     {
         m_Player = GetComponentInChildren<PlayerBehavior>();
         m_Torch = GetComponentInChildren<Torch>();
-    }
-    void Start()
-    {
+        m_Door = GetComponentInChildren<DoorBehavior>();
         
+        m_Boss.SetActive(false);
+
+        m_Door.SpawnBoss += SetBossActive;
+        m_Boss.GetComponent<BossBehavior>().m_onBossDead += EndGame;
     }
 
-    
+
+    private void OnDestroy()
+    {
+        m_Door.SpawnBoss -= SetBossActive;
+    }
     void Update()
     {
         m_Elasped += Time.deltaTime;
@@ -38,7 +51,7 @@ public class GameManager : MonoBehaviour
         if (m_CurrentGameDuration >= m_GameDuration)
         {
             //Partie fini
-           
+            EndGame(true);
         }
         if (UnityEngine.Input.GetKeyDown(KeyCode.Escape))
         {
@@ -55,5 +68,15 @@ public class GameManager : MonoBehaviour
             m_Second = 0;
             m_Elasped = 0;
         }
+    }
+
+    private void SetBossActive(bool state)
+    {
+        m_Boss.SetActive(state);
+    }
+    private void EndGame(bool state)
+    {
+        m_onEnding.Invoke(state);
+        Time.timeScale = 0;
     }
 }

@@ -40,6 +40,9 @@ public class UI_Manager : MonoBehaviour
     public bool m_UpgradeChoiceIsVisible = false;
 
     private OrbitaleSphere m_Orbital;
+
+
+    [SerializeField] GameObject m_EndWindow;
     private void Awake()
     {
         m_PassiveUpgrade = FindFirstObjectByType<PassiveUpgrade>();
@@ -59,10 +62,17 @@ public class UI_Manager : MonoBehaviour
         //Upgrade
         ButtonUpgradeClose();
         m_Player.GainLevelCall += MakeUpgradeVisible;
+
+
+
+        m_EndWindow.SetActive(false);
+
+        m_Game.m_onEnding += SetEndWindow;
     }
     private void OnDestroy()
     {
         m_Player.GainLevelCall -= MakeUpgradeVisible;
+        m_Game.m_onEnding -= SetEndWindow;
     }
     private void Update()
     {
@@ -153,4 +163,10 @@ public class UI_Manager : MonoBehaviour
     {
         m_Orbital = component;
     }
+
+    private void SetEndWindow(bool state)
+    {
+        m_EndWindow.SetActive(state);
+    }
+
 }
