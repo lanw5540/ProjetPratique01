@@ -23,10 +23,7 @@ public class EnemyChargeAttack: MonoBehaviour
 
     }
 
-    private void OnDestroy()
-    {
-        Destroy(m_DangerZone);
-    }
+  
     private void OnTriggerEnter2D(Collider2D collision)
     {
         if (collision.TryGetComponent<PlayerBehavior>(out var player))

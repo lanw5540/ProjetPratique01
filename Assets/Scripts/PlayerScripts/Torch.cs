@@ -53,6 +53,10 @@ public class Torch : MonoBehaviour
             Burn += collision.GetComponent<EnemyBehavior>().ReduceLife;
 
         }
+        if(collision.TryGetComponent<BossBehavior>(out BossBehavior boss) && m_CanDoDommage)
+        {
+            Burn += boss.ReduceLife;
+        }
     }
     private void OnTriggerExit2D(Collider2D collision)
     {
@@ -61,6 +65,10 @@ public class Torch : MonoBehaviour
 
             Burn -= collision.GetComponent<EnemyBehavior>().ReduceLife;
 
+        }
+        if (collision.GetComponent<BossBehavior>())
+        {
+            Burn -= collision.GetComponent<BossBehavior>().ReduceLife;
         }
     }
    

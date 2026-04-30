@@ -32,6 +32,10 @@ public class OrbitalPrefabBehavior : MonoBehaviour
         {
             collision.GetComponent<EnemyBehavior>().ReduceLife(m_damaged);
         }
+        if(collision.TryGetComponent<BossBehavior>(out BossBehavior boss))
+        {
+            boss.ReduceLife(m_damaged);
+        }
     }
     public void SetRotationSpeed(float speedValue) {
         m_rotationsSpeed = speedValue;
