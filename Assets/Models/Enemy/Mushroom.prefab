@@ -340,6 +340,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_IsMoving: 1
   m_XP: 200
+  m_ObjectToDrop: {fileID: 2289088893249131516, guid: ab63d4df474cf4041baedd8d8a6a160f, type: 3}
+  m_DropChance: 0
 --- !u!50 &9029197405870611948
 Rigidbody2D:
   serializedVersion: 5

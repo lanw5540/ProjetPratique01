@@ -16,8 +16,11 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     [SerializeField] private bool m_IsMoving = true;
     [SerializeField] private int m_XP;
 
-    
-    
+    //Drop
+    [SerializeField] private GameObject m_ObjectToDrop;
+    [SerializeField] private float m_DropChance;
+    private float m_DropRandValue;
+
     private bool m_IsAttacking = false;
 
 
@@ -39,10 +42,10 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
         m_Rigid2D = GetComponent<Rigidbody2D>();
         m_Animator = GetComponentInChildren<Animator>();
         m_Sprite = GetComponent<SpriteRenderer>();
+        m_DropRandValue = Random.Range(0, 100);
 
-       
     }
-    
+
     protected void Update()
     {
 
@@ -51,9 +54,9 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
             Death();
         }
 
-        if (m_Sprite !=null)
+        if (m_Sprite != null)
         {
-            if(m_Rigid2D.linearVelocityX < 0)
+            if (m_Rigid2D.linearVelocityX < 0)
             {
                 m_Sprite.flipX = true;
             }
@@ -89,8 +92,9 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     public virtual void Death()
     {
         m_IsAlive = false;
-        Destroy(gameObject);
         PlayerBehavior.Instance.ReceiveXP(m_XP);
+        Drop(m_ObjectToDrop);
+        Destroy(gameObject);
     }
     public virtual void ReduceLife(int reduceAmount)
     {
@@ -111,7 +115,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
         else
         {
             //m_Rigid2D.linearVelocity = Vector2.zero;
-             m_Rigid2D.linearVelocity = moveDirection * 0f;
+            m_Rigid2D.linearVelocity = moveDirection * 0f;
             //Debug.Log("bouge pas");
         }
 
@@ -132,7 +136,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
 
     public IEnumerator HitAnimation()
     {
-        for (int i = 0; i < 3; i++) 
+        for (int i = 0; i < 3; i++)
         {
             m_Sprite.enabled = false;
             yield return new WaitForSeconds(0.1f);
@@ -142,11 +146,21 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
         }
 
     }
-   
+
+    private void Drop(GameObject itemToDrop)
+    {
+        GameObject DroppedItem = null;
+        if (DroppedItem == null && m_DropRandValue<=m_DropChance)
+        {
+            DroppedItem = Instantiate(itemToDrop, this.transform.position, Quaternion.identity);
+
+        }
+    }
+
     //public void SetPlayerRef(PlayerBehavior player)
     //{
     //    m_Player = player;
     //}
-    
+
 }
 

@@ -15,7 +15,7 @@ MonoBehaviour:
   <_name>k__BackingField: Clovis The Damned
   <_health>k__BackingField: 100
   <m_MovementSpeed>k__BackingField: 1
-  <m_AttackPower>k__BackingField: 20
+  <m_AttackPower>k__BackingField: 10
   <m_AttackSpeed>k__BackingField: 2
   <m_NumberOfProjectile>k__BackingField: 3
   <m_XP>k__BackingField: 0

@@ -22,6 +22,8 @@ public class UI_Manager : MonoBehaviour
     [SerializeField] private TextMeshProUGUI m_GameTimerMinute;
     [SerializeField] private TextMeshProUGUI m_GameTimerSecond;
 
+   // [SerializeField] private Image m_ButtonBlocker;
+
 
     [Header("Stats Value")]
     [SerializeField] private Image m_StatsMenu;
@@ -41,7 +43,7 @@ public class UI_Manager : MonoBehaviour
 
     private OrbitaleSphere m_Orbital;
 
-
+    //private Coroutine m_Coroutine;
     [SerializeField] GameObject m_EndWindow;
     private void Awake()
     {
@@ -63,7 +65,7 @@ public class UI_Manager : MonoBehaviour
         ButtonUpgradeClose();
         m_Player.GainLevelCall += MakeUpgradeVisible;
 
-
+      //  m_ButtonBlocker.enabled = false;
 
         m_EndWindow.SetActive(false);
 
@@ -118,10 +120,12 @@ public class UI_Manager : MonoBehaviour
 
     private void MakeUpgradeVisible()
     {
+        //m_Coroutine = StartCoroutine(BlockButton(m_ButtonBlocker)); //marche pas vu que tu met le timeScale a zero
         m_UpgradeBackground.enabled = true;
         foreach (Button button in m_UpgradeButtonLists)
         {
-            button.enabled = true;
+            //button.enabled = true;
+            
             button.GetComponent<Image>().enabled = true;
             button.GetComponentInChildren<TextMeshProUGUI>().enabled = true;
 
@@ -133,15 +137,23 @@ public class UI_Manager : MonoBehaviour
 
             m_PassiveUpgrade.GenerateButtonChoice(button, descriptionImage);
 
+            
         }
     }
- 
+    //private float m_BlockingTime = 1f; 
+    //private IEnumerator BlockButton(Image image)
+    //{
+    //    image.enabled = true;
+    //    yield return new WaitForSeconds(m_BlockingTime);
+    //    image.enabled = false;
+    //    m_Coroutine = null;
+    //}
     
     public void ButtonUpgradeClose()
     {
         m_UpgradeBackground.enabled = false;
         m_UpgradeChoiceIsVisible = false;
-        m_UpgradeButton.enabled = false;
+        //m_UpgradeButton.enabled = false;
         foreach (Button button in m_UpgradeButtonLists)
         {
 

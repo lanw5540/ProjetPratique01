@@ -279,7 +279,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IsMoving: 1
-  m_XP: 20
+  m_XP: 50
+  m_ObjectToDrop: {fileID: 2289088893249131516, guid: ab63d4df474cf4041baedd8d8a6a160f, type: 3}
+  m_DropChance: 50
 --- !u!1 &8031895203815243402
 GameObject:
   m_ObjectHideFlags: 0

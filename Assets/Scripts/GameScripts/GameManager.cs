@@ -7,7 +7,7 @@ public class GameManager : MonoBehaviour
 {
 
     public float m_CurrentGameDuration { get; private set; }
-    public int m_GameDuration { get; private set; } = 5;
+    public int m_GameDuration { get; private set; } = 10;
     public int m_Second { get; private set; }
     public int m_Minute { get; private set; }
 
