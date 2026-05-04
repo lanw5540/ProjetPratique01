@@ -253,7 +253,7 @@ MonoBehaviour:
   m_IsMoving: 1
   m_XP: 20
   m_ObjectToDrop: {fileID: 2289088893249131516, guid: ab63d4df474cf4041baedd8d8a6a160f, type: 3}
-  m_DropChance: 40
+  m_DropChance: 10
 --- !u!95 &4101538094053749474
 Animator:
   serializedVersion: 7
