@@ -263,6 +263,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8610a36ab1fdd94f9ed21a3ffa4d2a1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_rotateSpeed: 1500
 --- !u!1 &2494266585550419144
 GameObject:
   m_ObjectHideFlags: 0

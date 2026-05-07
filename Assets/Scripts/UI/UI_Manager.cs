@@ -139,6 +139,7 @@ public class UI_Manager : MonoBehaviour
 
             
         }
+        Cursor.visible = true;
     }
     //private float m_BlockingTime = 1f; 
     //private IEnumerator BlockButton(Image image)
@@ -167,7 +168,7 @@ public class UI_Manager : MonoBehaviour
             description.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
 
         }
-
+        Cursor.visible = false;
         Time.timeScale = 1;
     }
 

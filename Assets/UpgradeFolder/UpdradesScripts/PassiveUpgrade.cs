@@ -164,6 +164,7 @@ public class PassiveUpgrade : MonoBehaviour
                 description.GetComponentInChildren<TextMeshProUGUI>().SetText("Augment the damage of fire source");
             }
         }
+        
     }
 
     private void CheckIfAlreadyUnlock(bool condition, string powerName)

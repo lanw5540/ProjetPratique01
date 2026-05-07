@@ -23,7 +23,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
 
     public int m_XpForNextLevel { get; private set; } = 4;
 
-    public int m_NumberOfProjectile { get; private set; } = 2;
+    public int m_NumberOfProjectile { get; private set; } = 1;
 
     public int m_ProjectileDamage { get; private set; } = 1;
     public int m_FireDamage { get; private set; } = 0;

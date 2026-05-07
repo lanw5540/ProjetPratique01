@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Windows;
@@ -26,6 +27,9 @@ public class GameManager : MonoBehaviour
     public Action<bool> m_onEnding = (value) => { };
     private void Awake()
     {
+        Cursor.visible = false;
+
+
         m_Player = GetComponentInChildren<PlayerBehavior>();
         m_Torch = GetComponentInChildren<Torch>();
         m_Door = GetComponentInChildren<DoorBehavior>();
@@ -34,9 +38,13 @@ public class GameManager : MonoBehaviour
 
         m_Door.SpawnBoss += SetBossActive;
         m_Boss.GetComponent<BossBehavior>().m_onBossDead += EndGame;
+        
     }
 
-
+    private void Start()
+    {
+        SoundManager.Instance.PlayMusic("castleBackgroundMusic");
+    }
     private void OnDestroy()
     {
         m_Door.SpawnBoss -= SetBossActive;
@@ -78,5 +86,10 @@ public class GameManager : MonoBehaviour
     {
         m_onEnding.Invoke(state);
         Time.timeScale = 0;
+    }
+
+    private IEnumerator FadeOut()
+    {
+        yield return null;
     }
 }

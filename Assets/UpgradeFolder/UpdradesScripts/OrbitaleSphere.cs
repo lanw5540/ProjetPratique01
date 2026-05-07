@@ -47,6 +47,7 @@ public class OrbitaleSphere : MonoBehaviour
         newProjectile.GetComponent<OrbitalPrefabBehavior>().SetDamage(m_orbitalData.m_damage);
 
         m_OrbitalList.Add(newProjectile);
+
         //float startingAngle = m_orbitalData.m_incrementationAngle * (m_orbitalData.m_numberOfObject - 1) / 2f;
 
         //for (int i = 0; i < m_orbitalData.m_numberOfObject; i++)

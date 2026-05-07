@@ -5,8 +5,8 @@ using System.Collections;
 using System.Runtime.CompilerServices;
 public class Torch : MonoBehaviour
 {
-   [SerializeField] private float m_LightRadius = 1;
-
+    [SerializeField] private float m_LightRadius = 1;
+    [SerializeField] private GameObject m_DammageEffect;
     private Light2D m_Light2D;
     private CircleCollider2D m_Collider;
 
@@ -24,6 +24,7 @@ public class Torch : MonoBehaviour
         m_Light2D = GetComponentInChildren<Light2D>();
         m_Collider = GetComponent<CircleCollider2D>();
         m_CanDoDommage = false;
+        m_DammageEffect.SetActive(false);
     }
 
     float elasped;
@@ -83,5 +84,6 @@ public class Torch : MonoBehaviour
     public void UnlockHolyLight()
     {
         m_CanDoDommage = true;
+        m_DammageEffect.SetActive(true);
     }
 }
