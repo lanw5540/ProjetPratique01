@@ -36,13 +36,13 @@ public class GameManager : MonoBehaviour
         if (m_Boss)
         {
             m_Boss.SetActive(false);
+            m_Boss.GetComponent<BossBehavior>().m_onBossDead += EndGame;
 
         }
         if (m_Door)
         {
             m_Door.SpawnBoss += SetBossActive;
         }
-        m_Boss.GetComponent<BossBehavior>().m_onBossDead += EndGame;
         
     }
 
@@ -52,7 +52,10 @@ public class GameManager : MonoBehaviour
     }
     private void OnDestroy()
     {
-        m_Door.SpawnBoss -= SetBossActive;
+        if (m_Boss)
+        {
+            m_Door.SpawnBoss -= SetBossActive;
+        }
     }
     void Update()
     {

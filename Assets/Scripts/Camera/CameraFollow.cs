@@ -16,14 +16,17 @@ public class CameraFollow : MonoBehaviour
         m_Offset = new Vector3(0, 0, -10);
     }
 
-  
+
     void Update()
     {
         if (m_startToFollow)
         {
-            m_PlayerPosisiton = m_Player.transform.position;
-            gameObject.transform.position = m_PlayerPosisiton + m_Offset;
-
+            TargetToFollow(m_Player.transform.position);
         }
+
+    }
+    public void TargetToFollow(Vector3 target)
+    {
+        gameObject.transform.position = target + m_Offset;
     }
 }
