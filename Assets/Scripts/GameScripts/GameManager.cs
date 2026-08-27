@@ -33,10 +33,15 @@ public class GameManager : MonoBehaviour
         m_Player = GetComponentInChildren<PlayerBehavior>();
         m_Torch = GetComponentInChildren<Torch>();
         m_Door = GetComponentInChildren<DoorBehavior>();
-        
-        m_Boss.SetActive(false);
+        if (m_Boss)
+        {
+            m_Boss.SetActive(false);
 
-        m_Door.SpawnBoss += SetBossActive;
+        }
+        if (m_Door)
+        {
+            m_Door.SpawnBoss += SetBossActive;
+        }
         m_Boss.GetComponent<BossBehavior>().m_onBossDead += EndGame;
         
     }
