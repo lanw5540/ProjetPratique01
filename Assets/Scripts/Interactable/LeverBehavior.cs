@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using UnityEngine;
 using static UnityEngine.Rendering.DebugUI;
@@ -5,29 +6,31 @@ using static UnityEngine.Rendering.DebugUI;
 public class LeverBehavior : Interactable
 {
     [SerializeField] GameObject m_pivot;
-
-    private Vector3 m_targetRot = new Vector3(0, 0, -45);
     Quaternion quaternion;
     Coroutine anim = null;
-   
-    
+    private float m_animSpeed = 20f;
+    // public bool m_IsActivated { get; private set; } = false;
+    public Action m_IsActivated;
     public override void InteractEffect()
     {
         if(anim == null)
         {
-            quaternion = Quaternion.Euler(m_targetRot);
             anim = StartCoroutine(Animation());
-            
-
         }
         
     }
     private IEnumerator Animation()
     {
-        m_pivot.transform.rotation = Quaternion.Lerp(m_pivot.transform.rotation, quaternion, 1);
-        yield return new WaitForSeconds(2);
-        quaternion = Quaternion.Euler(m_targetRot * -1);
-        m_pivot.transform.rotation = Quaternion.Lerp(m_pivot.transform.rotation, quaternion, 1);
-        
+        float targetRot = 0f;
+        while(targetRot <= 45f)
+        {
+            targetRot += Time.deltaTime * m_animSpeed;
+            if(targetRot <= 45f)
+            quaternion = Quaternion.Euler(new Vector3(0,0,targetRot));
+            m_pivot.transform.rotation = Quaternion.Lerp(m_pivot.transform.rotation, quaternion, 2f);
+            yield return null;
+        }
+        targetRot = 45f;
+        m_IsActivated.Invoke();
     }
 }
