@@ -6,6 +6,7 @@ public class TutoDoorBehavior : MonoBehaviour
     [SerializeField] LeverBehavior m_leverToOpen;
     [SerializeField] Sprite m_newSprite;
     private SpriteRenderer m_sprite;
+
     private void Start()
     {
         m_sprite = GetComponent<SpriteRenderer>();
@@ -17,4 +18,6 @@ public class TutoDoorBehavior : MonoBehaviour
         m_sprite.sprite = null;
         Debug.Log("open");
     }
+
+
 }

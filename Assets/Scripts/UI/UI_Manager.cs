@@ -5,6 +5,7 @@ using UnityEngine;
 using UnityEngine.UI;
 using System.Collections.Generic;
 using Unity.VisualScripting;
+using System;
 
 
 public class UI_Manager : MonoBehaviour
@@ -45,6 +46,8 @@ public class UI_Manager : MonoBehaviour
 
     //private Coroutine m_Coroutine;
     [SerializeField] GameObject m_EndWindow;
+
+    public Action UpgradeMenuIsOpen;
     private void Awake()
     {
         m_PassiveUpgrade = FindFirstObjectByType<PassiveUpgrade>();
@@ -65,7 +68,7 @@ public class UI_Manager : MonoBehaviour
         ButtonUpgradeClose();
         m_Player.GainLevelCall += MakeUpgradeVisible;
 
-      //  m_ButtonBlocker.enabled = false;
+  
 
         m_EndWindow.SetActive(false);
 
@@ -120,7 +123,7 @@ public class UI_Manager : MonoBehaviour
 
     private void MakeUpgradeVisible()
     {
-        //m_Coroutine = StartCoroutine(BlockButton(m_ButtonBlocker)); //marche pas vu que tu met le timeScale a zero
+       
         m_UpgradeBackground.enabled = true;
         foreach (Button button in m_UpgradeButtonLists)
         {
@@ -141,14 +144,7 @@ public class UI_Manager : MonoBehaviour
         }
         Cursor.visible = true;
     }
-    //private float m_BlockingTime = 1f; 
-    //private IEnumerator BlockButton(Image image)
-    //{
-    //    image.enabled = true;
-    //    yield return new WaitForSeconds(m_BlockingTime);
-    //    image.enabled = false;
-    //    m_Coroutine = null;
-    //}
+
     
     public void ButtonUpgradeClose()
     {
