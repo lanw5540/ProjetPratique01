@@ -15,7 +15,7 @@ public class EnemyRangeAttack : MonoBehaviour
     private void Update()
     {
         
-        if (m_InRange)
+        if (m_InRange && m_Enemy.m_Game && !m_Enemy.m_Game.m_IsPause)
         {
             m_Enemy.Movement(false);
            // Debug.Log("PlayerInRange");

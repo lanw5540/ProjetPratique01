@@ -1,6 +1,7 @@
 
 using System.Collections;
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 
 public class EnemyBehavior : MonoBehaviour, IBaseStats
@@ -34,9 +35,11 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
 
     private Coroutine m_coroutine;
 
+    public GameManager m_Game {  get; private set; }
 
     protected void Awake()
     {
+
         m_CurrentHealth = m_Health;
         m_MovementSpeed = 1.75f;
         m_Rigid2D = GetComponent<Rigidbody2D>();
@@ -98,32 +101,46 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     }
     public virtual void ReduceLife(int reduceAmount)
     {
-        StartCoroutine(HitAnimation());
-        m_CurrentHealth -= reduceAmount;
-        //Debug.Log(m_CurrentHealth);
+        if(m_Game && !m_Game.m_IsPause)
+        {
+            StartCoroutine(HitAnimation());
+            m_CurrentHealth -= reduceAmount;
+
+        }
+
     }
 
     public virtual void Movement(bool isMoving)
     {
+
         Vector2 moveDirection = (PlayerBehavior.Instance.transform.position - gameObject.transform.position).normalized;
-        if (isMoving)
+        if (m_Game)
         {
+            if (isMoving && !m_Game.m_IsPause)
+            {
 
-            m_Rigid2D.linearVelocity = moveDirection * m_MovementSpeed;
+                m_Rigid2D.linearVelocity = moveDirection * m_MovementSpeed;
 
+            }
+            else
+            {
+
+                m_Rigid2D.linearVelocity = moveDirection * 0f;
+
+            }
         }
-        else
-        {
-            //m_Rigid2D.linearVelocity = Vector2.zero;
-            m_Rigid2D.linearVelocity = moveDirection * 0f;
-            //Debug.Log("bouge pas");
-        }
+
+
+
 
     }
 
     public void SetIsAttacking(bool state)
     {
-        m_IsAttacking = state;
+        if(m_Game && !m_Game.m_IsPause)
+        {
+            m_IsAttacking = state;
+        }
     }
     public void SetIsMoving(bool state)
     {
@@ -150,12 +167,19 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     private void Drop(GameObject itemToDrop)
     {
         GameObject DroppedItem = null;
-        if (DroppedItem == null && m_DropRandValue<=m_DropChance)
+        if (DroppedItem == null && m_DropRandValue <= m_DropChance)
         {
             DroppedItem = Instantiate(itemToDrop, this.transform.position, Quaternion.identity);
 
         }
     }
+
+    public void SetGameManager(GameManager game)
+    {
+        m_Game = game;
+    }
+
+
 
     //public void SetPlayerRef(PlayerBehavior player)
     //{

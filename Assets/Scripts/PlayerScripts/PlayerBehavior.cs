@@ -48,9 +48,12 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     public PlayerMovement m_playerMovement { get; private set; }
 
     static public PlayerBehavior Instance;
+
+    private GameManager m_Game;
     private void Awake()
     {
         Instance = this;
+        m_Game = GetComponentInParent<GameManager>();
         m_Health = 15f;
         m_CurrentHealth = m_Health;
         m_playerAttack = GetComponentInChildren<PlayerAttack>();
@@ -104,8 +107,8 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
             m_PlayerLevel++;
             m_XpForNextLevel += m_XpForNextLevel;
             m_PlayerXP = 0;
-        
-            Time.timeScale = 0;
+
+            m_Game.SetPause(true);
             GainLevelCall.Invoke();
         }
         

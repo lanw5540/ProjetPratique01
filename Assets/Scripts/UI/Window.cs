@@ -2,15 +2,15 @@ using UnityEngine;
 
 public class Window : MonoBehaviour
 {
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
-    {
-        
-    }
+    [field:SerializeField] public WindowsManager.WindowLayers m_layer {  get; private set; }
 
-    // Update is called once per frame
-    void Update()
+    public virtual void Close()
     {
-        
+        WindowsManager.Instance.CloseWindow(this);
+    }
+    [ContextMenu("Close")]
+    private void CloseTest()
+    {
+        Close();
     }
 }

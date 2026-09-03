@@ -165,7 +165,8 @@ public class UI_Manager : MonoBehaviour
 
         }
         Cursor.visible = false;
-        Time.timeScale = 1;
+        m_Game.SetPause(false);
+        //Time.timeScale = 1;
     }
 
     public void SetOrbital(OrbitaleSphere component)

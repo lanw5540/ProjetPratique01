@@ -28,7 +28,7 @@ public class EnemySpawnerBehavior : MonoBehaviour
 
     private void Update()
     {
-        if (m_SpawnerIsActive)
+        if (m_SpawnerIsActive && !m_Game.m_IsPause)
         {
 
             m_Elasped += Time.deltaTime;
@@ -84,6 +84,7 @@ public class EnemySpawnerBehavior : MonoBehaviour
         for (int i = 0; i < numberToSpawn; i++)
         {
             GameObject newEnemy = Instantiate(enemy, position + offset, Quaternion.identity);
+            newEnemy.GetComponent<EnemyBehavior>().SetGameManager(m_Game);
            // newEnemy.GetComponent<EnemyBehavior>().Init(PlayerAttack)
             //newEnemy.GetComponent<EnemyBehavior>().SetPlayerRef(m_Player);
             offset += new Vector2(1, 0);

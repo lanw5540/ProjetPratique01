@@ -6,7 +6,7 @@ using UnityEngine.Windows;
 
 public class GameManager : MonoBehaviour
 {
-
+    public bool m_IsPause = false;
     public float m_CurrentGameDuration { get; private set; }
     public int m_GameDuration { get; private set; } = 10;
     public int m_Second { get; private set; }
@@ -59,10 +59,15 @@ public class GameManager : MonoBehaviour
     }
     void Update()
     {
-        m_Elasped += Time.deltaTime;
-        m_Second =(int)m_Elasped;
-        m_CurrentGameDuration = m_Minute;
-        TimerConversion(m_Second);
+
+        if (!m_IsPause)
+        {
+            m_Elasped += Time.deltaTime;
+            m_Second =(int)m_Elasped;
+            m_CurrentGameDuration = m_Minute;
+            TimerConversion(m_Second);
+
+        }
 
         if (m_CurrentGameDuration >= m_GameDuration)
         {
@@ -96,6 +101,15 @@ public class GameManager : MonoBehaviour
         Time.timeScale = 0;
     }
 
+    public void SetPause(bool state)
+    {
+        m_IsPause = state;
+    }
+
+    public void TogglePause()
+    {
+        m_IsPause = !m_IsPause;
+    }
     private IEnumerator FadeOut()
     {
         yield return null;
