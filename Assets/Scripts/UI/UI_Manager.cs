@@ -142,7 +142,7 @@ public class UI_Manager : MonoBehaviour
 
             
         }
-        Cursor.visible = true;
+        //Cursor.visible = true;
     }
 
     
@@ -164,7 +164,7 @@ public class UI_Manager : MonoBehaviour
             description.GetComponentInChildren<TextMeshProUGUI>().enabled = false;
 
         }
-        Cursor.visible = false;
+        //Cursor.visible = false;
         m_Game.SetPause(false);
         //Time.timeScale = 1;
     }

@@ -48,4 +48,9 @@ public class OrbitalPrefabBehavior : MonoBehaviour
     {
         m_damaged = amount;
     }
+
+    public void SetRotStart(float rot)
+    {
+        m_newRotZ = rot;
+    }
 }

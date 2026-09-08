@@ -37,13 +37,17 @@ public class PlayerMovement : MonoBehaviour
     }
     private void Update()
     {
-        if (m_IsMoving)
+        if (m_Animator)
         {
-            m_Animator.SetBool("IsMoving", true);
-        }
-        else
-        {
-            m_Animator.SetBool("IsMoving", false);
+            
+            if (m_IsMoving)
+            {
+                m_Animator.SetBool("IsMoving", true);
+            }
+            else
+            {
+                m_Animator.SetBool("IsMoving", false);
+            }
         }
     }
     public void OnMove(InputAction.CallbackContext context)

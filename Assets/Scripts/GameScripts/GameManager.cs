@@ -27,7 +27,7 @@ public class GameManager : MonoBehaviour
     public Action<bool> m_onEnding = (value) => { };
     private void Awake()
     {
-        Cursor.visible = false;
+        //Cursor.visible = false;
 
 
         m_Player = GetComponentInChildren<PlayerBehavior>();

@@ -26,7 +26,6 @@ public class OrbitaleSphere : MonoBehaviour
     }
     private void Update()
     {
-        m_orbitalData.m_position = m_player.transform.position;
 
         m_elasped += Time.deltaTime;
 
@@ -47,22 +46,12 @@ public class OrbitaleSphere : MonoBehaviour
         newProjectile.GetComponent<OrbitalPrefabBehavior>().SetDamage(m_orbitalData.m_damage);
 
         m_OrbitalList.Add(newProjectile);
-
-        //float startingAngle = m_orbitalData.m_incrementationAngle * (m_orbitalData.m_numberOfObject - 1) / 2f;
-
-        //for (int i = 0; i < m_orbitalData.m_numberOfObject; i++)
-        //{
-        //    float angle = -startingAngle + m_orbitalData.m_incrementationAngle * i;
-
-        //    GameObject newProjectile = Instantiate(m_orbitalData.m_prefab, m_orbitalData.m_position + m_orbitalData.m_positionOffset, Quaternion.Euler(0, 0, angle));
-
-        //    newProjectile.GetComponent<OrbitalPrefabBehavior>().SetRotationSpeed(m_orbitalData.m_SpeedOfRotation);
-        //    newProjectile.GetComponent<OrbitalPrefabBehavior>().SetRadius(m_orbitalData.m_radius);
-        //    newProjectile.GetComponent<OrbitalPrefabBehavior>().SetDamage(m_orbitalData.m_damage);
+        if(m_OrbitalList.Count > 0)
+        {
+            ResetPosition();
+        }
 
 
-
-        //}
     }
 
     public void IncrementOrbitalNumbers() {
@@ -77,5 +66,21 @@ public class OrbitaleSphere : MonoBehaviour
     {
         m_orbitalData.m_numberOfObject = 1;
         m_orbitalData.m_damage = 1;
+    }
+
+    private void ResetPosition()
+    {
+        foreach(GameObject orbital in m_OrbitalList)
+        {
+
+        }
+        int angle = 0;
+        for(int i = 0;i <= m_OrbitalList.Count; i++)
+        {
+            GameObject orbital = m_OrbitalList[i];
+            OrbitalPrefabBehavior OPB = orbital.GetComponent<OrbitalPrefabBehavior>();
+            OPB.SetRotStart(+angle);
+            angle += 10;
+        }
     }
 }
