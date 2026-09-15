@@ -852,6 +852,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d3c94b7042a57d045a1639f2827bd38f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  m_IsPause: 0
   m_Boss: {fileID: 385025792}
 --- !u!4 &342492818
 Transform:
@@ -29070,7 +29071,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5bc29422f52e1c14b842b7bfd02a9ef8, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  m_Player: {fileID: 0}
+  m_Player: {fileID: 1899955056}
 --- !u!1 &615182930
 GameObject:
   m_ObjectHideFlags: 0
@@ -34634,6 +34635,10 @@ PrefabInstance:
     - target: {fileID: 1393430717871508809, guid: 555567cb9b5a300458141fe6d8b08f42, type: 3}
       propertyPath: m_Name
       value: Lantern
+      objectReference: {fileID: 0}
+    - target: {fileID: 1393430717871508809, guid: 555567cb9b5a300458141fe6d8b08f42, type: 3}
+      propertyPath: m_IsActive
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1419439153422099682, guid: 555567cb9b5a300458141fe6d8b08f42, type: 3}
       propertyPath: m_LocalPosition.x

@@ -7,12 +7,12 @@ public class orbitalMangaer : MonoBehaviour
 
     private void Awake()
     {
-        int angle = 0;
-        for (int i = 0; i < _listorbital.Count; i++)
-        {
-            _listorbital[i].GetComponent<OrbitalesBehavior>().m_newRotZ += angle;
-            angle += i+1 * (360 / _listorbital.Count);
-        }
+        //int angle = 0;
+        //for (int i = 0; i < _listorbital.Count; i++)
+        //{
+        //    _listorbital[i].GetComponent<OrbitalesBehavior>().m_newRotZ += angle;
+        //    angle += i+1 * (360 / _listorbital.Count);
+        //}
     }
     private void Update()
     {
@@ -36,7 +36,7 @@ public class orbitalMangaer : MonoBehaviour
         {
             orbital.m_newRotZ += angle;
 
-            angle += step + 1 * (360 / _listorbital.Count);
+            angle += step +1 * (360 / _listorbital.Count);
             step++;
         }
     }
