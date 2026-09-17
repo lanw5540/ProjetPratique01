@@ -17,6 +17,9 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     [SerializeField] private bool m_IsMoving = true;
     [SerializeField] private int m_XP;
 
+    
+    
+
     //Drop
     [SerializeField] private GameObject m_ObjectToDrop;
     [SerializeField] private float m_DropChance;
@@ -95,6 +98,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     public virtual void Death()
     {
         m_IsAlive = false;
+        
         PlayerBehavior.Instance.ReceiveXP(m_XP);
         Drop(m_ObjectToDrop);
         Destroy(gameObject);

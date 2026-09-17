@@ -1,3 +1,4 @@
+using UnityEditor.UI;
 using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
@@ -7,8 +8,12 @@ public class CameraFollow : MonoBehaviour
     private Vector3 m_Offset;
 
     private bool m_startToFollow = true;
+
+    [SerializeField] GameObject m_BoundModel;
+    
     private void Awake()
     {
+       
         if (!m_Player)
         {
             Debug.Log("PLAYER NOT ASSIGN TO CAMERA");
@@ -23,7 +28,7 @@ public class CameraFollow : MonoBehaviour
         {
             TargetToFollow(m_Player.transform.position);
         }
-
+        
     }
     public void TargetToFollow(Vector3 target)
     {

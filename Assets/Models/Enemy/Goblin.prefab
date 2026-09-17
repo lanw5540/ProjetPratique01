@@ -114,7 +114,7 @@ Transform:
   m_Children:
   - {fileID: 6072808506080245304}
   - {fileID: 3987748041224850959}
-  - {fileID: 1908552424548184266}
+  - {fileID: 4696515774362975833}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!95 &5649195045088551063
@@ -285,9 +285,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   m_IsMoving: 1
   m_XP: 50
+  m_DeathSprite: {fileID: 2110664200, guid: 8c002085390cf294a98e6ca3a762dfcb, type: 3}
   m_ObjectToDrop: {fileID: 2289088893249131516, guid: ab63d4df474cf4041baedd8d8a6a160f, type: 3}
   m_DropChance: 10
---- !u!1 &6025784390795306832
+--- !u!1 &4987510490078242520
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -295,22 +296,22 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1908552424548184266}
-  - component: {fileID: 2726546799030291643}
+  - component: {fileID: 4696515774362975833}
+  - component: {fileID: 6220772683157468105}
   m_Layer: 0
-  m_Name: Shadow
+  m_Name: ShadowMask
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1908552424548184266
+--- !u!4 &4696515774362975833
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6025784390795306832}
+  m_GameObject: {fileID: 4987510490078242520}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0.14745, y: -0.22084, z: 0}
@@ -319,13 +320,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 310725223924653756}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &2726546799030291643
+--- !u!114 &6220772683157468105
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6025784390795306832}
+  m_GameObject: {fileID: 4987510490078242520}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 7db70e0ea77f5ac47a8f4565a9406397, type: 3}
@@ -341,21 +342,11 @@ MonoBehaviour:
   m_AlphaCutoff: 0.1
   m_ApplyToSortingLayers: 00000000
   m_ShapePath:
-  - {x: -0.6207419, y: -0.5882344, z: 0}
-  - {x: -0.39783376, y: -0.20587575, z: 0}
-  - {x: -0.15943667, y: -0.15479273, z: 0}
-  - {x: 0.060375452, y: -0.14860055, z: 0}
-  - {x: 0.22755659, y: -0.21825936, z: 0}
-  - {x: 0.2322005, y: -0.35293302, z: 0}
-  - {x: 0.09133503, y: -0.47213647, z: 0}
-  - {x: 0.16718563, y: -0.585129, z: 0}
-  - {x: -0.013927266, y: -0.5711973, z: 0}
-  - {x: -0.041790783, y: -0.42259178, z: 0}
-  - {x: -0.004639417, y: -0.33900127, z: 0}
-  - {x: -0.1625327, y: -0.32971343, z: 0}
-  - {x: -0.320426, y: -0.39008436, z: 0}
-  - {x: -0.4458118, y: -0.58977294, z: 0}
-  m_ShapePathHash: 1528715183
+  - {x: -0.51393175, y: -0.5789466, z: 0}
+  - {x: -0.33281884, y: -0.48451087, z: 0}
+  - {x: -0.0386948, y: -0.4891549, z: 0}
+  - {x: 0.1099107, y: -0.5743027, z: 0}
+  m_ShapePathHash: 2049873666
   m_InstanceId: 0
   m_ShadowShape2DComponent: {fileID: 0}
   m_ShadowShape2DProvider:
@@ -364,8 +355,8 @@ MonoBehaviour:
   m_ShadowMesh:
     m_Mesh: {fileID: 0}
     m_LocalBounds:
-      m_Center: {x: -0.1942707, y: -0.36918676, z: 0}
-      m_Extent: {x: 0.4264712, y: 0.2205862, z: 0}
+      m_Center: {x: -0.20201051, y: -0.53172874, z: 0}
+      m_Extent: {x: 0.31192124, y: 0.04721786, z: 0}
     m_EdgeProcessing: 1
     m_TrimEdge: 0
     m_FlipX: 0
