@@ -1,9 +1,18 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
+enum EnnemyType
+{
+    Goblin,
+    Bat,
+    Mushroom,
+    Boss
+}
 public class EnemySpawnerBehavior : MonoBehaviour
 {
-    [SerializeField] private List<GameObject> m_EnemyPrefabList;
+    [SerializeField] SpawnList m_SpawnList;
+    
     [SerializeField]private PlayerBehavior m_Player;
     private Vector2 m_PlayerPosition;
     private Vector2 m_RandomSpawningPoint;
@@ -28,7 +37,7 @@ public class EnemySpawnerBehavior : MonoBehaviour
 
     private void Update()
     {
-        if (m_SpawnerIsActive && !m_Game.m_IsPause)
+        if (m_SpawnerIsActive && !m_Game.m_IsPause && SceneManager.GetActiveScene().name == "GameProto")
         {
 
             m_Elasped += Time.deltaTime;
@@ -42,30 +51,30 @@ public class EnemySpawnerBehavior : MonoBehaviour
             {
                 if (m_Game.m_Minute >= 3)
                 {
-                    SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn * 2);
-                    SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn * 2);
-                    SpawnEnemy(m_EnemyPrefabList[2], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
+                    SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Goblin], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn * 2);
+                    SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Bat], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn * 2);
+                    SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Mushroom], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
                     
                     m_Elasped = 0;
                 }
                 if (m_Game.m_Minute >= 2)
                 {
-                    SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn * 2);
-                    SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
-                    SpawnEnemy(m_EnemyPrefabList[2], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn - 1);
+                    SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Goblin], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn * 2);
+                    SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Bat], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
+                    SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Mushroom], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn - 1);
                     m_SpawningCooldown = 20f;
                     m_Elasped = 0;
                 }
                 if (m_Game.m_Minute >= 1)
                 {
-                    SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn + 2);
-                    SpawnEnemy(m_EnemyPrefabList[1], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
+                    SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Goblin], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn + 2);
+                    SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Bat], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
                     m_Elasped = 0;
 
                 }
                 if (m_Game.m_Minute <= 0)
                 {
-                    SpawnEnemy(m_EnemyPrefabList[0], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
+                    SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Goblin], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
                     m_Elasped = 0;
                 }
             }
@@ -94,11 +103,11 @@ public class EnemySpawnerBehavior : MonoBehaviour
 
     public void SpawnGoblin()
     {
-        GameObject newEnemy = Instantiate(m_EnemyPrefabList[0], m_Player.transform.position, Quaternion.identity);
+        GameObject newEnemy = Instantiate(m_SpawnList.EnemyList[(int)EnnemyType.Goblin], m_Player.transform.position, Quaternion.identity);
     }
     public void SpawnBat()
     {
-        GameObject newEnemy = Instantiate(m_EnemyPrefabList[1], m_Player.transform.position, Quaternion.identity);
+        GameObject newEnemy = Instantiate(m_SpawnList.EnemyList[(int)EnnemyType.Bat], m_Player.transform.position, Quaternion.identity);
     }
 
 }
