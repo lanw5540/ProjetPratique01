@@ -12,4 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6aee0e60884514e4e8ec879ae615b25b, type: 3}
   m_Name: SpawnOrder
   m_EditorClassIdentifier: Assembly-CSharp::SpawnList
-  EnemyList: []
+  EnemyList:
+  - {fileID: 4694525136479315631, guid: 85ce32f2cadec5f4dbf7cc9f687aa4ba, type: 3}
+  - {fileID: 4003813037614685348, guid: 5f4fae33b4c8ac44cbb49278408cef88, type: 3}
+  - {fileID: 5830863647673190403, guid: e0c60bb0de74d0c48ace1a5948472c94, type: 3}
+  - {fileID: 5830863647673190403, guid: ae9cc342207c40540baf849266d831b5, type: 3}
