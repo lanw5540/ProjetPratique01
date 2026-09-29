@@ -37,6 +37,23 @@ public class EnemySpawnerBehavior : MonoBehaviour
 
     private void Update()
     {
+        if(m_SpawnerIsActive && !m_Game.m_IsPause && SceneManager.GetActiveScene().name == "Tuto")
+        {
+            m_Elasped += Time.deltaTime;
+            m_PlayerPosition = m_Player.transform.position;
+            m_RandomSpawningPoint = m_PlayerPosition + (Random.insideUnitCircle * m_SpawnRadius);
+            if ((m_PlayerPosition - m_RandomSpawningPoint).magnitude <= m_DistanceToPlayer)
+            {
+                m_RandomSpawningPoint = m_PlayerPosition + (Random.insideUnitCircle * m_SpawnRadius);
+            }
+            if (m_Elasped >= m_SpawningCooldown)
+            {
+                if (m_Game.m_Minute >= 1)
+                {
+                    SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Goblin], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
+                }
+            }
+        }
         if (m_SpawnerIsActive && !m_Game.m_IsPause && SceneManager.GetActiveScene().name == "GameProto")
         {
 
