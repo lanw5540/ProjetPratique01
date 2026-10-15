@@ -17,9 +17,9 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     [SerializeField] private bool m_IsMoving = true;
     [SerializeField] private int m_XP;
 
-    private float knockBckForce = 3f;
+    private float knockBckForce = 2f;
     private bool m_IsKnockback = false;
-    private float m_Knockbacktime = 0.5f;
+    private float m_Knockbacktime = 0.4f;
 
     //Drop
     [SerializeField] private GameObject m_ObjectToDrop;
@@ -110,7 +110,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
         }
         PlayerBehavior.Instance.ReceiveXP(m_XP);
         Drop(m_ObjectToDrop);
-        Destroy(gameObject);
+        Destroy(gameObject);//faire en sorte que le gameobject disparaisse après l'animation de mort. le fait trop rapidement.
     }
     private IEnumerator DeathAnimation()
     {
