@@ -25,10 +25,10 @@ public class GameManager : MonoBehaviour
     [SerializeField] private GameObject m_Boss;
 
     public Action<bool> m_onEnding = (value) => { };
+ 
     private void Awake()
     {
         //Cursor.visible = false;
-
 
         m_Player = GetComponentInChildren<PlayerBehavior>();
         m_Torch = GetComponentInChildren<Torch>();
@@ -48,6 +48,7 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
+        
         SoundManager.Instance.PlayMusic("castleBackgroundMusic");
     }
     private void OnDestroy()

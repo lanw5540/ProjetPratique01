@@ -13,7 +13,7 @@ public class EnemySpawnerBehavior : MonoBehaviour
 {
     [SerializeField] SpawnList m_SpawnList;
     
-    [SerializeField]private PlayerBehavior m_Player;
+    private PlayerBehavior m_Player;
     private Vector2 m_PlayerPosition;
     private Vector2 m_RandomSpawningPoint;
     [SerializeField] private int m_NumberOfEnemyToSpawn = 2;
@@ -26,14 +26,14 @@ public class EnemySpawnerBehavior : MonoBehaviour
 
     //Pour Debugger
     public bool m_SpawnerIsActive { get; set; } = true;
-    public void Awake()
+    
+    private void Start()
     {
         m_Game = GetComponentInParent<GameManager>();
         m_Player = m_Game.m_Player;
         m_PlayerPosition = m_Player.transform.position;
         m_RandomSpawningPoint = m_PlayerPosition + (Random.insideUnitCircle * m_SpawnRadius);
     }
-
 
     private void Update()
     {
@@ -48,9 +48,10 @@ public class EnemySpawnerBehavior : MonoBehaviour
             }
             if (m_Elasped >= m_SpawningCooldown)
             {
-                if (m_Game.m_Minute >= 1)
+                if (m_Game.m_Minute >= 0.5)
                 {
                     SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Goblin], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
+                    m_Elasped = 0;
                 }
             }
         }
