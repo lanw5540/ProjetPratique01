@@ -48,7 +48,7 @@ public class EnemySpawnerBehavior : MonoBehaviour
             }
             if (m_Elasped >= m_SpawningCooldown)
             {
-                if (m_Game.m_Minute >= 0.5)
+                if (m_Game.m_Minute >= 0)
                 {
                     SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Goblin], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
                     m_Elasped = 0;

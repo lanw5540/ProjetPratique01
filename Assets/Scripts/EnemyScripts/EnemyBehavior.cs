@@ -17,8 +17,9 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     [SerializeField] private bool m_IsMoving = true;
     [SerializeField] private int m_XP;
 
-    
-    
+    private float knockBckForce = 3f;
+    private bool m_IsKnockback = false;
+    private float m_Knockbacktime = 0.5f;
 
     //Drop
     [SerializeField] private GameObject m_ObjectToDrop;
@@ -36,7 +37,8 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
 
     private Rigidbody2D m_Rigid2D;
 
-    private Coroutine m_coroutine;
+    private Coroutine hitCoroutine;
+    private Coroutine deathCoroutine;
 
     public GameManager m_Game {  get; private set; }
 
@@ -55,10 +57,10 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     protected void Update()
     {
 
-        if (m_CurrentHealth <= 0f)
-        {
-            Death();
-        }
+        //if (m_CurrentHealth <= 0f)
+        //{
+        //    Death();
+        //}
 
         if (m_Sprite != null)
         {
@@ -78,7 +80,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
                 m_Animator.SetBool("IsAttacking", true);
             }
 
-            Movement(false);
+           Movement(false);
         }
         else
         {
@@ -86,7 +88,11 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
             {
                 m_Animator.SetBool("IsAttacking", false);
             }
-            Movement(m_IsMoving);
+           
+            if (!m_IsKnockback)
+            {
+                Movement(m_IsMoving);
+            }
         }
     }
 
@@ -98,18 +104,37 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     public virtual void Death()
     {
         m_IsAlive = false;
-        
+        if(deathCoroutine == null)
+        {
+            deathCoroutine = StartCoroutine(DeathAnimation());
+        }
         PlayerBehavior.Instance.ReceiveXP(m_XP);
         Drop(m_ObjectToDrop);
         Destroy(gameObject);
     }
+    private IEnumerator DeathAnimation()
+    {
+        m_Animator.SetBool("IsDead", true);
+        yield return new WaitForSeconds(0.5f);
+        deathCoroutine = null;
+        
+    }
     public virtual void ReduceLife(int reduceAmount)
     {
-        if(m_Game && !m_Game.m_IsPause)
+        if (m_CurrentHealth <= 0f)
         {
-            StartCoroutine(HitAnimation());
+            Death();
+        }
+        if (m_Game && !m_Game.m_IsPause)
+        {
+            if(hitCoroutine == null)
+            {
+                hitCoroutine = StartCoroutine(HitAnimation());
+            }
+            
+            
             m_CurrentHealth -= reduceAmount;
-
+            
         }
 
     }
@@ -120,7 +145,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
         Vector2 moveDirection = (PlayerBehavior.Instance.transform.position - gameObject.transform.position).normalized;
         if (m_Game)
         {
-            if (isMoving && !m_Game.m_IsPause)
+            if (isMoving && !m_Game.m_IsPause && !m_IsKnockback)
             {
 
                 m_Rigid2D.linearVelocity = moveDirection * m_MovementSpeed;
@@ -157,17 +182,22 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
 
     public IEnumerator HitAnimation()
     {
-        for (int i = 0; i < 3; i++)
-        {
-            m_Sprite.enabled = false;
-            yield return new WaitForSeconds(0.1f);
+        StartCoroutine(Knockback());
+        m_Animator.SetBool("IsGettingHit", true);
+        //blinking effect
+        //for (int i = 0; i < 3; i++)
+        //{
+        //    m_Sprite.enabled = false;
+        //    yield return new WaitForSeconds(0.1f);
 
-            m_Sprite.enabled = true;
-            yield return new WaitForSeconds(0.1f);
-        }
-
+        //    m_Sprite.enabled = true;
+        //    yield return new WaitForSeconds(0.1f);
+        //}
+        yield return new WaitForSeconds(0.3f);
+        m_Animator.SetBool("IsGettingHit", false);
+        hitCoroutine = null;
     }
-
+    
     private void Drop(GameObject itemToDrop)
     {
         GameObject DroppedItem = null;
@@ -184,11 +214,21 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     }
 
 
+    private IEnumerator Knockback()
+    {
+        if (m_IsKnockback)
+            yield break;
 
-    //public void SetPlayerRef(PlayerBehavior player)
-    //{
-    //    m_Player = player;
-    //}
+        m_IsKnockback = true;
+
+        Vector2 knockBackDir = (m_Rigid2D.position - (Vector2)m_Game.m_Player.transform.position).normalized;
+        m_Rigid2D.AddForce(knockBackDir * knockBckForce, ForceMode2D.Impulse);
+
+        yield return new WaitForSeconds(m_Knockbacktime);
+
+        m_IsKnockback = false;
+    }
+ 
 
 }
 
