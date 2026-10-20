@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 8c8f99ce3217dca4f991da780f535fb4, type: 3}
   m_Name: MaxHealth
   m_EditorClassIdentifier: Assembly-CSharp::MaxHealthSO
-  <m_upgradeName>k__BackingField: 
-  <m_description>k__BackingField: 
+  <m_upgradeName>k__BackingField: Health ++
+  <m_description>k__BackingField: Augment the life total of the hero
   <m_IsUnique>k__BackingField: 0
   <m_UnlockedUpgrades>k__BackingField: []

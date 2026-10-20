@@ -1,8 +1,8 @@
-using Microsoft.Unity.VisualStudio.Editor;
+
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
+
 public class MainMenuUI_Manager : MonoBehaviour
 {
     [SerializeField] UnityEngine.UI.Image m_Logo;
@@ -28,7 +28,7 @@ public class MainMenuUI_Manager : MonoBehaviour
     }
     public void LoadGame()
     {
-        SceneManager.LoadScene("GameProto");
+        SceneManager.LoadScene("Tuto");
     }
     public void LoadGym()
     {

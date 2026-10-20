@@ -5,6 +5,7 @@ public class BossBehavior : MonoBehaviour
 {
     [SerializeField] public SO_EnemyData m_BossData;
 
+
     public PlayerBehavior m_Player { private set; get; }
 
     private Rigidbody2D m_Rigid2D;
@@ -18,8 +19,12 @@ public class BossBehavior : MonoBehaviour
     public Action<bool> m_onBossDead = (value) => { };
     private void Awake()
     {
+        
+    }
+    private void Start()
+    {
         m_BossData._currHealth = m_BossData._health;
-        m_Player = FindFirstObjectByType<PlayerBehavior>();
+        m_Player = PlayerBehavior.Instance;
         m_Rigid2D = GetComponent<Rigidbody2D>();
         m_Sprite = GetComponent<SpriteRenderer>();
         m_Animator = GetComponent<Animator>();

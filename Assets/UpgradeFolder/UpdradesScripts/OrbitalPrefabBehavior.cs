@@ -53,4 +53,8 @@ public class OrbitalPrefabBehavior : MonoBehaviour
     {
         m_newRotZ = rot;
     }
+    public float GetRotation()
+    {
+        return m_newRotZ;
+    }
 }

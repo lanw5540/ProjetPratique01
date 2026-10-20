@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 96fa142b9340fa84db15664b8ae7c9e3, type: 3}
   m_Name: FireDamage
   m_EditorClassIdentifier: Assembly-CSharp::FireDamageSO
-  <m_upgradeName>k__BackingField: 
-  <m_description>k__BackingField: 
+  <m_upgradeName>k__BackingField: Fire Damage ++
+  <m_description>k__BackingField: Augment the damage of fire source
   <m_IsUnique>k__BackingField: 0
   <m_UnlockedUpgrades>k__BackingField: []

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 106b8bf59b046f341a1d702304114c4d, type: 3}
   m_Name: OrbitalCount
   m_EditorClassIdentifier: Assembly-CSharp::OrbitalCountSO
-  <m_upgradeName>k__BackingField: 
-  <m_description>k__BackingField: 
+  <m_upgradeName>k__BackingField: Hammer ++
+  <m_description>k__BackingField: Augment the number of orbital
   <m_IsUnique>k__BackingField: 0
   <m_UnlockedUpgrades>k__BackingField: []

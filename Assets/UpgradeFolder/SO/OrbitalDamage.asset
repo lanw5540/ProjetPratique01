@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 91630212bdeafd34ebd434a358c6554b, type: 3}
   m_Name: OrbitalDamage
   m_EditorClassIdentifier: Assembly-CSharp::OrbitalDamageSO
-  <m_upgradeName>k__BackingField: 
-  <m_description>k__BackingField: 
+  <m_upgradeName>k__BackingField: Hammer Damage ++
+  <m_description>k__BackingField: Augment the damage of orbital
   <m_IsUnique>k__BackingField: 0
   <m_UnlockedUpgrades>k__BackingField: []

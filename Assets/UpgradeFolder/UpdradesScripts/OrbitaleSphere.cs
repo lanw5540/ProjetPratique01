@@ -61,6 +61,13 @@ public class OrbitaleSphere : MonoBehaviour
     public void IncrementOrbitalDamage()
     {
         m_orbitalData.m_damage++;
+        foreach (GameObject orbital in m_OrbitalList)
+        {
+            if (orbital != null)
+            {
+                orbital.GetComponent<OrbitalPrefabBehavior>().SetDamage(m_orbitalData.m_damage);
+            }
+        }
     }
     public void SetToOneOrbitalBeginGame()
     {
@@ -70,17 +77,14 @@ public class OrbitaleSphere : MonoBehaviour
 
     private void ResetPosition()
     {
-        foreach(GameObject orbital in m_OrbitalList)
-        {
+        //Part de l'angle actuel du premier marteau pour eviter que les autres sautent
+        float startAngle = m_OrbitalList[0].GetComponent<OrbitalPrefabBehavior>().GetRotation();
+        float step = 360f / m_OrbitalList.Count;
 
-        }
-        int angle = 0;
         for(int i = 0;i < m_OrbitalList.Count; i++)
         {
-            GameObject orbital = m_OrbitalList[i];
-            OrbitalPrefabBehavior OPB = orbital.GetComponent<OrbitalPrefabBehavior>();
-            OPB.SetRotStart(+angle);
-            angle += 10;
+            OrbitalPrefabBehavior OPB = m_OrbitalList[i].GetComponent<OrbitalPrefabBehavior>();
+            OPB.SetRotStart(startAngle + step * i);
         }
     }
 }

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ed7560f3196ec7341ba67f877b3acf6f, type: 3}
   m_Name: ProjectileCount
   m_EditorClassIdentifier: Assembly-CSharp::ProjectileCountSO
-  <m_upgradeName>k__BackingField: 
-  <m_description>k__BackingField: 
+  <m_upgradeName>k__BackingField: Projectile ++
+  <m_description>k__BackingField: Augment the number of projectile the hero can throw
   <m_IsUnique>k__BackingField: 0
   <m_UnlockedUpgrades>k__BackingField: []

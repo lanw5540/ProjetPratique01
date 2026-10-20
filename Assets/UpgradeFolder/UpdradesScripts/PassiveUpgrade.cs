@@ -31,7 +31,13 @@ public class PassiveUpgrade : MonoBehaviour
 
         UpgradeAsset upgrade = m_AvailableUpgrades[Random.Range(0, m_AvailableUpgrades.Count)];
 
-        button.GetComponentInChildren<TextMeshProUGUI>().SetText(upgrade.m_upgradeName);
+        if (string.IsNullOrEmpty(upgrade.m_upgradeName))
+        {
+            Debug.LogWarning("L'upgrade " + upgrade.name + " n'a pas de nom", upgrade);
+        }
+
+        string displayName = string.IsNullOrEmpty(upgrade.m_upgradeName) ? upgrade.name : upgrade.m_upgradeName;
+        button.GetComponentInChildren<TextMeshProUGUI>().SetText(displayName);
         description.GetComponentInChildren<TextMeshProUGUI>().SetText(upgrade.m_description);
         button.onClick.AddListener(() => ApplyUpgrade(upgrade));
     }
