@@ -9,14 +9,14 @@ public class PassiveUpgrade : MonoBehaviour
     private readonly List<UpgradeAsset> m_AvailableUpgrades = new();
 
     public GameManager m_Game { get; private set; }
-    public PlayerBehavior m_Player { get; private set; }
+    //Lu a la demande: GameManager.Awake peut s'executer apres celui-ci
+    public PlayerBehavior m_Player => m_Game.m_Player;
     public UpgradeManager m_UpgradeManager { get; private set; }
     public OrbitaleSphere m_Orbitale { get; private set; }
 
     private void Awake()
     {
         m_Game = GetComponentInParent<GameManager>();
-        m_Player = m_Game.m_Player;
         m_UpgradeManager = GetComponentInParent<UpgradeManager>();
 
         m_AvailableUpgrades.AddRange(m_StartingUpgrades);

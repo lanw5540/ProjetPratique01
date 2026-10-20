@@ -25,6 +25,7 @@ public class PlayerMovement : MonoBehaviour
     private float m_FacingDirectionalY;
 
     private PlayerBehavior m_Player;
+    private GameManager m_Game;
     private Animator m_Animator;
 
     private Coroutine m_Coroutine;
@@ -34,13 +35,18 @@ public class PlayerMovement : MonoBehaviour
         m_SpriteRenderer = GetComponent<SpriteRenderer>();
         m_Animator = GetComponent<Animator>();
         m_Player = GetComponent<PlayerBehavior>();
+        m_Game = GetComponentInParent<GameManager>();
+    }
+    private bool IsPaused()
+    {
+        return m_Game && m_Game.m_IsPause;
     }
     private void Update()
     {
         if (m_Animator)
         {
             
-            if (m_IsMoving)
+            if (m_IsMoving && !IsPaused())
             {
                 m_Animator.SetBool("IsMoving", true);
             }
@@ -61,7 +67,7 @@ public class PlayerMovement : MonoBehaviour
     }
     public void OnDash(InputAction.CallbackContext context)
     {
-        if (m_CanDash)
+        if (m_CanDash && !IsPaused())
         {
             //Debug.Log("Espace appuyer");
             m_Coroutine = StartCoroutine(Dash());
@@ -72,6 +78,11 @@ public class PlayerMovement : MonoBehaviour
     
     void FixedUpdate()
     {
+        if (IsPaused())
+        {
+            m_RigidBody.linearVelocity = Vector2.zero;
+            return;
+        }
         if (m_IsDashing)
         {
             return;

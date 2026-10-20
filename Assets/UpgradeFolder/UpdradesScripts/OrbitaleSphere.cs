@@ -75,7 +75,7 @@ public class OrbitaleSphere : MonoBehaviour
 
         }
         int angle = 0;
-        for(int i = 0;i <= m_OrbitalList.Count; i++)
+        for(int i = 0;i < m_OrbitalList.Count; i++)
         {
             GameObject orbital = m_OrbitalList[i];
             OrbitalPrefabBehavior OPB = orbital.GetComponent<OrbitalPrefabBehavior>();
