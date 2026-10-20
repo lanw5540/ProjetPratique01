@@ -3,8 +3,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "Data", menuName = "UpgradeSO/FireBall", order = 0)]
 public class FireBallSO : UpgradeAsset
 {
-    public override void Effect()
+    public override void Effect(PassiveUpgrade context)
     {
-        throw new System.NotImplementedException();
+        context.m_UpgradeManager.UnlockFireBall();
     }
 }

@@ -15,5 +15,8 @@ MonoBehaviour:
   <m_upgradeName>k__BackingField: Holy Light
   <m_description>k__BackingField: Your faith now project a  light that burn the enemy
     who enter in contact
+  <m_IsUnique>k__BackingField: 1
+  <m_UnlockedUpgrades>k__BackingField:
+  - {fileID: 11400000, guid: a154ec94defeb1b4383f38af494c28bc, type: 2}
   m_LightRadius: 1
-  m_DammageEffect: {fileID: 0}
+  m_DammageEffect: {fileID: 3661902916308653360, guid: d8a652b7f0f21c240a429caea8f113df, type: 3}

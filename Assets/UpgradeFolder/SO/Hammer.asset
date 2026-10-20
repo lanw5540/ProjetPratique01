@@ -14,3 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::HammerSO
   <m_upgradeName>k__BackingField: Holy Hammer
   <m_description>k__BackingField: Spawn an holy hammer that damage the enemy on contact
+  <m_IsUnique>k__BackingField: 1
+  <m_UnlockedUpgrades>k__BackingField:
+  - {fileID: 11400000, guid: 3628b667dae3b9844b359b04e157f5dd, type: 2}
+  - {fileID: 11400000, guid: cc16263fd7c58fd4d9948f9509da373d, type: 2}

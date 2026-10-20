@@ -14,3 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::FireBallSO
   <m_upgradeName>k__BackingField: FireBall
   <m_description>k__BackingField: Throw a fireball when the hero attack
+  <m_IsUnique>k__BackingField: 1
+  <m_UnlockedUpgrades>k__BackingField:
+  - {fileID: 11400000, guid: 8a21eee656a27e94e99326267ab7e077, type: 2}
+  - {fileID: 11400000, guid: fecf5f75b300635439c53a0f88569e92, type: 2}
