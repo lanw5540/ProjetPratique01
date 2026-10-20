@@ -37,6 +37,9 @@ public class UI_Manager : MonoBehaviour
     [SerializeField] private Button m_UpgradeButton;
     [SerializeField] private Image m_UpgradeBackground;
     [SerializeField] private List<Button> m_UpgradeButtonLists = new();
+    [SerializeField] private float m_UpgradeFadeDuration = 0.5f;
+    private Coroutine m_UpgradeFadeCoroutine;
+    private float m_UpgradeBackgroundAlpha;
 
     private Button m_PrefabButton;
 
@@ -65,6 +68,7 @@ public class UI_Manager : MonoBehaviour
         m_GameTimerMinute.SetText(m_Game.m_Minute.ToString());
         m_GameTimerSecond.SetText(m_Game.m_Second.ToString());
         //Upgrade
+        m_UpgradeBackgroundAlpha = m_UpgradeBackground.color.a;
         ButtonUpgradeClose();
         m_Player.GainLevelCall += MakeUpgradeVisible;
 
@@ -143,11 +147,62 @@ public class UI_Manager : MonoBehaviour
             
         }
         //Cursor.visible = true;
+
+        if (m_UpgradeFadeCoroutine != null)
+        {
+            StopCoroutine(m_UpgradeFadeCoroutine);
+        }
+        m_UpgradeFadeCoroutine = StartCoroutine(FadeInUpgrade());
+    }
+
+    private CanvasGroup GetButtonCanvasGroup(Button button)
+    {
+        if (!button.TryGetComponent(out CanvasGroup group))
+        {
+            group = button.gameObject.AddComponent<CanvasGroup>();
+        }
+        return group;
+    }
+
+    private void SetUpgradeFade(float t, bool canClick)
+    {
+        Color backgroundColor = m_UpgradeBackground.color;
+        backgroundColor.a = m_UpgradeBackgroundAlpha * t;
+        m_UpgradeBackground.color = backgroundColor;
+
+        foreach (Button button in m_UpgradeButtonLists)
+        {
+            CanvasGroup group = GetButtonCanvasGroup(button);
+            group.alpha = t;
+            group.blocksRaycasts = canClick;
+        }
+    }
+
+    private IEnumerator FadeInUpgrade()
+    {
+        float elapsed = 0f;
+        SetUpgradeFade(0f, false);
+
+        //Unscaled: le jeu peut mettre Time.timeScale a 0 pendant la pause
+        while (elapsed < m_UpgradeFadeDuration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            SetUpgradeFade(Mathf.Clamp01(elapsed / m_UpgradeFadeDuration), false);
+            yield return null;
+        }
+
+        SetUpgradeFade(1f, true);
+        m_UpgradeFadeCoroutine = null;
     }
 
     
     public void ButtonUpgradeClose()
     {
+        if (m_UpgradeFadeCoroutine != null)
+        {
+            StopCoroutine(m_UpgradeFadeCoroutine);
+            m_UpgradeFadeCoroutine = null;
+        }
         m_UpgradeBackground.enabled = false;
         m_UpgradeChoiceIsVisible = false;
         //m_UpgradeButton.enabled = false;

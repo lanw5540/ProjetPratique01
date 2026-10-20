@@ -11,6 +11,7 @@ public class GameManager : MonoBehaviour
     public int m_GameDuration { get; private set; } = 10;
     public int m_Second { get; private set; }
     public int m_Minute { get; private set; }
+    public int m_TotalSeconds => m_Minute * 60 + m_Second;
 
     private float m_Elasped;
 

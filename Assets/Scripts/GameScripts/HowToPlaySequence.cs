@@ -23,6 +23,7 @@ public class HowToPlaySequence : MonoBehaviour
         yield return DisplayMessage("WASD To Move");
         yield return DisplayMessage("LMB To Attack");
         yield return DisplayMessage("SPACE To Roll");
+        yield return DisplayMessage("The lever will unlock in two minutes");
 
         SequenceTuto = null;
     }

@@ -1,18 +1,35 @@
 using System;
 using System.Collections;
 using UnityEngine;
-using static UnityEngine.Rendering.DebugUI;
 
 public class LeverBehavior : Interactable
 {
     [SerializeField] GameObject m_pivot;
+    [SerializeField] private float m_UnlockDelaySeconds = 120f;
     Quaternion quaternion;
     Coroutine anim = null;
     private float m_animSpeed = 20f;
+    private GameManager m_Game;
     // public bool m_IsActivated { get; private set; } = false;
     public Action m_IsActivated;
+
+    private void Start()
+    {
+        m_Game = FindFirstObjectByType<GameManager>();
+    }
+
+    private bool IsUnlocked()
+    {
+        return m_Game && m_Game.m_TotalSeconds >= m_UnlockDelaySeconds;
+    }
+
     public override void InteractEffect()
     {
+        if (!IsUnlocked())
+        {
+            Debug.Log("Le levier est bloque encore " + (m_UnlockDelaySeconds - m_Game.m_TotalSeconds) + " secondes");
+            return;
+        }
         if(anim == null)
         {
             anim = StartCoroutine(Animation());
@@ -31,6 +48,6 @@ public class LeverBehavior : Interactable
             yield return null;
         }
         targetRot = 45f;
-        m_IsActivated.Invoke();
+        m_IsActivated?.Invoke();
     }
 }
