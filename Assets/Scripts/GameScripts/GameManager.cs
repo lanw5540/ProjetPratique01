@@ -76,12 +76,6 @@ public class GameManager : MonoBehaviour
             //Partie fini
             EndGame(true);
         }
-        if (UnityEngine.Input.GetKeyDown(KeyCode.Escape))
-        {
-            Application.Quit();
-
-        }
-
     }
     private void TimerConversion(float second)
     {

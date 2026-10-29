@@ -68,7 +68,9 @@ public class SoundManager : MonoBehaviour
     {
         value = Mathf.Clamp01(value);
         AudioVolume = value;
-        m_bossSource.volume = value;
+        if (m_bossSource != null) {
+            m_bossSource.volume = value;
+        }
         m_playerSource.volume = value;
     }
     public void SetMusicVolume(float value)
