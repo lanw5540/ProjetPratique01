@@ -21,6 +21,9 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     private bool m_IsKnockback = false;
     private float m_Knockbacktime = 0.4f;
 
+    //Sound
+    [SerializeField] private AudioClip m_HitSound;
+
     //Drop
     [SerializeField] private GameObject m_ObjectToDrop;
     [SerializeField] private float m_DropChance;
@@ -184,6 +187,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     {
         StartCoroutine(Knockback());
         m_Animator.SetBool("IsGettingHit", true);
+        
         //blinking effect
         //for (int i = 0; i < 3; i++)
         //{

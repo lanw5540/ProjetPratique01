@@ -172,6 +172,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
     public void ChangeCanBeDamage(bool status) { m_CanBeDamaged = status; }
     public IEnumerator HitAnimation()
     {
+        SoundManager.Instance.PlayPlayerAudio("GettingHit");
         for (int i = 0; i < 3; i++)
         {
             m_Sprite.enabled = false;

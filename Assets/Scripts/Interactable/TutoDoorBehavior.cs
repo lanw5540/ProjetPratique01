@@ -12,7 +12,7 @@ public class TutoDoorBehavior : MonoBehaviour
     private void Start()
     {
         m_sprite = GetComponent<SpriteRenderer>();
-        m_Game = FindFirstObjectByType<GameManager>();
+        m_Game = GetComponentInParent<GameManager>();
         m_leverToOpen.m_IsActivated += OpenDoor;
     }
 

@@ -9,7 +9,7 @@ public class ProjectilePrefabBehavior : MonoBehaviour
 
     private void Awake()
     {
-        m_player = FindFirstObjectByType<PlayerBehavior>();
+        m_player = PlayerBehavior.Instance;
         m_ProjectilePower = m_player.m_ProjectileDamage + m_player.m_FireDamage;
     }
     void Update()

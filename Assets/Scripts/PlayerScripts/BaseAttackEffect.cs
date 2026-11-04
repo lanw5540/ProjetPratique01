@@ -4,8 +4,8 @@ public class BaseAttackEffect : MonoBehaviour
 {
     private PlayerBehavior m_Player;
 
-    public Action<int> HitBoss;
-    
+    public Action<int> HitBoss;//inverser avec le boss cest le player qui soit sinscrire
+
     private void Awake()
     {
         

@@ -53,9 +53,9 @@ public class UI_Manager : MonoBehaviour
     public Action UpgradeMenuIsOpen;
     private void Awake()
     {
-        m_PassiveUpgrade = FindFirstObjectByType<PassiveUpgrade>();
-        m_Player = FindFirstObjectByType<PlayerBehavior>();
-        m_Game = FindFirstObjectByType<GameManager>();
+        m_PassiveUpgrade = FindFirstObjectByType<PassiveUpgrade>();//changer pour enlever le findfirstobjectbytype
+        m_Player = FindFirstObjectByType<PlayerBehavior>();//changer pour enlever le findfirstobjectbytype
+        m_Game = FindFirstObjectByType<GameManager>();//changer pour enlever le findfirstobjectbytype
         //xp bar
         m_XpBar.maxValue = m_Player.m_XpForNextLevel;
         m_XpBar.value = m_Player.m_PlayerXP;

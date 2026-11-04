@@ -7,12 +7,12 @@ public class SoundManager : MonoBehaviour
     public float AudioVolume { get; private set; } = 1f;
     public float MusicVolume { get; private set; } = 1f;
 
-    [SerializeField] private AudioSource m_bossSource;
+    //[SerializeField] private AudioSource m_bossSource;
     [SerializeField] private AudioSource m_playerSource;
     [SerializeField] private AudioSource m_backgroundSource;
     [SerializeField] private List<AudioClip> m_audioClip;
-    //[SerializeField] private Window AudioSetting;
-    //private Window CurrentWindow;
+    
+  
     private Dictionary<string, AudioClip> m_audioClipDict;
 
     private void Awake()
@@ -36,15 +36,15 @@ public class SoundManager : MonoBehaviour
         }
     }
 
-    public void PlayBossAudio(string name, bool loop = true)
-    {
-        if (m_audioClipDict.TryGetValue(name, out AudioClip clip))
-        {
-            m_bossSource.clip = clip;
-            m_bossSource.loop = loop;
-            m_bossSource.Play();
-        }
-    }
+    //public void PlayBossAudio(string name, bool loop = true)
+    //{
+    //    if (m_audioClipDict.TryGetValue(name, out AudioClip clip))
+    //    {
+    //        m_bossSource.clip = clip;
+    //        m_bossSource.loop = loop;
+    //        m_bossSource.Play();
+    //    }
+    //}
 
     public void PlayPlayerAudio(string name, bool loop = false)
     {
@@ -68,9 +68,9 @@ public class SoundManager : MonoBehaviour
     {
         value = Mathf.Clamp01(value);
         AudioVolume = value;
-        if (m_bossSource != null) {
-            m_bossSource.volume = value;
-        }
+        //if (m_bossSource != null) {
+        //    m_bossSource.volume = value;
+        //}
         m_playerSource.volume = value;
     }
     public void SetMusicVolume(float value)

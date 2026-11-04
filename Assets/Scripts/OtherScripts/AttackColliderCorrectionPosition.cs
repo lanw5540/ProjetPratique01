@@ -8,7 +8,7 @@ public class AttackColliderCorrectionPosition : MonoBehaviour
     
     private void Awake()
     {
-        m_PlayerMov = FindFirstObjectByType<PlayerMovement>();
+        m_PlayerMov = GetComponentInParent<PlayerMovement>();
         m_Transform = GetComponent<Transform>();
 
 

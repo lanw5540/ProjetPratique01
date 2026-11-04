@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.Rendering;
+using UnityEngine.SceneManagement;
 using UnityEngine.Windows;
 
 public class GameManager : MonoBehaviour
@@ -49,8 +50,12 @@ public class GameManager : MonoBehaviour
 
     private void Start()
     {
-        
-        SoundManager.Instance.PlayMusic("castleBackgroundMusic");
+        if ( SceneManager.GetActiveScene().name == "Tuto"){
+            SoundManager.Instance.PlayMusic("BackgroundMusicDungeon");
+        }
+        if (SceneManager.GetActiveScene().name == "GameProto"){
+            SoundManager.Instance.PlayMusic("castleBackgroundMusic");
+        }
     }
     private void OnDestroy()
     {

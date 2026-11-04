@@ -15,7 +15,7 @@ public class LeverBehavior : Interactable
 
     private void Start()
     {
-        m_Game = FindFirstObjectByType<GameManager>();
+        m_Game = GetComponentInParent<GameManager>();
     }
 
     private bool IsUnlocked()
