@@ -110,6 +110,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
 
             m_Game.SetPause(true);
             GainLevelCall.Invoke();
+            SoundManager.Instance.PlayPlayerAudio("levelUp");
         }
         
     }

@@ -10,6 +10,7 @@ public class SoundManager : MonoBehaviour
     //[SerializeField] private AudioSource m_bossSource;
     [SerializeField] private AudioSource m_playerSource;
     [SerializeField] private AudioSource m_backgroundSource;
+    [SerializeField] private AudioSource m_ennemySource;
     [SerializeField] private List<AudioClip> m_audioClip;
     
   
@@ -33,18 +34,11 @@ public class SoundManager : MonoBehaviour
         foreach (AudioClip clip in m_audioClip)
         {
             m_audioClipDict[clip.name] = clip;
+
         }
     }
 
-    //public void PlayBossAudio(string name, bool loop = true)
-    //{
-    //    if (m_audioClipDict.TryGetValue(name, out AudioClip clip))
-    //    {
-    //        m_bossSource.clip = clip;
-    //        m_bossSource.loop = loop;
-    //        m_bossSource.Play();
-    //    }
-    //}
+    
 
     public void PlayPlayerAudio(string name, bool loop = false)
     {
@@ -53,6 +47,15 @@ public class SoundManager : MonoBehaviour
             m_playerSource.clip = clip;
             m_playerSource.loop = loop;
             m_playerSource.Play();
+        }
+    }
+    public void PlayEnnemyAudio(string name, bool loop = false)
+    {
+        if (m_audioClipDict.TryGetValue(name, out AudioClip clip))
+        {
+            m_ennemySource.clip = clip;
+            m_ennemySource.loop = loop;
+            m_ennemySource.Play();
         }
     }
     public void PlayMusic(string name, bool loop = false)

@@ -1,7 +1,9 @@
 
+using System;
 using System.Collections;
 using UnityEngine;
-using UnityEngine.EventSystems;
+
+using Random = UnityEngine.Random;
 
 
 public class EnemyBehavior : MonoBehaviour, IBaseStats
@@ -44,6 +46,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     private Coroutine deathCoroutine;
 
     public GameManager m_Game {  get; private set; }
+
 
     protected void Awake()
     {
@@ -132,6 +135,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
         {
             if(hitCoroutine == null)
             {
+                
                 hitCoroutine = StartCoroutine(HitAnimation());
             }
             
@@ -187,7 +191,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     {
         StartCoroutine(Knockback());
         m_Animator.SetBool("IsGettingHit", true);
-        
+       
         //blinking effect
         //for (int i = 0; i < 3; i++)
         //{

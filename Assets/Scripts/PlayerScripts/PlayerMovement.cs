@@ -61,7 +61,11 @@ public class PlayerMovement : MonoBehaviour
         m_MovementInput = context.ReadValue<Vector2>();
 
         m_IsMoving = m_MovementInput != Vector2.zero;
-        
+       
+        if (m_IsMoving)
+        {
+            SoundManager.Instance.PlayPlayerAudio("WalkingTwoStepOnStone");//pas fluide
+        }
         //Debug.Log(m_MovementInput);
         //Debug.Log(m_IsMoving);
     }
@@ -118,6 +122,7 @@ public class PlayerMovement : MonoBehaviour
         m_IsDashing = true;
         m_Player.ChangeCanBeDamage(false);
         m_Animator.SetBool("IsDashing", true);
+        SoundManager.Instance.PlayPlayerAudio("DodgingAudio");
         m_RigidBody.linearVelocity = new Vector2(transform.localScale.x * m_FacingDirectionalX * m_DashingPower, transform.localScale.y * m_FacingDirectionalY * m_DashingPower);
         yield return new WaitForSeconds(m_DashingDuration);
         m_Animator.SetBool("IsDashing", false);
