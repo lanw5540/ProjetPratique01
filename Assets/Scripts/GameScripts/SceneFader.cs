@@ -10,6 +10,7 @@ public class SceneFader : MonoBehaviour
     public static void FadeToScene(string sceneName, float duration)
     {
         GameObject faderObject = new GameObject("SceneFader");
+        DontDestroyOnLoad(faderObject);
         SceneFader fader = faderObject.AddComponent<SceneFader>();
         fader.CreateOverlay();
         fader.StartCoroutine(fader.FadeOut(sceneName, duration));
@@ -46,5 +47,6 @@ public class SceneFader : MonoBehaviour
 
         m_FadeImage.color = Color.black;
         SceneManager.LoadScene(sceneName);
+        Destroy(gameObject);
     }
 }

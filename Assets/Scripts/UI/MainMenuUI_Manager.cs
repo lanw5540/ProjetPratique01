@@ -10,6 +10,10 @@ public class MainMenuUI_Manager : MonoBehaviour
 
     private void Start()
     {
+        if (!m_Logo)
+        {
+            return;
+        }
         m_Logo.color = new Color(m_Logo.color.r, m_Logo.color.g, m_Logo.color.b, 0f);
         StartCoroutine(LogoFadeIn());
     }

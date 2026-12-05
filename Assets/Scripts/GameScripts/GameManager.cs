@@ -57,7 +57,7 @@ public class GameManager : MonoBehaviour
         if ( SceneManager.GetActiveScene().name == "Tuto"){
             SoundManager.Instance.PlayMusic("BackgroundMusicDungeon");
         }
-        if (SceneManager.GetActiveScene().name == "GameProto"){
+        if (SceneManager.GetActiveScene().name == "Level01"){
             SoundManager.Instance.PlayMusic("castleBackgroundMusic");
         }
     }

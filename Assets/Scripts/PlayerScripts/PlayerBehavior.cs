@@ -49,7 +49,15 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
 
     static public PlayerBehavior Instance;
 
+    [Header("Death")]
+    [SerializeField] private float m_DeathAnimDuration = 1f;
+    [SerializeField] private float m_DeathFadeDuration = 1.5f;
+    [SerializeField] private string m_DeathSceneName = "DeathScene";
+
     private GameManager m_Game;
+    private Animator m_Animator;
+    private bool m_IsDying;
+
     private void Awake()
     {
         Instance = this;
@@ -60,6 +68,7 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
         m_playerMovement = GetComponentInChildren<PlayerMovement>();
         m_ActualScene = SceneManager.GetActiveScene();
         m_Sprite = GetComponent<SpriteRenderer>();
+        m_Animator = GetComponent<Animator>();
        // m_playerAttack.HasAttack += Throw;
     }
     private void OnDestroy()
@@ -127,10 +136,28 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
 
     private void Death()
     {
-        if (m_CurrentHealth <= 0 && m_CanDie)
+        if (m_IsDying || m_CurrentHealth > 0f || !m_CanDie)
         {
-            SceneManager.LoadScene(m_ActualScene.name);
+            return;
         }
+        StartCoroutine(DeathSequence());
+    }
+
+    private IEnumerator DeathSequence()
+    {
+        m_IsDying = true;
+        m_CanDie = false;
+        m_CanBeDamaged = false;
+        m_Game.SetPause(true);
+        Time.timeScale = 1f;
+
+        if (m_Animator)
+        {
+            m_Animator.SetTrigger("Death");
+        }
+
+        yield return new WaitForSecondsRealtime(m_DeathAnimDuration);
+        SceneFader.FadeToScene(m_DeathSceneName, m_DeathFadeDuration);
     }
     
     public void IncrementFireDamage()
