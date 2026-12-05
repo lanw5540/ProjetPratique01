@@ -12,7 +12,7 @@ public class OrbitalesBehavior : MonoBehaviour
     private PlayerBehavior m_player;
     private void Start()
     {
-        m_player = FindAnyObjectByType<PlayerBehavior>();
+        m_player = PlayerBehavior.Instance;
 
         
     }

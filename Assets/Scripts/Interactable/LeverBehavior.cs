@@ -10,7 +10,6 @@ public class LeverBehavior : Interactable
     Coroutine anim = null;
     private float m_animSpeed = 20f;
     private GameManager m_Game;
-    // public bool m_IsActivated { get; private set; } = false;
     public Action m_IsActivated;
 
     private void Start()
@@ -27,23 +26,28 @@ public class LeverBehavior : Interactable
     {
         if (!IsUnlocked())
         {
-            Debug.Log("Le levier est bloque encore " + (m_UnlockDelaySeconds - m_Game.m_TotalSeconds) + " secondes");
+            if (m_Game)
+            {
+                Debug.Log("Le levier est bloque encore " + (m_UnlockDelaySeconds - m_Game.m_TotalSeconds) + " secondes");
+            }
             return;
         }
-        if(anim == null)
+        if (anim == null)
         {
             anim = StartCoroutine(Animation());
         }
-        
     }
+
     private IEnumerator Animation()
     {
         float targetRot = 0f;
-        while(targetRot <= 45f)
+        while (targetRot <= 45f)
         {
             targetRot += Time.deltaTime * m_animSpeed;
-            if(targetRot <= 45f)
-            quaternion = Quaternion.Euler(new Vector3(0,0,targetRot));
+            if (targetRot <= 45f)
+            {
+                quaternion = Quaternion.Euler(new Vector3(0, 0, targetRot));
+            }
             m_pivot.transform.rotation = Quaternion.Lerp(m_pivot.transform.rotation, quaternion, 2f);
             yield return null;
         }

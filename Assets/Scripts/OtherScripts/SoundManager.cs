@@ -58,6 +58,21 @@ public class SoundManager : MonoBehaviour
             m_ennemySource.Play();
         }
     }
+    
+    public void PlayPlayerClip(AudioClip clip)
+    {
+        if (clip != null && m_playerSource != null)
+        {
+            m_playerSource.PlayOneShot(clip);
+        }
+    }
+    public void PlayEnnemyClip(AudioClip clip)
+    {
+        if (clip != null && m_ennemySource != null)
+        {
+            m_ennemySource.PlayOneShot(clip);
+        }
+    }
     public void PlayMusic(string name, bool loop = false)
     {
         if (m_audioClipDict.TryGetValue(name, out AudioClip clip))
@@ -75,6 +90,10 @@ public class SoundManager : MonoBehaviour
         //    m_bossSource.volume = value;
         //}
         m_playerSource.volume = value;
+        if (m_ennemySource != null)
+        {
+            m_ennemySource.volume = value;
+        }
     }
     public void SetMusicVolume(float value)
     {

@@ -105,14 +105,20 @@ public class PlayerBehavior : MonoBehaviour, IBaseStats
         {
             
             m_PlayerLevel++;
+            m_PlayerXP -= m_XpForNextLevel;
             m_XpForNextLevel += m_XpForNextLevel;
-            m_PlayerXP = 0;
 
             m_Game.SetPause(true);
             GainLevelCall.Invoke();
             SoundManager.Instance.PlayPlayerAudio("levelUp");
         }
         
+    }
+
+    public void ForceLevelUp()
+    {
+        m_PlayerXP = m_XpForNextLevel;
+        GainLevel();
     }
     public void ReceiveXP(int xpAmount)
     {

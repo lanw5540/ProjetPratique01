@@ -11,7 +11,7 @@ using System;
 public class UI_Manager : MonoBehaviour
 {
 
-    [SerializeField] private PlayerBehavior m_Player;
+    private PlayerBehavior m_Player;
     private GameManager m_Game;
     private PassiveUpgrade m_PassiveUpgrade;
     // private bool m_IsActive = false;
@@ -44,6 +44,7 @@ public class UI_Manager : MonoBehaviour
     private Button m_PrefabButton;
 
     public bool m_UpgradeChoiceIsVisible = false;
+    private int m_PendingLevelUps = 0;
 
     private OrbitaleSphere m_Orbital;
 
@@ -53,9 +54,10 @@ public class UI_Manager : MonoBehaviour
     public Action UpgradeMenuIsOpen;
     private void Awake()
     {
-        m_PassiveUpgrade = FindFirstObjectByType<PassiveUpgrade>();//changer pour enlever le findfirstobjectbytype
-        m_Player = FindFirstObjectByType<PlayerBehavior>();//changer pour enlever le findfirstobjectbytype
-        m_Game = FindFirstObjectByType<GameManager>();//changer pour enlever le findfirstobjectbytype
+        m_Game = GetComponentInParent<GameManager>();
+        m_Player = m_Game.GetComponentInChildren<PlayerBehavior>();
+        m_PassiveUpgrade = m_Game.GetComponentInChildren<PassiveUpgrade>();
+
         //xp bar
         m_XpBar.maxValue = m_Player.m_XpForNextLevel;
         m_XpBar.value = m_Player.m_PlayerXP;
@@ -127,7 +129,14 @@ public class UI_Manager : MonoBehaviour
 
     private void MakeUpgradeVisible()
     {
-       
+        //Un 2e niveau gagne pendant que le menu est ouvert attend son tour
+        if (m_UpgradeChoiceIsVisible)
+        {
+            m_PendingLevelUps++;
+            return;
+        }
+        m_UpgradeChoiceIsVisible = true;
+
         m_UpgradeBackground.enabled = true;
         foreach (Button button in m_UpgradeButtonLists)
         {
@@ -220,8 +229,21 @@ public class UI_Manager : MonoBehaviour
 
         }
         //Cursor.visible = false;
+        if (m_PendingLevelUps > 0)
+        {
+            m_PendingLevelUps--;
+            StartCoroutine(OpenNextLevelUp());
+            return;
+        }
         m_Game.SetPause(false);
         //Time.timeScale = 1;
+    }
+
+    private IEnumerator OpenNextLevelUp()
+    {
+        
+        yield return null;
+        MakeUpgradeVisible();
     }
 
     public void SetOrbital(OrbitaleSphere component)

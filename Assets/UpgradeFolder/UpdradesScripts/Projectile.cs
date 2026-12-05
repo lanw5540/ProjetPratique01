@@ -16,6 +16,7 @@ public class Projectile : MonoBehaviour
     [SerializeField] private float m_XoffSet = 0.7f;
 
     [SerializeField] private float IncrementationAngle = 20f;
+    [SerializeField] private AudioClip m_ShootSound;
 
     protected Coroutine m_coroutine;
 
@@ -73,8 +74,21 @@ public class Projectile : MonoBehaviour
 
             Vector2 direction = Quaternion.Euler(0, 0, angle * PojectileDirection()) * Vector2.left * PojectileDirection();
 
+            
+            SpriteRenderer sprite = newProjectile.GetComponentInChildren<SpriteRenderer>();
+            if (sprite)
+            {
+                sprite.flipX = m_PlayerMovement.GetFacingDirectionBool();
+            }
+
             newProjectile.GetComponent<Rigidbody2D>().AddForce(direction * m_ProjectileSpeed, ForceMode2D.Impulse);
         };
+
+        //Un seul son par salve, peu importe le nombre de projectiles
+        if (SoundManager.Instance)
+        {
+            SoundManager.Instance.PlayPlayerClip(m_ShootSound);
+        }
     }
     protected IEnumerator ShootingProjectile()
     {

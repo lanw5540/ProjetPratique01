@@ -10,6 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2702217381125249037}
   - component: {fileID: 7022216636582974010}
+  - component: {fileID: 4124709944513457183}
   m_Layer: 0
   m_Name: Lever
   m_TagString: Untagged
@@ -70,6 +71,21 @@ CircleCollider2D:
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
   m_Radius: 1.41
+--- !u!114 &4124709944513457183
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2062701664780520152}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3dc177285937eec4d9cff3ad83a898ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LeverBehavior
+  m_InteractedSprite: {fileID: 0}
+  m_pivot: {fileID: 2612613360307257222}
+  m_UnlockDelaySeconds: 120
 --- !u!1 &2612613360307257222
 GameObject:
   m_ObjectHideFlags: 0

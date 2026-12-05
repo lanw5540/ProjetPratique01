@@ -12,7 +12,7 @@ public class Torch : MonoBehaviour
 
     private Coroutine m_Coroutine;
 
-    //Si l'upgrade de dommage est unlock
+    
     private bool m_CanDoDommage;
     public int m_DamageAmount { get; private set; } = 1;
     public float m_DamageCooldown { get; private set; } = 3f;
@@ -85,5 +85,28 @@ public class Torch : MonoBehaviour
     {
         m_CanDoDommage = true;
         m_DammageEffect.SetActive(true);
+    }
+
+    public void SetLightColor(Color targetColor, float duration)
+    {
+        if (m_Coroutine != null)
+        {
+            StopCoroutine(m_Coroutine);
+        }
+        m_Coroutine = StartCoroutine(ChangeLightColor(targetColor, duration));
+    }
+
+    private IEnumerator ChangeLightColor(Color targetColor, float duration)
+    {
+        Color startColor = m_Light2D.color;
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.deltaTime;
+            m_Light2D.color = Color.Lerp(startColor, targetColor, elapsed / duration);
+            yield return null;
+        }
+        m_Light2D.color = targetColor;
+        m_Coroutine = null;
     }
 }

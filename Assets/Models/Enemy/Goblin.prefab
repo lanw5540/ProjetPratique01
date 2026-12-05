@@ -285,7 +285,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_IsMoving: 1
-  m_XP: 50
+  m_XP: 5
+  knockBckForce: 2
+  m_HitSound: {fileID: 8300000, guid: c90787f48aae6a541a8b8f092e92bd0f, type: 3}
   m_ObjectToDrop: {fileID: 2289088893249131516, guid: ab63d4df474cf4041baedd8d8a6a160f, type: 3}
   m_DropChance: 10
 --- !u!82 &5637987589670361517

@@ -29,6 +29,12 @@ public class PlayerMovement : MonoBehaviour
     private Animator m_Animator;
 
     private Coroutine m_Coroutine;
+
+    [Header("Footsteps")]
+    [SerializeField] private AudioClip m_FootstepClip;
+    
+    private AudioSource m_FootstepSource;
+
     void Awake()
     {
         m_RigidBody = GetComponent<Rigidbody2D>();
@@ -36,6 +42,29 @@ public class PlayerMovement : MonoBehaviour
         m_Animator = GetComponent<Animator>();
         m_Player = GetComponent<PlayerBehavior>();
         m_Game = GetComponentInParent<GameManager>();
+
+        m_FootstepSource = gameObject.AddComponent<AudioSource>();
+        m_FootstepSource.clip = m_FootstepClip;
+        m_FootstepSource.loop = true;
+        m_FootstepSource.playOnAwake = false;
+    }
+    private void UpdateFootsteps()
+    {
+        bool shouldPlay = m_IsMoving && !m_IsDashing && !IsPaused() && m_FootstepClip != null;
+
+        if (SoundManager.Instance)
+        {
+            m_FootstepSource.volume = SoundManager.Instance.AudioVolume;
+        }
+
+        if (shouldPlay && !m_FootstepSource.isPlaying)
+        {
+            m_FootstepSource.Play();
+        }
+        else if (!shouldPlay && m_FootstepSource.isPlaying)
+        {
+            m_FootstepSource.Stop();
+        }
     }
     private bool IsPaused()
     {
@@ -55,17 +84,13 @@ public class PlayerMovement : MonoBehaviour
                 m_Animator.SetBool("IsMoving", false);
             }
         }
+        UpdateFootsteps();
     }
     public void OnMove(InputAction.CallbackContext context)
     {
         m_MovementInput = context.ReadValue<Vector2>();
 
         m_IsMoving = m_MovementInput != Vector2.zero;
-       
-        if (m_IsMoving)
-        {
-            SoundManager.Instance.PlayPlayerAudio("WalkingTwoStepOnStone");//pas fluide
-        }
         //Debug.Log(m_MovementInput);
         //Debug.Log(m_IsMoving);
     }

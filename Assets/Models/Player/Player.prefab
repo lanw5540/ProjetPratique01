@@ -652,6 +652,10 @@ MonoBehaviour:
       m_Calls: []
     m_ActionId: 5d5a46e4-d7a8-4820-8f32-8e98ecb89475
     m_ActionName: 'UI/Pause[/Keyboard/escape]'
+  - m_PersistentCalls:
+      m_Calls: []
+    m_ActionId: 6cbfcf53-175b-4412-880e-b44b223b47c3
+    m_ActionName: 'Player/Blocking[/Mouse/rightButton]'
   m_NeverAutoSwitchControlSchemes: 0
   m_DefaultControlScheme: 
   m_DefaultActionMap: Player
@@ -670,6 +674,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_MovementSpeed: 5
+  m_FootstepClip: {fileID: 8300000, guid: 9585ab5a2b495c949a02487a4eda6375, type: 3}
 --- !u!114 &1364712737772450329
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -19,7 +19,7 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
     [SerializeField] private bool m_IsMoving = true;
     [SerializeField] private int m_XP;
 
-    private float knockBckForce = 2f;
+    [SerializeField] private float knockBckForce = 2f;
     private bool m_IsKnockback = false;
     private float m_Knockbacktime = 0.4f;
 
@@ -86,7 +86,10 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
                 m_Animator.SetBool("IsAttacking", true);
             }
 
-           Movement(false);
+            if (!m_IsKnockback)
+            {
+                Movement(false);
+            }
         }
         else
         {
@@ -141,7 +144,12 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
             
             
             m_CurrentHealth -= reduceAmount;
-            
+
+            if (SoundManager.Instance)
+            {
+                SoundManager.Instance.PlayEnnemyClip(m_HitSound);
+            }
+
         }
 
     }
@@ -230,9 +238,18 @@ public class EnemyBehavior : MonoBehaviour, IBaseStats
         m_IsKnockback = true;
 
         Vector2 knockBackDir = (m_Rigid2D.position - (Vector2)m_Game.m_Player.transform.position).normalized;
-        m_Rigid2D.AddForce(knockBackDir * knockBckForce, ForceMode2D.Impulse);
+        //Un ennemi pile sur le joueur donne une direction nulle
+        if (knockBackDir == Vector2.zero)
+        {
+            knockBackDir = Random.insideUnitCircle.normalized;
+        }
+
+        //Remplace la vitesse au lieu d'ajouter une force: sinon la vitesse vers le joueur annule le recul
+        m_Rigid2D.linearVelocity = knockBackDir * knockBckForce;
 
         yield return new WaitForSeconds(m_Knockbacktime);
+
+        m_Rigid2D.linearVelocity = Vector2.zero;
 
         m_IsKnockback = false;
     }

@@ -7,8 +7,9 @@ public class UpgradeManager : MonoBehaviour
     [SerializeField] private OrbitaleSphere m_OrbitalScript;
 
     private GameManager m_Game;
+    private PassiveUpgrade m_PassiveUpgrade;
+    private UI_Manager m_UI;
 
-    //test
     private GameObject m_fireball;
     private GameObject m_Orbital;
     private PlayerBehavior m_Player;
@@ -16,6 +17,8 @@ public class UpgradeManager : MonoBehaviour
     {
         m_Game = GetComponentInParent<GameManager>();
         m_Player = m_Game.m_Player;
+        m_PassiveUpgrade = GetComponentInChildren<PassiveUpgrade>();
+        m_UI = m_Game.GetComponentInChildren<UI_Manager>();
     }
 
     public void UnlockFireBall()
@@ -27,11 +30,12 @@ public class UpgradeManager : MonoBehaviour
     }
     public void UnlockOrbital()
     {
-        if(m_Orbital == null)
+        if (m_Orbital == null)
         {
-            m_Orbital = Instantiate(new GameObject());
-            m_Orbital.AddComponent<OrbitaleSphere>();
-            m_Orbital.GetComponent<OrbitaleSphere>().SetToOneOrbitalBeginGame();
+            m_Orbital = new GameObject("OrbitaleSphere");
+            OrbitaleSphere orbital = m_Orbital.AddComponent<OrbitaleSphere>();
+            orbital.Initialize(m_Player, m_PassiveUpgrade, m_UI);
+            orbital.SetToOneOrbitalBeginGame();
         }
     }
     public void UnlockHolyLight()

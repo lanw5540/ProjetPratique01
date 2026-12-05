@@ -12,11 +12,13 @@ enum EnnemyType
 public class EnemySpawnerBehavior : MonoBehaviour
 {
     [SerializeField] SpawnList m_SpawnList;
+    public SpawnList SpawnList => m_SpawnList;
     
     private PlayerBehavior m_Player;
     private Vector2 m_PlayerPosition;
     private Vector2 m_RandomSpawningPoint;
     [SerializeField] private int m_NumberOfEnemyToSpawn = 2;
+    [SerializeField] private int m_DifficultyMultipliyer = 2;
     [SerializeField] private float m_SpawnRadius = 10f;
     [SerializeField] private float m_DistanceToPlayer = 7f;
     private float m_Elasped;
@@ -48,14 +50,27 @@ public class EnemySpawnerBehavior : MonoBehaviour
             }
             if (m_Elasped >= m_SpawningCooldown)
             {
-                if (m_Game.m_Minute >= 0)
+                if (m_Game.m_Minute >=1)
+                {
+                    
+                    SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Goblin], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn * m_DifficultyMultipliyer);
+                    SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Bat], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
+                    m_Elasped = 0;
+                }
+                if(m_Game.m_Second >= 30)
+                {
+                    SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Goblin], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn + 1);
+                    SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Bat], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn/2);
+                    m_Elasped = 0;
+                }
+                else
                 {
                     SpawnEnemy(m_SpawnList.EnemyList[(int)EnnemyType.Goblin], m_RandomSpawningPoint, m_NumberOfEnemyToSpawn);
                     m_Elasped = 0;
                 }
             }
         }
-        if (m_SpawnerIsActive && !m_Game.m_IsPause && SceneManager.GetActiveScene().name == "GameProto")
+        if (m_SpawnerIsActive && !m_Game.m_IsPause && SceneManager.GetActiveScene().name == "Level01")
         {
 
             m_Elasped += Time.deltaTime;

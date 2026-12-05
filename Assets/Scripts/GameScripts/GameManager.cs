@@ -37,7 +37,7 @@ public class GameManager : MonoBehaviour
         m_Door = GetComponentInChildren<DoorBehavior>();
         if (m_Boss)
         {
-            m_Boss.SetActive(false);
+            //m_Boss.SetActive(false);
             m_Boss.GetComponent<BossBehavior>().m_onBossDead += EndGame;
 
         }
@@ -45,7 +45,11 @@ public class GameManager : MonoBehaviour
         {
             m_Door.SpawnBoss += SetBossActive;
         }
-        
+
+        if (!GetComponent<CheatSysteme>())
+        {
+            gameObject.AddComponent<CheatSysteme>();
+        }
     }
 
     private void Start()
@@ -90,6 +94,18 @@ public class GameManager : MonoBehaviour
             m_Second = 0;
             m_Elasped = 0;
         }
+    }
+
+    public void AdvanceTime(float seconds)
+    {
+        m_Elasped += seconds;
+        while (m_Elasped >= 60f)
+        {
+            m_Minute++;
+            m_Elasped -= 60f;
+        }
+        m_Second = (int)m_Elasped;
+        m_CurrentGameDuration = m_Minute;
     }
 
     private void SetBossActive(bool state)
